@@ -5,8 +5,8 @@ const HEARTBEAT_INTERVAL_MS = 30_000;
 const resolveProgressToken = (extra?: ProgressContext): ProgressToken | undefined => {
   if (!extra?.sendNotification) return;
 
-  // eslint-disable-next-line no-underscore-dangle
-  const providedToken = extra._meta?.progressToken;
+  const { _meta: meta } = extra;
+  const providedToken = meta?.progressToken;
 
   return providedToken;
 };

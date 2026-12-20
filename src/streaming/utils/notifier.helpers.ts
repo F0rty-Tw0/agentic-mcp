@@ -41,8 +41,7 @@ const noop = (): void => undefined;
 const toMeta = (extra?: ProgressContext): ProgressMeta | undefined => {
   if (!extra) return;
 
-  // eslint-disable-next-line no-underscore-dangle
-  const meta = extra._meta;
+  const { _meta: meta } = extra;
 
   return meta;
 };

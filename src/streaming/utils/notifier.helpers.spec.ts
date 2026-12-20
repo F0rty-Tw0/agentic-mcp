@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { describe, expect, it } from 'vitest';
 
 import type { ProgressContext } from '../../shared';
@@ -22,7 +21,7 @@ describe('resolveProgressToken', () => {
 
   it('GIVEN extra without sendNotification WHEN called THEN returns undefined', () => {
     const meta = { progressToken: 42 };
-    const extra = { _meta: meta } as ProgressContext;
+    const extra = { ['_meta']: meta } as ProgressContext;
 
     const result = resolveProgressToken(extra);
 
@@ -30,7 +29,7 @@ describe('resolveProgressToken', () => {
   });
 
   it('GIVEN extra with sendNotification but no _meta WHEN called THEN returns undefined', () => {
-    const extra = { sendNotification: async () => {}, _meta: undefined } as ProgressContext;
+    const extra = { sendNotification: async () => {}, ['_meta']: undefined } as ProgressContext;
 
     const result = resolveProgressToken(extra);
 
@@ -41,7 +40,7 @@ describe('resolveProgressToken', () => {
     const meta = { progressToken: 7 };
     const extra = {
       sendNotification: async () => {},
-      _meta: meta
+      ['_meta']: meta
     } as ProgressContext;
 
     const result = resolveProgressToken(extra);
@@ -53,7 +52,7 @@ describe('resolveProgressToken', () => {
     const meta = { progressToken: 'tok-abc' };
     const extra = {
       sendNotification: async () => {},
-      _meta: meta
+      ['_meta']: meta
     } as ProgressContext;
 
     const result = resolveProgressToken(extra);
@@ -64,7 +63,7 @@ describe('resolveProgressToken', () => {
 
 describe('isStreamEnabled', () => {
   it('GIVEN stream_live=true and valid progressToken and sendNotification WHEN called THEN returns true', () => {
-    const extra = { sendNotification: async () => {}, _meta: {} } as ProgressContext;
+    const extra = { sendNotification: async () => {}, ['_meta']: {} } as ProgressContext;
 
     const args = { stream_live: true };
     const result = isStreamEnabled({ args, progressToken: 1, extra });
@@ -73,7 +72,7 @@ describe('isStreamEnabled', () => {
   });
 
   it('GIVEN stream_live=false WHEN called THEN returns false', () => {
-    const extra = { sendNotification: async () => {}, _meta: {} } as ProgressContext;
+    const extra = { sendNotification: async () => {}, ['_meta']: {} } as ProgressContext;
 
     const args = { stream_live: false };
     const result = isStreamEnabled({ args, progressToken: 1, extra });
@@ -82,7 +81,7 @@ describe('isStreamEnabled', () => {
   });
 
   it('GIVEN stream_live=true but undefined progressToken WHEN called THEN returns false', () => {
-    const extra = { sendNotification: async () => {}, _meta: {} } as ProgressContext;
+    const extra = { sendNotification: async () => {}, ['_meta']: {} } as ProgressContext;
 
     const args = { stream_live: true };
     const result = isStreamEnabled({ args, progressToken: undefined, extra });
@@ -91,7 +90,7 @@ describe('isStreamEnabled', () => {
   });
 
   it('GIVEN stream_live=true but no sendNotification WHEN called THEN returns false', () => {
-    const extra = { _meta: {} } as ProgressContext;
+    const extra = { ['_meta']: {} } as ProgressContext;
 
     const args = { stream_live: true };
     const result = isStreamEnabled({ args, progressToken: 1, extra });

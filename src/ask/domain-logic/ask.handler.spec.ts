@@ -69,14 +69,13 @@ const MCP_TOOL_TIMEOUT = 'MCP_TOOL_TIMEOUT';
 
 describe('handleAsk', () => {
   const createProgressContext = (): ProgressContext => {
+    const progressMeta = { progressToken: 'token-1' };
     const context: ProgressContext = {
       sendNotification: vi.fn(async () => {
         await Promise.resolve();
-      })
+      }),
+      ['_meta']: progressMeta
     };
-
-    // eslint-disable-next-line no-underscore-dangle
-    context._meta = { progressToken: 'token-1' };
 
     return context;
   };

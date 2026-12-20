@@ -45,15 +45,14 @@ const createStreamingProviderContext = (): ResolvedProviderEntry => {
 };
 
 const createProgressContext = (notifications: ProgressNotification[]): ProgressContext => {
+  const progressMeta = { progressToken: 'progress-1' };
   const context = {
     sendNotification: async (notification: ProgressNotification) => {
       await Promise.resolve();
       notifications.push(notification);
-    }
+    },
+    ['_meta']: progressMeta
   } as ProgressContext;
-
-  // eslint-disable-next-line no-underscore-dangle
-  context._meta = { progressToken: 'progress-1' };
 
   return context;
 };

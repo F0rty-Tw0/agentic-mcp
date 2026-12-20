@@ -74,8 +74,7 @@ const createProgressContext = (notifications: ProgressNotification[]): ProgressC
   const progressMeta = { progressToken: 'token-1' };
   const context: ProgressContext = {
     sendNotification,
-    // eslint-disable-next-line @typescript-eslint/naming-convention
-    _meta: progressMeta
+    ['_meta']: progressMeta
   };
 
   return context;

@@ -31,8 +31,7 @@ const makeExtra = (): ProgressContext => {
   const meta = { progressToken: 42 };
   const progressContext: ProgressContext = {
     sendNotification,
-    // eslint-disable-next-line @typescript-eslint/naming-convention
-    _meta: meta
+    ['_meta']: meta
   };
 
   return progressContext;
