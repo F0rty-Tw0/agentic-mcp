@@ -4,7 +4,7 @@ import { defaultChildGroupRegistry } from '../../shared';
 import { SHUTDOWN_CLOSE_TIMEOUT_MS } from '../common';
 import { registerGracefulShutdown } from './graceful-shutdown';
 
-type SignalHandler = () => unknown | Promise<void>;
+type SignalHandler = () => unknown;
 
 const captureHandler = (signal: string): (() => SignalHandler) => {
   let captured: SignalHandler = () => undefined;
@@ -70,7 +70,7 @@ describe('registerGracefulShutdown', () => {
   });
 
   it('GIVEN SIGINT fires WHEN handler runs THEN calls the close function', async () => {
-    let sigintHandler: () => unknown | Promise<void> = () => undefined;
+    let sigintHandler: SignalHandler = () => undefined;
 
     vi.spyOn(process, 'on').mockImplementation((event: string | symbol, handler: (...args: unknown[]) => void) => {
       if (event === 'SIGINT') sigintHandler = handler;
@@ -90,7 +90,7 @@ describe('registerGracefulShutdown', () => {
   });
 
   it('GIVEN SIGTERM fires WHEN handler runs THEN calls the close function', async () => {
-    let sigtermHandler: () => unknown | Promise<void> = () => undefined;
+    let sigtermHandler: SignalHandler = () => undefined;
 
     vi.spyOn(process, 'on').mockImplementation((event: string | symbol, handler: (...args: unknown[]) => void) => {
       if (event === 'SIGTERM') sigtermHandler = handler;
@@ -110,7 +110,7 @@ describe('registerGracefulShutdown', () => {
   });
 
   it('GIVEN close function throws WHEN signal fires THEN exits with code 1', async () => {
-    let sigintHandler: () => unknown | Promise<void> = () => undefined;
+    let sigintHandler: SignalHandler = () => undefined;
 
     vi.spyOn(process, 'on').mockImplementation((event: string | symbol, handler: (...args: unknown[]) => void) => {
       if (event === 'SIGINT') sigintHandler = handler;

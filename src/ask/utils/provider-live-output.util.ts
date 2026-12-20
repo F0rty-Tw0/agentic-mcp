@@ -16,7 +16,7 @@ const isJsonRecord = (value: unknown): value is JsonRecord => {
   return result;
 };
 
-const parseJsonLine = (line: string): unknown | undefined => {
+const parseJsonLine = (line: string): unknown => {
   try {
     const parsed: unknown = JSON.parse(line);
 
