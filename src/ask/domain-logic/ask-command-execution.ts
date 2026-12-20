@@ -41,7 +41,8 @@ export const runCommandExecution = async (runCommandExecutionInput: RunCommandEx
   const remappedArgs = await resolveRequestedModel({ context, args, env });
   const resolved = validateAndResolveArgs(remappedArgs, context.name);
   const sessionArgs = resolveSessionArgs(runCommandExecutionInput);
-  const { args: cliArgs, stdinInput, outputFormat } = buildArgArray(context.config, resolved, sessionArgs);
+  const argOptions = { sessionArgs, binaryPath: context.binaryPath };
+  const { args: cliArgs, stdinInput, outputFormat } = buildArgArray(context.config, resolved, argOptions);
   const liveOutputAdapter = createProviderLiveOutputAdapter({
     providerName: context.name,
     outputFormat,

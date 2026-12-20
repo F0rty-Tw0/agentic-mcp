@@ -4,7 +4,7 @@ import type { CommandDef, ProviderConfig } from '../../shared';
 import { createCliArgsConfig as createConfig } from '../test/utils/cli-args-config.spec.util';
 import { buildArgArray } from './arg.builder';
 
-const SESSION_ARGS = ['resume', 'thread-1'];
+const SESSION_OPTIONS = { sessionArgs: ['resume', 'thread-1'] };
 
 const withSessionsCommand = (config: ProviderConfig, sessions: CommandDef): ProviderConfig => {
   const commands: ProviderConfig['commands'] = { ...config.commands, sessions };
@@ -19,7 +19,7 @@ describe('buildArgArray', () => {
       const flags = { model: '-m' };
       const config = createConfig({ args: ['run'], flags, trailingArgs: ['--json'] });
 
-      const result = buildArgArray(config, { prompt: 'hi', model: 'gpt' }, SESSION_ARGS);
+      const result = buildArgArray(config, { prompt: 'hi', model: 'gpt' }, SESSION_OPTIONS);
 
       expect(result.args).toStrictEqual(['run', 'hi', '-m', 'gpt', '--json', 'resume', 'thread-1']);
     });
@@ -30,7 +30,7 @@ describe('buildArgArray', () => {
       const sessions: CommandDef = { placement: 'beforePrompt' };
       const config = withSessionsCommand(baseConfig, sessions);
 
-      const result = buildArgArray(config, { prompt: 'hi', model: 'gpt' }, SESSION_ARGS);
+      const result = buildArgArray(config, { prompt: 'hi', model: 'gpt' }, SESSION_OPTIONS);
 
       expect(result.args).toStrictEqual(['exec', '-m', 'gpt', 'resume', 'thread-1', 'hi', '--json']);
     });
@@ -51,7 +51,7 @@ describe('buildArgArray', () => {
       const sessions: CommandDef = { placement: 'beforePrompt' };
       const config = withSessionsCommand(baseConfig, sessions);
 
-      const result = buildArgArray(config, { prompt: 'hi' }, SESSION_ARGS);
+      const result = buildArgArray(config, { prompt: 'hi' }, SESSION_OPTIONS);
 
       expect(result.args).toStrictEqual(['-p', 'hi', 'resume', 'thread-1']);
     });
