@@ -8,24 +8,23 @@ allowBuilds:
 catalogs:
   dev:
     '@release-it/keep-a-changelog': ^8.0.1
-    '@types/cross-spawn': ^6.0.6
-    '@types/node': ^26.6.6
-    '@vitest/coverage-v8': ^5.0.5
-    tsx: ^4.23.15
-    typescript: ^7.0.2
+    '@types/node': ^26.6.12
+    '@vitest/coverage-v8': ^5.1.2
+    tsx: ^4.23.16
+    typescript: ^7.1.2
     eslint: 10.17.0
     lint-suite: 4.0.0
-    vitest: ^5.0.5
+    vitest: ^5.1.2
     esbuild: ^0.28.2
     prettier: ^3.10.3
-    release-it: ^21.1.1
+    release-it: ^21.3.0
   runtime:
-    '@modelcontextprotocol/client': ^2.4.0
-    '@modelcontextprotocol/server': ^2.4.0
-    cross-spawn: ^7.0.6
+    '@modelcontextprotocol/client': ^2.6.0
+    '@modelcontextprotocol/server': ^2.6.0
+    cross-spawn: ^8.0.0
     smol-toml: ^1.9.1
     which: ^7.0.0
-    zod: ^4.3.6
+    zod: ^4.6.7
 
 minimumReleaseAgeExclude:
   - '@lint-suite/eslint-arrow-fits-line@2.0.0'

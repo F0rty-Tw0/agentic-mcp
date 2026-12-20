@@ -56,7 +56,7 @@ jobs:
 
       - name: Release
         run: >
-          pnpm run release:ci -- ${{ inputs.version }}
+          pnpm run release:ci ${{ inputs.version }}
           --hooks.after:git:release="pnpm publish --provenance --access public --no-git-checks"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

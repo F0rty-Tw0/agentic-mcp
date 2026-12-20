@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process';
 
-import crossSpawn from 'cross-spawn';
+import { spawn as crossSpawn } from 'cross-spawn';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CommandExecutionError } from '../common/errors';
@@ -11,7 +11,7 @@ import { executeCommand } from './command-executor';
 import { killProcess } from './platform';
 
 vi.mock('cross-spawn', () => {
-  const mockedModule = { default: vi.fn() };
+  const mockedModule = { spawn: vi.fn() };
 
   return mockedModule;
 });
@@ -210,6 +210,23 @@ describe('executeCommand', () => {
       expect(error.message).toBe('Failed to spawn "/usr/bin/test-cli": ENOENT');
       expect(error.stderr).toBe('ENOENT');
       expect(error.cause).toBeInstanceOf(Error);
+    });
+
+    it('GIVEN crossSpawn throws before a child exists WHEN executed THEN rejects with CommandExecutionError naming the binary', async () => {
+      const invalidArgumentError = new TypeError('Arguments cannot contain line breaks when executed through cmd.exe');
+
+      vi.mocked(crossSpawn).mockImplementation(() => {
+        throw invalidArgumentError;
+      });
+
+      const resultPromise = executeCommand({ ...TEST_EXECUTE_COMMAND_OPTIONS_STUB, bypassSemaphore: true });
+
+      await expect(resultPromise).rejects.toBeInstanceOf(CommandExecutionError);
+      await expect(resultPromise).rejects.toMatchObject({
+        message: 'Failed to spawn "/usr/bin/test-cli": Arguments cannot contain line breaks when executed through cmd.exe',
+        stderr: 'Arguments cannot contain line breaks when executed through cmd.exe',
+        cause: invalidArgumentError
+      });
     });
   });
 

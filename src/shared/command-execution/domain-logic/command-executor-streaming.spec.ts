@@ -1,6 +1,6 @@
 import type { ChildProcess } from 'node:child_process';
 
-import crossSpawn from 'cross-spawn';
+import { spawn as crossSpawn } from 'cross-spawn';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TEST_EXECUTE_COMMAND_OPTIONS_STUB } from '../test/stubs/execute-command-options.stub';
@@ -8,7 +8,7 @@ import { createControllableChild } from '../test/utils/controllable-child.spec.u
 import { executeCommand } from './command-executor';
 
 vi.mock('cross-spawn', () => {
-  const mockedModule = { default: vi.fn() };
+  const mockedModule = { spawn: vi.fn() };
 
   return mockedModule;
 });
