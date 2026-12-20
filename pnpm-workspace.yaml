@@ -24,7 +24,7 @@ catalogs:
     cross-spawn: ^8.0.0
     smol-toml: ^1.9.1
     which: ^7.0.0
-    zod: ^4.3.6
+    zod: ^4.6.7
 
 minimumReleaseAgeExclude:
   - '@lint-suite/eslint-arrow-fits-line@2.0.0'
