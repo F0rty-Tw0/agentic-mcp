@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
 import { ASK_STREAM_EVENT_SCHEMA } from '../../streaming/common';
-import type { CallCliToolInput, CliSubcommand } from '../common';
+import type { CallCliToolInput } from '../common';
 import { runCli } from './cli.router';
 
 type WriteAskAllReportInput = {

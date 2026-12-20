@@ -84,7 +84,6 @@ describe('handleHelp', () => {
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
-         
         MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });
@@ -101,7 +100,6 @@ describe('handleHelp', () => {
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
-         
         MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });

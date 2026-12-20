@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import type { CliSubcommand } from '../common';
 import { isCliSubcommand, parseSubcommand } from './subcommand.util';
 
 describe('parseSubcommand', () => {
