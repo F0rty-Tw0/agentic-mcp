@@ -54,3 +54,25 @@ jobs:
 
       - name: Run integration tests
         run: pnpm run test:integration
+
+  windows-cmd:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run the .cmd provider CLI test
+        run: pnpm run test:integration src/ask/domain-logic/ask.handler-windows-cmd.test.ts
