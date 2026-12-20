@@ -142,7 +142,7 @@ describe('handleListProviders', () => {
       const content = [
         {
           type: 'text',
-          text: 'Configured providers:\n' + 'Next: install and authenticate a supported provider CLI, then rerun list_providers.'
+          text: 'Configured providers:\nNext: install and authenticate a supported provider CLI, then rerun list_providers.'
         }
       ];
 

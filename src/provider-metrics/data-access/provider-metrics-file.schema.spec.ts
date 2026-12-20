@@ -58,8 +58,8 @@ describe('parseProviderMetricsFile', () => {
       parseProviderMetricsFile('{"records":[]}garbage');
     };
 
-    expect(parseContent).toThrowError(ValidationError);
-    expect(parseContent).toThrowError(/Stored provider metrics are invalid JSON:/);
+    expect(parseContent).toThrow(ValidationError);
+    expect(parseContent).toThrow(/Stored provider metrics are invalid JSON:/);
   });
 
   it('GIVEN a non-object root WHEN parsed THEN throws a ValidationError', () => {
@@ -67,8 +67,8 @@ describe('parseProviderMetricsFile', () => {
       parseProviderMetricsFile('[]');
     };
 
-    expect(parseContent).toThrowError(ValidationError);
-    expect(parseContent).toThrowError('Stored provider metrics root must be an object.');
+    expect(parseContent).toThrow(ValidationError);
+    expect(parseContent).toThrow('Stored provider metrics root must be an object.');
   });
 
   it('GIVEN missing collectedSince WHEN parsed THEN throws a ValidationError', () => {
@@ -76,8 +76,8 @@ describe('parseProviderMetricsFile', () => {
       parseProviderMetricsFile(JSON.stringify({ records: [] }));
     };
 
-    expect(parseContent).toThrowError(ValidationError);
-    expect(parseContent).toThrowError('Stored provider metrics must include string key "collectedSince".');
+    expect(parseContent).toThrow(ValidationError);
+    expect(parseContent).toThrow('Stored provider metrics must include string key "collectedSince".');
   });
 
   it('GIVEN missing records WHEN parsed THEN throws a ValidationError', () => {
@@ -85,8 +85,8 @@ describe('parseProviderMetricsFile', () => {
       parseProviderMetricsFile(JSON.stringify({ collectedSince: '2026-01-01T00:00:00.000Z' }));
     };
 
-    expect(parseContent).toThrowError(ValidationError);
-    expect(parseContent).toThrowError('Stored provider metrics must include array key "records".');
+    expect(parseContent).toThrow(ValidationError);
+    expect(parseContent).toThrow('Stored provider metrics must include array key "records".');
   });
 
   it('GIVEN an invalid stored record WHEN parsed THEN throws a ValidationError', () => {
@@ -101,7 +101,7 @@ describe('parseProviderMetricsFile', () => {
       );
     };
 
-    expect(parseContent).toThrowError(ValidationError);
-    expect(parseContent).toThrowError('Stored provider metrics records are invalid.');
+    expect(parseContent).toThrow(ValidationError);
+    expect(parseContent).toThrow('Stored provider metrics records are invalid.');
   });
 });

@@ -232,7 +232,7 @@ describe('buildAskToolDefinition', () => {
 
       const effortSchema = result.inputSchema?.effort;
 
-      expect(() => effortSchema?.parse('invalid')).toThrow();
+      expect(() => effortSchema?.parse('invalid')).toThrow('Invalid option');
     });
   });
 
@@ -246,7 +246,7 @@ describe('buildAskToolDefinition', () => {
 
       expect(result.inputSchema).toHaveProperty('auto_mode');
       expect(result.inputSchema?.auto_mode?.parse('acceptEdits')).toBe('acceptEdits');
-      expect(() => result.inputSchema?.auto_mode?.parse('invalid')).toThrow();
+      expect(() => result.inputSchema?.auto_mode?.parse('invalid')).toThrow('Invalid option');
     });
 
     it('GIVEN provider with array autoMode flag WHEN building tool definition THEN auto_mode is a z.boolean', () => {

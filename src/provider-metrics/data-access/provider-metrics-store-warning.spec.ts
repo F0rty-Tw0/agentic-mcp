@@ -166,11 +166,7 @@ describe('provider-metrics-store warning handling', () => {
 
   it('GIVEN persistence fails with a non-Error WHEN recording a call THEN writes an unknown error warning', async () => {
     const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
-    const appendProviderCallRecord = vi.fn<AppendProviderCallRecord>(async () => {
-      const rawFailure = await Promise.resolve('raw failure');
-
-      return Promise.reject(rawFailure);
-    });
+    const appendProviderCallRecord = vi.fn<AppendProviderCallRecord>().mockRejectedValue('raw failure');
 
     providerMetricsStoreMocks.appendProviderCallRecord.mockImplementation(appendProviderCallRecord);
 
