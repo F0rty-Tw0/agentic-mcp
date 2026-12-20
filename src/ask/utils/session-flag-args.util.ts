@@ -1,16 +1,6 @@
 import type { FlagValue, ProviderConfig } from '../../shared/provider/common';
-import { SESSION_CONTINUE_FLAG_KEY, SESSION_FLAG_VALUE_JOINER, SESSION_RESUME_FLAG_KEY, SESSION_START_FLAG_KEY } from '../common';
-
-const resolveValueFlagArgs = (flag: string, value: string): string[] => {
-  const isJoinedFlag = flag.endsWith(SESSION_FLAG_VALUE_JOINER);
-  const joinedArgs = [`${flag}${value}`];
-
-  if (isJoinedFlag) return joinedArgs;
-
-  const splitArgs = [flag, value];
-
-  return splitArgs;
-};
+import { FLAG_VALUE_JOINER, SESSION_CONTINUE_FLAG_KEY, SESSION_RESUME_FLAG_KEY, SESSION_START_FLAG_KEY } from '../common';
+import { resolveValueFlagArgs } from './command-def.util';
 
 const resolveSessionFlagArgs = (flagValue: FlagValue | undefined, value: string): string[] => {
   if (!flagValue) return [];
@@ -61,11 +51,11 @@ export const resolveStartFlagName = (config: ProviderConfig): string | undefined
 
   if (!startFlag) return;
 
-  const isJoinedFlag = startFlag.endsWith(SESSION_FLAG_VALUE_JOINER);
+  const isJoinedFlag = startFlag.endsWith(FLAG_VALUE_JOINER);
 
   if (!isJoinedFlag) return startFlag;
 
-  const flagName = startFlag.slice(0, -SESSION_FLAG_VALUE_JOINER.length);
+  const flagName = startFlag.slice(0, -FLAG_VALUE_JOINER.length);
 
   return flagName;
 };

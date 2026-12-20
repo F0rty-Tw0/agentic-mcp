@@ -99,6 +99,15 @@ describe('FEATURE: prompts for a Windows .cmd CLI', () => {
       expect(result.args).toStrictEqual(['exec', '-m', 'm1', 'resume', SESSION_ID, '-', '--json']);
       expect(result.stdinInput).toBe(PROMPT);
     });
+
+    it('WHEN building a resumed call with files THEN --image cannot take resume and the id as more images', async () => {
+      const config = await readBundledProvider('codex');
+      const sessionArgs = buildNativeSessionArgs(config, SESSION_ID);
+
+      const result = buildArgArray(config, { prompt: PROMPT, files: ['a.png', 'b.png'] }, { binaryPath: EXE_PATH, sessionArgs });
+
+      expect(result.args).toStrictEqual(['exec', '--image=a.png', '--image=b.png', 'resume', SESSION_ID, GUARDED_PROMPT, '--json']);
+    });
   });
 
   describe('GIVEN the bundled copilot config', () => {

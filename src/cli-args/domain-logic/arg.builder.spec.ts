@@ -120,6 +120,15 @@ describe('buildArgArray', () => {
       expect(result.args).toStrictEqual(['run', 'test', '--file', 'a.txt', '--file', 'b.txt']);
     });
 
+    it('GIVEN a file flag that ends in = WHEN building args THEN flag and file are joined into one argument per file', () => {
+      const flags = { file: '--image=' };
+      const config = createConfig({ flags });
+
+      const result = buildArgArray(config, { prompt: 'test', files: ['a.png', 'b.png'] });
+
+      expect(result.args).toStrictEqual(['run', 'test', '--image=a.png', '--image=b.png']);
+    });
+
     it('GIVEN files array and null flag WHEN building args THEN files are silently skipped', () => {
       const flags = { file: null };
       const config = createConfig({ flags });
