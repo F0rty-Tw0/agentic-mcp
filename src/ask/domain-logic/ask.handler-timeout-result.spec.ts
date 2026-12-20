@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildArgArray } from '../../cli-args/domain-logic/arg.builder';
 import type { ExecutionResult } from '../../shared';
@@ -165,7 +165,8 @@ describe('FEATURE: ask result accepted after a timeout', () => {
       const result = await handleAsk(context, { prompt: 'test prompt', include_structured: true });
       const structured = readStructured(result.structuredContent);
 
-      expect(structured?.attribution.warning).toBeUndefined();
+      assert(structured, 'include_structured must return structured content');
+      expect(structured.attribution.warning).toBeUndefined();
     });
   });
 

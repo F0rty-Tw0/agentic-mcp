@@ -53,6 +53,15 @@ const isAlive = (pid: number): boolean => {
   return alive;
 };
 
+// Reports whether the child survived, and kills a survivor so it does not outlive the test.
+const killIfAlive = (pid: number): boolean => {
+  const alive = isAlive(pid);
+
+  if (alive) process.kill(pid, 'SIGKILL');
+
+  return alive;
+};
+
 type CliPids = {
   readonly cliPid: number;
   readonly childPid: number;
@@ -82,9 +91,7 @@ describe.skipIf(process.platform === 'win32')('FEATURE: provider children follow
       process.kill(cliPid, signal);
       await sleep(SETTLE_MS);
 
-      const childAlive = isAlive(childPid);
-
-      if (childAlive) process.kill(childPid, 'SIGKILL');
+      const childAlive = killIfAlive(childPid);
 
       expect(childAlive).toBe(false);
     },
@@ -98,9 +105,7 @@ describe.skipIf(process.platform === 'win32')('FEATURE: provider children follow
     process.kill(cliPid, 'SIGINT');
     await sleep(CHILD_GROUP_KILL_GRACE_MS + SETTLE_MS);
 
-    const childAlive = isAlive(childPid);
-
-    if (childAlive) process.kill(childPid, 'SIGKILL');
+    const childAlive = killIfAlive(childPid);
 
     expect(childAlive).toBe(false);
   }, 15_000);

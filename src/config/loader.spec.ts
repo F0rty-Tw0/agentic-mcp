@@ -65,6 +65,18 @@ const writeConfig = async (dir: string, fileName: string, config: ProvidersFile)
   return filePath;
 };
 
+const stubUserLocalDir = (homeDir: string): string => {
+  if (process.platform === 'win32') {
+    vi.stubEnv('APPDATA', homeDir);
+
+    return path.join(homeDir, 'agentic-mcp');
+  }
+
+  vi.spyOn(os, 'homedir').mockReturnValue(homeDir);
+
+  return path.join(homeDir, '.config', 'agentic-mcp');
+};
+
 afterEach(async () => {
   vi.restoreAllMocks();
   vi.unstubAllEnvs();
@@ -110,16 +122,7 @@ describe('loadConfig', () => {
 
   it('GIVEN user-local config WHEN explicit and env paths are absent THEN user-local config is loaded', async () => {
     const appDataDir = await createTempDir();
-
-    let userLocalDir: string;
-
-    if (process.platform === 'win32') {
-      userLocalDir = path.join(appDataDir, 'agentic-mcp');
-      vi.stubEnv('APPDATA', appDataDir);
-    } else {
-      userLocalDir = path.join(appDataDir, '.config', 'agentic-mcp');
-      vi.spyOn(os, 'homedir').mockReturnValue(appDataDir);
-    }
+    const userLocalDir = stubUserLocalDir(appDataDir);
 
     await fs.mkdir(userLocalDir, { recursive: true });
     await writeConfig(userLocalDir, 'providers.json', buildConfig('user-local'));

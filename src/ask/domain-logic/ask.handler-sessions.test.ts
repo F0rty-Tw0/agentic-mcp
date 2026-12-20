@@ -7,7 +7,7 @@
  * Run with: pnpm run test:integration
  */
 
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
 import { SESSION_STORE } from '../../session';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
@@ -72,7 +72,7 @@ describe('integration: session lock contention', () => {
 
     const failure = failures[0];
 
-    if (!failure) return;
+    assert(failure, 'the losing call must return a result');
 
     const failureText = readFirstText(failure);
 
@@ -106,7 +106,7 @@ describe('integration: sequential session turns', () => {
 
     expect(record).toBeDefined();
 
-    if (!record) return;
+    assert(record, 'the session must be stored');
 
     // Each successful call stores a user + assistant turn pair
     expect(record.turns.length).toBeGreaterThanOrEqual(4);

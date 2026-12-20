@@ -1,5 +1,5 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { handleAsk } from '../../ask/domain-logic/ask.handler';
 import type { McpTextContent, ResolvedProviderEntry } from '../../shared';
@@ -220,7 +220,7 @@ describe('handleAskAll', () => {
       const parsed = parseResult(result);
       const firstResult = parsed.results[0];
 
-      if (!firstResult) throw new Error('Expected first result to be defined');
+      assert(firstResult, 'one provider must yield one result');
 
       expect(firstResult.response).toBe('the answer');
       expect(firstResult.success).toBe(true);

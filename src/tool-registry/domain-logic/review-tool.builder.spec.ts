@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
 import type { ProviderConfig } from '../../shared';
 import { buildReviewToolDefinition } from './review-tool.builder';
@@ -59,7 +59,7 @@ describe('buildReviewToolDefinition', () => {
 
     expect(scopeSchema).toBeDefined();
 
-    if (!scopeSchema) throw new Error('Expected review scope schema to exist');
+    assert(scopeSchema, 'Expected review scope schema to exist');
 
     expect(scopeSchema.parse('uncommitted')).toBe('uncommitted');
     expect(scopeSchema.parse('commit')).toBe('commit');
@@ -75,7 +75,7 @@ describe('buildReviewToolDefinition', () => {
     const baseConfig = createConfig();
     const baseReview = baseConfig.commands.review;
 
-    if (!baseReview?.flags) throw new Error('Expected review flags to exist');
+    assert(baseReview?.flags, 'Expected review flags to exist');
 
     const flags = {
       ...baseReview.flags,

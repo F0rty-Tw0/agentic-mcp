@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
 import { providersFileSchema } from '../shared';
 import type { CommandDef, ProvidersFile } from '../shared';
@@ -88,10 +88,9 @@ describe('providers config', () => {
     const config = await readJson(providersJsonUrl);
     const parsed = providersFileSchema.safeParse(config);
 
-    if (!parsed.success) {
-      throw new Error(parsed.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`).join('\n'));
-    }
+    const issues = parsed.error?.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`).join('\n');
 
+    assert(parsed.success, issues);
     expect(parsed.success).toBe(true);
   });
 
@@ -101,7 +100,7 @@ describe('providers config', () => {
 
     expect(parsed.success).toBe(false);
 
-    if (parsed.success) throw new Error('Expected provider config without outputFormat to fail validation');
+    assert(!parsed.success, 'Expected provider config without outputFormat to fail validation');
 
     const outputFormatIssue = parsed.error.issues.find((issue) => issue.path.join('.') === 'providers.example.outputFormat');
 
@@ -119,7 +118,7 @@ describe('providers config', () => {
 
     expect(parsed.success).toBe(false);
 
-    if (parsed.success) throw new Error('Expected provider config without ask command to fail validation');
+    assert(!parsed.success, 'Expected provider config without ask command to fail validation');
 
     const askIssue = parsed.error.issues.find((issue) => issue.path.join('.') === 'providers.example.commands');
 

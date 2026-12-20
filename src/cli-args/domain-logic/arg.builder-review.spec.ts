@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
 import type { CommandDef, ProviderConfig } from '../../shared';
 import { ValidationError } from '../../shared';
@@ -60,7 +60,7 @@ describe('buildReviewArgArray', () => {
     const baseConfig = createConfig();
     const baseReview = baseConfig.commands.review;
 
-    if (!baseReview?.flags) throw new Error('Expected review flags to exist');
+    assert(baseReview?.flags, 'Expected review flags to exist');
 
     const flags: CommandDef['flags'] = { ...baseReview.flags, workingDir: '-C' };
     const review: CommandDef = { ...baseReview, flags };

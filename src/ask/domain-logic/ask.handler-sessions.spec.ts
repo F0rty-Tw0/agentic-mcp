@@ -1,5 +1,5 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resetBackgroundJobStoreForTests } from '../../background-jobs/data-access';
 import { buildArgArray } from '../../cli-args/domain-logic/arg.builder';
@@ -293,7 +293,7 @@ describe('handleAsk', () => {
 
       expect(jobId).toBeDefined();
 
-      if (!jobId) throw new Error('job_id should be present');
+      assert(jobId, 'job_id should be present');
 
       const statusPayload = await pollAsyncJobStatus(context, jobId);
 
@@ -317,7 +317,7 @@ describe('handleAsk', () => {
 
       expect(jobId).toBeDefined();
 
-      if (!jobId) throw new Error('job_id should be present');
+      assert(jobId, 'job_id should be present');
 
       const statusPayload = await pollAsyncJobStatus(context, jobId);
 
