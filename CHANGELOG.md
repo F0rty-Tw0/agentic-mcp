@@ -36,7 +36,7 @@
 - `setup --client claude-code` keeps an existing `agentic-mcp` `timeout` lower than the derived tool-call timeout but adds a note that it cuts long runs short
 - `setup --client gemini` warns when `GEMINI_CLI_HOME` is set, since Gemini CLI then reads `$GEMINI_CLI_HOME/.gemini/settings.json`
 - Move from `@modelcontextprotocol/sdk` 1.x to the v2 packages `@modelcontextprotocol/server` and `@modelcontextprotocol/client` ^2.6; the stdio server keeps serving 2025-era clients and now also accepts 2026-07-28 clients, and tool input schemas declare JSON Schema 2020-12 instead of draft-07
-- **Changed:** with the v2 SDK, closing stdin while a call is running aborts that call without a response (the v2 stdio transport's behavior; it used to answer, then exit). Calling an unknown tool now returns a JSON-RPC error (`-32602 Tool X not found`) instead of a tool result with `isError`, invalid-argument messages are worded differently, CLI errors for an unknown tool start with `agentic-mcp:` instead of `MCP error -32602:`, and tool definitions no longer carry `execution.taskSupport`
+- **Changed:** with the v2 SDK, closing stdin while a call is running aborts that call without a response (the v2 stdio transport's behavior; it used to answer, then exit). Calling an unknown tool now returns a JSON-RPC error (`-32602 Tool X not found`) instead of a tool result with `isError`, invalid-argument messages are worded differently, CLI errors for an unknown tool start with `agentic-mcp:` instead of `MCP error -32602:`, tool definitions no longer carry `execution.taskSupport`, and a request whose params do not match the protocol schema (such as `tools/list` with a numeric `cursor`) gets error code `-32602` instead of `-32603`
 
 ## [0.1.12] - 2026-03-13
 
