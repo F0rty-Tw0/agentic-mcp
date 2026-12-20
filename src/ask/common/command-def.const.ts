@@ -20,4 +20,4 @@ export const SESSION_CONTINUE_FLAG_KEY = 'continue';
 
 export const SESSION_START_FLAG_KEY = 'startWithId';
 
-export const SESSION_FLAG_VALUE_JOINER = '=';
+export const FLAG_VALUE_JOINER = '=';

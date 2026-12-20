@@ -7,7 +7,7 @@ Declarative CLI argument builder — converts ask tool arguments into CLI string
 - Takes `AskToolArgs` (prompt, flags, model, etc.) and the provider's command config
 - Produces a `string[]` suitable for passing to `cross-spawn` as child process arguments
 - Handles flag resolution (boolean flags, key-value flags, leveled flags with allowed values)
-- Supports file arguments (`--file` repeated per file), sandbox mode flags, and stdin delivery
+- Supports file arguments (`--file` repeated per file; a flag that ends in `=`, such as codex's `--image=`, is joined with the file into one argument), sandbox mode flags, and stdin delivery
 - Respects the provider's `input.method` setting (`positional` vs `stdin`) for prompt delivery
 - Sends the prompt on stdin when the CLI is a `.cmd` or `.bat` file on Windows and the provider's ask command has a `stdin` object, because `cmd.exe` cannot take a line break in an argument
 - Appends optional flags: model, working directory, auto mode, sandbox, effort, max budget, system prompt

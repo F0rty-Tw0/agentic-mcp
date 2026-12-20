@@ -9,7 +9,7 @@ import {
   FLAG_WORKING_DIR
 } from '../../ask/common';
 import type { AskToolArgs, BuiltArgs, ReviewToolArgs } from '../../ask/common';
-import { getFlag, getReviewCommand, resolveAskCommand } from '../../ask/utils';
+import { getFlag, getReviewCommand, resolveAskCommand, resolveValueFlagArgs } from '../../ask/utils';
 import { ValidationError } from '../../shared';
 import type { CommandDef, FlagValue, ProviderConfig } from '../../shared/provider/common';
 import { placesSessionArgsBeforePrompt } from '../utils';
@@ -70,7 +70,9 @@ const appendFileFlags = (cliArgs: string[], askCmd: CommandDef, files?: AskToolA
   }
 
   for (const file of files) {
-    cliArgs.push(flag, file);
+    const fileArgs = resolveValueFlagArgs(flag, file);
+
+    cliArgs.push(...fileArgs);
   }
 };
 
