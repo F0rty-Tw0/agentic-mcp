@@ -9,6 +9,7 @@ type AskCommandConfig = {
   readonly trailingArgs?: string[];
   readonly flags: AskFlagMap;
   readonly streaming?: CommandDef['streaming'];
+  readonly stdin?: CommandDef['stdin'];
 };
 
 const DEFAULT_CONFIG_OPTIONS: AskCommandConfig = {
@@ -18,9 +19,9 @@ const DEFAULT_CONFIG_OPTIONS: AskCommandConfig = {
 };
 
 export const createCliArgsConfig = (overrides: Partial<AskCommandConfig> = {}): ProviderConfig => {
-  const { method, args, trailingArgs, flags, streaming } = { ...DEFAULT_CONFIG_OPTIONS, ...overrides };
-  const plainAskCommand: CommandDef = { args, trailingArgs, flags };
-  const streamingAskCommand: CommandDef = { args, trailingArgs, flags, streaming };
+  const { method, args, trailingArgs, flags, streaming, stdin } = { ...DEFAULT_CONFIG_OPTIONS, ...overrides };
+  const plainAskCommand: CommandDef = { args, trailingArgs, flags, stdin };
+  const streamingAskCommand: CommandDef = { args, trailingArgs, flags, stdin, streaming };
   const askCommand = streaming ? streamingAskCommand : plainAskCommand;
   const commands: ProviderConfig['commands'] = { ask: askCommand };
   const input: ProviderConfig['input'] = { method };

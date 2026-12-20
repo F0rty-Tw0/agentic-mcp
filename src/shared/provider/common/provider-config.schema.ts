@@ -33,6 +33,13 @@ const streamingCommandSchema = z.object({
   outputFormat: outputFormatSchema.optional()
 });
 
+const askStdinSchema = z.strictObject({
+  args: z.array(z.string()).optional(),
+  promptArg: z.string().min(1).optional()
+});
+
+const ASK_STDIN_COMMAND = 'ask';
+const ASK_STDIN_SCOPE_MESSAGE = `stdin is only allowed on commands.${ASK_STDIN_COMMAND}`;
 const START_WITH_ID_COMMAND = 'sessions';
 const START_WITH_ID_SCOPE_MESSAGE = `startWithId is only allowed on commands.${START_WITH_ID_COMMAND}.flags`;
 const commandFlagsSchema = z.object({ startWithId: z.string().min(1).optional() }).catchall(flagValueSchema);
@@ -42,6 +49,7 @@ const commandDefSchema = z.object({
   trailingArgs: z.array(z.string()).optional(),
   flags: commandFlagsSchema.optional(),
   streaming: streamingCommandSchema.optional(),
+  stdin: askStdinSchema.optional(),
   placement: z.enum(['end', 'beforePrompt']).optional()
 });
 
@@ -60,10 +68,19 @@ const checkStartWithIdScope = (commands: CommandDefMap, context: z.RefinementCtx
   }
 };
 
+const checkAskStdinScope = (commands: CommandDefMap, context: z.RefinementCtx): void => {
+  for (const [name, command] of Object.entries(commands)) {
+    const isMisplaced = name !== ASK_STDIN_COMMAND && command.stdin !== undefined;
+    const issue = { code: 'custom' as const, path: [name, 'stdin'], message: ASK_STDIN_SCOPE_MESSAGE };
+
+    if (isMisplaced) context.addIssue(issue);
+  }
+};
+
 const commandMapSchema = z.record(z.string(), commandDefSchema);
 const askRequiredIssue = { message: 'commands must include an "ask" command definition' };
 const askCommandsSchema = commandMapSchema.refine((commands) => 'ask' in commands, askRequiredIssue);
-const commandsSchema = askCommandsSchema.superRefine(checkStartWithIdScope);
+const commandsSchema = askCommandsSchema.superRefine(checkStartWithIdScope).superRefine(checkAskStdinScope);
 
 const inputSchema = z.object({
   method: z.enum(['flag', 'positional', 'stdin'])
@@ -107,6 +124,8 @@ export const providersFileSchema = z.object({
 export type FlagValue = z.infer<typeof flagValueSchema>;
 
 export type SupportLevel = z.infer<typeof supportLevelSchema>;
+
+export type AskStdin = z.infer<typeof askStdinSchema>;
 
 export type CommandDef = z.infer<typeof commandDefSchema>;
 

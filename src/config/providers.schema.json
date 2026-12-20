@@ -118,6 +118,23 @@
             }
           }
         },
+        "stdin": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "ask command only (rejected on any other command): set it when the CLI can read its prompt from stdin. On Windows, a CLI that is a .cmd or .bat file then gets every prompt on stdin, because cmd.exe cannot take a line break in an argument. Every other case is unchanged: .exe CLIs, other platforms, and providers whose input method is already \"stdin\". An empty object leaves the prompt argument out and changes nothing else.",
+          "properties": {
+            "args": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Leading arguments used instead of \"args\" when the prompt goes on stdin. Example: [] to drop a \"-p\" flag that needs a value."
+            },
+            "promptArg": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Argument put where the prompt would have been, for a CLI that needs a marker to read stdin. Example: \"-\" (codex)."
+            }
+          }
+        },
         "placement": {
           "enum": ["end", "beforePrompt"],
           "description": "sessions command only: where native session args go. \"end\" (default) appends them after everything else. \"beforePrompt\" puts them after the dynamic flags and right before a positional prompt, for CLIs whose resume is a subcommand (codex: exec [options] resume <id> <prompt>)."
@@ -129,12 +146,22 @@
       "description": "Map of command names to their definitions. The \"ask\" command is always required. Other commands (e.g. \"review\", \"sessions\") are optional — their presence determines what MCP tools are registered for the provider.",
       "type": "object",
       "properties": {
-        "sessions": { "$ref": "#/$defs/commandDef" }
+        "ask": {
+          "$ref": "#/$defs/commandDef",
+          "properties": {
+            "flags": { "properties": { "startWithId": false } }
+          }
+        },
+        "sessions": {
+          "$ref": "#/$defs/commandDef",
+          "properties": { "stdin": false }
+        }
       },
       "additionalProperties": {
         "$ref": "#/$defs/commandDef",
         "properties": {
-          "flags": { "properties": { "startWithId": false } }
+          "flags": { "properties": { "startWithId": false } },
+          "stdin": false
         }
       },
       "required": ["ask"]

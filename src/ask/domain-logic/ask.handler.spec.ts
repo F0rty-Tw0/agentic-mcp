@@ -122,12 +122,14 @@ describe('handleAsk', () => {
       });
     });
 
-    it('GIVEN valid prompt WHEN handling ask THEN calls buildArgArray with config and resolved args', async () => {
+    it('GIVEN valid prompt WHEN handling ask THEN calls buildArgArray with config, resolved args and the binary path', async () => {
       const context = createAskContext();
 
       await handleAsk(context, { prompt: 'test prompt' });
 
-      expect(buildArgArray).toHaveBeenCalledWith(context.config, expect.objectContaining({ prompt: 'test prompt' }), []);
+      const options = { sessionArgs: [], binaryPath: context.binaryPath };
+
+      expect(buildArgArray).toHaveBeenCalledWith(context.config, expect.objectContaining({ prompt: 'test prompt' }), options);
     });
 
     it('GIVEN provider env without MCP_TOOL_TIMEOUT WHEN handling ask THEN injects default timeout env', async () => {
@@ -232,10 +234,12 @@ describe('handleAsk', () => {
         working_directory: '/home/user/project'
       });
 
+      const options = { sessionArgs: [], binaryPath: context.binaryPath };
+
       expect(buildArgArray).toHaveBeenCalledWith(
         context.config,
         expect.objectContaining({ files: [expect.stringContaining('')] }),
-        []
+        options
       );
     });
 

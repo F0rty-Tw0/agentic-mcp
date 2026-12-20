@@ -17,6 +17,7 @@
         "ask": {
           "args": ["-p"],
           "trailingArgs": ["--output-format", "json"],
+          "stdin": {},
           "flags": {
             "model": "--model",
             "autoMode": {
@@ -61,6 +62,7 @@
         "ask": {
           "args": ["exec"],
           "trailingArgs": ["--json"],
+          "stdin": { "promptArg": "-" },
           "flags": {
             "model": "-m",
             "workingDir": "-C",
@@ -114,6 +116,7 @@
             "-s",
             "--no-color"
           ],
+          "stdin": { "args": [] },
           "flags": {
             "model": "--model",
             "autoMode": ["--yolo"],
@@ -149,6 +152,7 @@
         "ask": {
           "args": ["-p"],
           "trailingArgs": ["--output-format", "json"],
+          "stdin": { "args": [] },
           "flags": {
             "model": "-m",
             "autoMode": ["--approval-mode", "yolo"]
@@ -219,6 +223,7 @@
         "ask": {
           "args": ["run"],
           "trailingArgs": ["--format", "json"],
+          "stdin": {},
           "flags": {
             "model": "-m",
             "file": "--file",
@@ -351,6 +356,7 @@
         "ask": {
           "args": ["exec"],
           "trailingArgs": ["--output-format", "json"],
+          "stdin": {},
           "flags": {
             "model": "-m",
             "workingDir": "--cwd"

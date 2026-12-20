@@ -12,7 +12,8 @@ import type { AskToolArgs, BuiltArgs, ReviewToolArgs } from '../../ask/common';
 import { getFlag, getReviewCommand, resolveAskCommand } from '../../ask/utils';
 import { ValidationError } from '../../shared';
 import type { CommandDef, FlagValue, ProviderConfig } from '../../shared/provider/common';
-import { guardPromptArg, placesSessionArgsBeforePrompt } from '../utils';
+import { placesSessionArgsBeforePrompt } from '../utils';
+import { buildPromptDelivery } from './prompt-delivery.builder';
 
 const REVIEW_BASE_FLAG_KEY = 'base';
 const REVIEW_COMMIT_FLAG_KEY = 'commit';
@@ -127,42 +128,27 @@ const appendReviewScopeArgs = (cliArgs: string[], reviewCmd: CommandDef, args: R
   appendRequiredReviewFlag(cliArgs, reviewCmd, REVIEW_BASE_FLAG_KEY, args.base);
 };
 
-type AppendPromptThenFlagsInput = {
-  readonly cliArgs: string[];
-  readonly askCmd: CommandDef;
-  readonly args: AskToolArgs;
-  readonly promptArg: string;
-  readonly isStdinInput: boolean;
+type BuildArgArrayOptions = {
+  readonly sessionArgs?: string[];
+  readonly binaryPath?: string;
 };
 
-const appendPromptThenFlags = (appendPromptThenFlagsInput: AppendPromptThenFlagsInput): void => {
-  const { cliArgs, askCmd, args, promptArg, isStdinInput } = appendPromptThenFlagsInput;
-
-  if (!isStdinInput) cliArgs.push(promptArg);
-
-  appendOptionalFlags(cliArgs, askCmd, args);
-};
-
-export const buildArgArray = (config: ProviderConfig, args: AskToolArgs, sessionArgs: string[] = []): BuiltArgs => {
-  const cliArgs: string[] = [];
+export const buildArgArray = (config: ProviderConfig, args: AskToolArgs, options: BuildArgArrayOptions = {}): BuiltArgs => {
+  const { sessionArgs = [], binaryPath } = options;
 
   if (!args.prompt) throw new ValidationError('Missing required "prompt" argument');
 
   const { command: askCmd, outputFormat } = resolveAskCommand(config, args.stream_live === true);
-  const isStdinInput = config.input.method === 'stdin';
-  const stdinInput = isStdinInput ? args.prompt : undefined;
-  const promptArg = guardPromptArg(args.prompt);
+  const { leadingArgs, promptArgs, stdinInput } = buildPromptDelivery({ config, askCmd, prompt: args.prompt, binaryPath });
   const sessionArgsBeforePrompt = placesSessionArgsBeforePrompt(config, sessionArgs);
-
-  if (askCmd.args?.length) {
-    cliArgs.push(...askCmd.args);
-  }
+  const cliArgs: string[] = [...leadingArgs];
 
   if (sessionArgsBeforePrompt) {
     appendOptionalFlags(cliArgs, askCmd, args);
-    cliArgs.push(...sessionArgs, promptArg);
+    cliArgs.push(...sessionArgs, ...promptArgs);
   } else {
-    appendPromptThenFlags({ cliArgs, askCmd, args, promptArg, isStdinInput });
+    cliArgs.push(...promptArgs);
+    appendOptionalFlags(cliArgs, askCmd, args);
   }
 
   if (askCmd.trailingArgs?.length) {
