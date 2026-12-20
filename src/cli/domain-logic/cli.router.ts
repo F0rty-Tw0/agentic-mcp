@@ -54,7 +54,7 @@ const extractAskAllCliOptions = (remainingArgs: string[]): AskAllCliOptions => {
 
   const result: AskAllCliOptions = {
     reportPath,
-    sanitizedArgs,
+    sanitizedArgs
   };
 
   return result;
@@ -65,7 +65,7 @@ const buildCliExecutionPlan = (subcommand: CliSubcommand, remainingArgs: string[
     const askAllCliOptions = extractAskAllCliOptions(remainingArgs);
     const result: CliExecutionPlan = {
       args: parseAskAllArgs(askAllCliOptions.sanitizedArgs),
-      reportPath: askAllCliOptions.reportPath,
+      reportPath: askAllCliOptions.reportPath
     };
 
     return result;
@@ -75,7 +75,7 @@ const buildCliExecutionPlan = (subcommand: CliSubcommand, remainingArgs: string[
 
   if (isAskSubcommand) {
     const result: CliExecutionPlan = {
-      args: parseAskArgs(remainingArgs),
+      args: parseAskArgs(remainingArgs)
     };
 
     return result;
@@ -85,14 +85,14 @@ const buildCliExecutionPlan = (subcommand: CliSubcommand, remainingArgs: string[
 
   if (isReviewSubcommand) {
     const result: CliExecutionPlan = {
-      args: parseReviewArgs(remainingArgs),
+      args: parseReviewArgs(remainingArgs)
     };
 
     return result;
   }
 
   const result: CliExecutionPlan = {
-    args: {},
+    args: {}
   };
 
   return result;
@@ -104,7 +104,7 @@ const buildCallCliToolInput = (subcommand: CliSubcommand, args: CliToolArgs, con
       toolName: subcommand,
       args,
       configPath,
-      onProgress: renderCliProgress,
+      onProgress: renderCliProgress
     };
 
     return result;
@@ -113,7 +113,7 @@ const buildCallCliToolInput = (subcommand: CliSubcommand, args: CliToolArgs, con
   const result: CallCliToolInput = {
     toolName: subcommand,
     args,
-    configPath,
+    configPath
   };
 
   return result;

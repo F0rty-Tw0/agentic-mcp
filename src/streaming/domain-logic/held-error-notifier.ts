@@ -15,7 +15,7 @@ export const holdStreamError = (streamNotifier: StreamNotifier): HeldErrorStream
     emitError: (error: string, summary?: AskStreamExecutionSummary): void => {
       streamNotifier.flush();
       heldError = { error, summary };
-    },
+    }
   };
   const releaseError = (): void => {
     if (!heldError) return;

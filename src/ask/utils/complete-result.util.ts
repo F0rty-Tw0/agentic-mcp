@@ -4,14 +4,10 @@ import {
   describeFinishedReason,
   extractCompleteEnvelope,
   extractFinalEnvelope,
-  hasEnvelopeFailure,
+  hasEnvelopeFailure
 } from './result-envelope.util';
 import { MAX_OUTPUT_BYTES } from '../../shared/command-execution/common';
-import type {
-  ExecutionResult,
-  ExecutionTimeoutCause,
-  ResultCompleteDetector,
-} from '../../shared/command-execution/common';
+import type { ExecutionResult, ExecutionTimeoutCause, ResultCompleteDetector } from '../../shared/command-execution/common';
 import type { OutputFormat } from '../../shared/mcp-protocol/common';
 import type { ProviderConfig } from '../../shared/provider/common';
 import type { ResultWarnings } from '../common';

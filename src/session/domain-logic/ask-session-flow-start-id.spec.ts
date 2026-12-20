@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => {
     getNativeSessionId: vi.fn<() => string | undefined>(),
     isNativeStartDisabled: vi.fn<() => boolean>(),
     getPrependContext: vi.fn<() => string>(),
-    buildSessionPrompt: vi.fn<() => string>(),
+    buildSessionPrompt: vi.fn<() => string>()
   };
 
   return result;
@@ -46,7 +46,7 @@ vi.mock('../data-access', () => {
     createOrGet: mocks.createOrGet,
     getNativeSessionId: mocks.getNativeSessionId,
     isNativeStartDisabled: mocks.isNativeStartDisabled,
-    getPrependContext: mocks.getPrependContext,
+    getPrependContext: mocks.getPrependContext
   };
   const result = Object.fromEntries([['SESSION_STORE', sessionStore]]);
 
@@ -66,7 +66,7 @@ const createContext = (flags: CommandDef['flags']): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
   const result: ResolvedProviderEntry = { name: 'test-provider', binaryPath: '/usr/bin/test-cli', config };
 
@@ -81,7 +81,7 @@ const createExecution = (nativeSessionId?: string): AskExecution => {
     sessionMode: 'none',
     responseText: 'ok',
     nativeSessionId,
-    wasCancelled: false,
+    wasCancelled: false
   };
 
   return result;
@@ -96,7 +96,7 @@ const REJECTED_RESPONSE: CallToolResult = { content: REJECTED_TEXT, isError: tru
 const REJECTED_EXECUTION: AskExecution = {
   ...SUCCESSFUL_EXECUTION,
   response: REJECTED_RESPONSE,
-  stderr: REJECTED_STDERR,
+  stderr: REJECTED_STDERR
 };
 const START_CONTEXT = createContext({ resume: ['--resume'], startWithId: '--session-id=' });
 const RESUME_ONLY_CONTEXT = createContext({ resume: ['--resume'] });
@@ -121,7 +121,7 @@ describe('FEATURE: session flow with a caller-chosen native session id', () => {
         sessionId: 'agentic-session',
         prompt: TIER1_PROMPT,
         mode: 'tier1-prepend',
-        startSessionId: GENERATED_ID,
+        startSessionId: GENERATED_ID
       });
     });
 
@@ -167,7 +167,7 @@ describe('FEATURE: session flow with a caller-chosen native session id', () => {
       sessionId: 'agentic-session',
       prompt: 'hello',
       nativeSessionId: GENERATED_ID,
-      mode: 'tier2-native',
+      mode: 'tier2-native'
     });
   });
 
@@ -176,7 +176,7 @@ describe('FEATURE: session flow with a caller-chosen native session id', () => {
       sessionId: 'agentic-session',
       prompt: 'hello',
       nativeSessionId: 'lost-id',
-      mode: 'tier2-native',
+      mode: 'tier2-native'
     };
 
     mocks.runAskInvocation.mockResolvedValueOnce(FAILED_EXECUTION).mockResolvedValueOnce(createExecution());
@@ -212,7 +212,7 @@ describe('FEATURE: session flow with a caller-chosen native session id', () => {
         sessionId: 'agentic-session',
         prompt: 'hello',
         nativeSessionId: 'lost-id',
-        mode: 'tier2-native',
+        mode: 'tier2-native'
       };
 
       mocks.runAskInvocation.mockResolvedValueOnce(FAILED_EXECUTION);

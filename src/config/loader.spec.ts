@@ -31,7 +31,7 @@ const buildProvider = (overrides: Partial<ProviderConfig> = {}): ProviderConfig 
     outputFormat: 'json',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return provider;
@@ -41,7 +41,7 @@ const buildConfig = (providerName: string, providerOverrides: Partial<ProviderCo
   const providers: ProvidersFile['providers'] = { [providerName]: buildProvider(providerOverrides) };
   const config: ProvidersFile = {
     configVersion: 1,
-    providers,
+    providers
   };
 
   return config;
@@ -144,11 +144,7 @@ describe('loadConfig', () => {
 
   it('GIVEN dangerous auto-mode flags WHEN calling warnDangerousFlags THEN a warning is written to stderr', async () => {
     const tempDir = await createTempDir();
-    const configPath = await writeConfig(
-      tempDir,
-      'dangerous.json',
-      buildConfig('unsafe', buildAutoModeOverrides(['--full-auto']))
-    );
+    const configPath = await writeConfig(tempDir, 'dangerous.json', buildConfig('unsafe', buildAutoModeOverrides(['--full-auto'])));
 
     const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 
@@ -163,26 +159,21 @@ describe('loadConfig', () => {
 
   it.each([
     [['--auto'], '--auto'],
-    [['--approval-mode', 'yolo'], 'yolo'],
-  ])(
-    'GIVEN auto-mode flags %j WHEN calling warnDangerousFlags THEN it warns about %s',
-    async (autoModeFlags, dangerousFlag) => {
-      const tempDir = await createTempDir();
-      const configPath = await writeConfig(
-        tempDir,
-        'dangerous-current.json',
-        buildConfig('unsafe', buildAutoModeOverrides(autoModeFlags))
-      );
-      const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
-      const config = await loadConfig({ configPath });
+    [['--approval-mode', 'yolo'], 'yolo']
+  ])('GIVEN auto-mode flags %j WHEN calling warnDangerousFlags THEN it warns about %s', async (autoModeFlags, dangerousFlag) => {
+    const tempDir = await createTempDir();
+    const configPath = await writeConfig(
+      tempDir,
+      'dangerous-current.json',
+      buildConfig('unsafe', buildAutoModeOverrides(autoModeFlags))
+    );
+    const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    const config = await loadConfig({ configPath });
 
-      warnDangerousFlags(config);
+    warnDangerousFlags(config);
 
-      expect(stderrSpy).toHaveBeenCalledWith(
-        expect.stringContaining(`uses dangerous auto-mode flag "${dangerousFlag}"`)
-      );
-    }
-  );
+    expect(stderrSpy).toHaveBeenCalledWith(expect.stringContaining(`uses dangerous auto-mode flag "${dangerousFlag}"`));
+  });
 
   it('GIVEN dangerous flags WHEN filtering by provider name THEN only warns for matching providers', async () => {
     const tempDir = await createTempDir();
@@ -239,7 +230,7 @@ describe('loadConfig', () => {
     const providers: ProvidersFile['providers'] = { missingAsk, safeArray };
     const config: ProvidersFile = {
       configVersion: 1,
-      providers,
+      providers
     };
     const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 

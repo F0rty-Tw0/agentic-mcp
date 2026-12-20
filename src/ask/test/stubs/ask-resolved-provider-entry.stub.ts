@@ -4,5 +4,5 @@ import type { ResolvedProviderEntry } from '../../../shared';
 export const ASK_RESOLVED_PROVIDER_ENTRY_STUB: ResolvedProviderEntry = {
   name: 'test',
   binaryPath: '/usr/bin/test-cli',
-  config: ASK_PROVIDER_CONFIG_STUB,
+  config: ASK_PROVIDER_CONFIG_STUB
 };

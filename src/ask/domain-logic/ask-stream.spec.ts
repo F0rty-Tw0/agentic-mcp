@@ -17,7 +17,7 @@ const { liveNotifier, stopHeartbeat } = vi.hoisted(() => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled: true,
+    enabled: true
   };
   const hoisted = { liveNotifier: notifier, stopHeartbeat: vi.fn() };
 

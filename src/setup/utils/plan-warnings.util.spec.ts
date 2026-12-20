@@ -4,11 +4,7 @@ import { buildPlanWarnings } from './plan-warnings.util';
 import type { SetupMergeStatus, TomlRewriteCause } from '../common';
 import { DEFAULT_CLAUDE_PATH } from '../test/common/setup.const';
 import { CODEX_CONFIG_PATH_STUB } from '../test/stubs/setup-plan.stub';
-import {
-  createClientConfigMergeResult,
-  createPlanWarningsInput,
-  createSetupPlanInput,
-} from '../test/utils/plan-warnings.spec.util';
+import { createClientConfigMergeResult, createPlanWarningsInput, createSetupPlanInput } from '../test/utils/plan-warnings.spec.util';
 
 const KEPT_NOTE = 'so its comments and formatting are not kept (the backup has the original unless --backup never).';
 
@@ -76,7 +72,7 @@ describe('FEATURE: setup plan warnings', () => {
       const warnings = buildPlanWarnings(createPlanWarningsInput({ isClaudeStateOverwrite: true }));
 
       expect(warnings).toStrictEqual([
-        `Overwrite would replace Claude Code's whole state file at ${DEFAULT_CLAUDE_PATH} (account, projects, other servers); it was left unchanged. Run again and use --mode merge.`,
+        `Overwrite would replace Claude Code's whole state file at ${DEFAULT_CLAUDE_PATH} (account, projects, other servers); it was left unchanged. Run again and use --mode merge.`
       ]);
     });
   });
@@ -92,7 +88,7 @@ describe('FEATURE: setup plan warnings', () => {
       const warnings = buildInvalidMergeWarnings('invalid-json');
 
       expect(warnings).toStrictEqual([
-        `Existing config at ${DEFAULT_CLAUDE_PATH} is not valid JSON and was left unchanged (bad shape). Add the agentic-mcp entry by hand.`,
+        `Existing config at ${DEFAULT_CLAUDE_PATH} is not valid JSON and was left unchanged (bad shape). Add the agentic-mcp entry by hand.`
       ]);
     });
 
@@ -100,7 +96,7 @@ describe('FEATURE: setup plan warnings', () => {
       const warnings = buildInvalidMergeWarnings('invalid-toml');
 
       expect(warnings).toStrictEqual([
-        `Existing config at ${DEFAULT_CLAUDE_PATH} could not be merged safely and was left unchanged (bad shape). Add the agentic-mcp entry by hand.`,
+        `Existing config at ${DEFAULT_CLAUDE_PATH} could not be merged safely and was left unchanged (bad shape). Add the agentic-mcp entry by hand.`
       ]);
     });
   });
@@ -110,7 +106,7 @@ describe('FEATURE: setup plan warnings', () => {
       const warnings = buildCodexRewriteWarnings('new-entry');
 
       expect(warnings).toStrictEqual([
-        `Adding the agentic-mcp entry rewrites ${CODEX_CONFIG_PATH_STUB} with a TOML serializer, because a new [mcp_servers.agentic-mcp] table cannot be appended to it (for example, mcp_servers is an inline table), ${KEPT_NOTE}`,
+        `Adding the agentic-mcp entry rewrites ${CODEX_CONFIG_PATH_STUB} with a TOML serializer, because a new [mcp_servers.agentic-mcp] table cannot be appended to it (for example, mcp_servers is an inline table), ${KEPT_NOTE}`
       ]);
     });
 
@@ -118,7 +114,7 @@ describe('FEATURE: setup plan warnings', () => {
       const warnings = buildCodexRewriteWarnings('existing-entry');
 
       expect(warnings).toStrictEqual([
-        `Updating the existing agentic-mcp entry rewrites ${CODEX_CONFIG_PATH_STUB} with a TOML serializer, ${KEPT_NOTE}`,
+        `Updating the existing agentic-mcp entry rewrites ${CODEX_CONFIG_PATH_STUB} with a TOML serializer, ${KEPT_NOTE}`
       ]);
     });
   });
@@ -130,7 +126,7 @@ describe('FEATURE: setup plan warnings', () => {
       const warnings = buildPlanWarnings(createPlanWarningsInput({ input, targetPath: CODEX_CONFIG_PATH_STUB }));
 
       expect(warnings).toStrictEqual([
-        `CODEX_HOME is set, so codex may read /srv/codex/config.toml instead of ${CODEX_CONFIG_PATH_STUB}, which setup writes. If it does, run setup again with --path /srv/codex/config.toml.`,
+        `CODEX_HOME is set, so codex may read /srv/codex/config.toml instead of ${CODEX_CONFIG_PATH_STUB}, which setup writes. If it does, run setup again with --path /srv/codex/config.toml.`
       ]);
     });
   });

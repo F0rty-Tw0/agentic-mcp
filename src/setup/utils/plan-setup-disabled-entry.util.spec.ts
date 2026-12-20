@@ -8,21 +8,21 @@ type AgenticEntry = Readonly<Record<string, unknown>>;
 const ANTIGRAVITY_ENTRY: McpServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
-  timeoutSeconds: 4260,
+  timeoutSeconds: 4260
 };
 
 const OPENCODE_ENTRY: McpServerEntry = {
   type: 'local',
   command: ['npx', '-y', 'agentic-mcp'],
   enabled: true,
-  timeout: 4_260_000,
+  timeout: 4_260_000
 };
 
 const CODEX_ENTRY: McpServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
   tool_timeout_sec: 4260,
-  startup_timeout_sec: 60,
+  startup_timeout_sec: 60
 };
 
 const PLAN_INPUT: SetupPlanInput = {
@@ -33,7 +33,7 @@ const PLAN_INPUT: SetupPlanInput = {
   dryRun: false,
   existingConfigText: undefined,
   agenticServerEntry: ANTIGRAVITY_ENTRY,
-  backup: 'if-exists',
+  backup: 'if-exists'
 };
 
 const DISABLED_TRUE_WARNING =
@@ -110,7 +110,7 @@ describe('FEATURE: setup keeps a disabled agentic-mcp entry disabled', () => {
         ...PLAN_INPUT,
         client: 'codex',
         agenticServerEntry: CODEX_ENTRY,
-        existingConfigText,
+        existingConfigText
       });
 
       expect(result.warnings).toContain(ENABLED_FALSE_WARNING);
@@ -126,7 +126,7 @@ describe('FEATURE: setup keeps a disabled agentic-mcp entry disabled', () => {
         ...PLAN_INPUT,
         client: 'codex',
         agenticServerEntry: CODEX_ENTRY,
-        existingConfigText: configuredText,
+        existingConfigText: configuredText
       });
 
       expect(result.mergeStatusPreview).toBe('unchanged');

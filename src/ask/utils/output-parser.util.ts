@@ -33,11 +33,11 @@ const parseJsonFromMixedOutput = (stdout: string): ParsedProviderOutput | undefi
   if (latestMessage != null) {
     const metadata: ProviderOutputMetadata = {
       outputFormatObserved: 'json',
-      parsed: parsedLines,
+      parsed: parsedLines
     };
     const parsedProviderOutput: ParsedProviderOutput = {
       text: latestMessage,
-      metadata,
+      metadata
     };
 
     return parsedProviderOutput;
@@ -45,11 +45,11 @@ const parseJsonFromMixedOutput = (stdout: string): ParsedProviderOutput | undefi
 
   const fallbackMetadata: ProviderOutputMetadata = {
     outputFormatObserved: 'json',
-    parsed: parsedLines,
+    parsed: parsedLines
   };
   const parsedProviderOutput: ParsedProviderOutput = {
     text: JSON.stringify(parsedLines, null, 2),
-    metadata: fallbackMetadata,
+    metadata: fallbackMetadata
   };
 
   return parsedProviderOutput;
@@ -63,11 +63,11 @@ const parseJson = (stdout: string): ParsedProviderOutput => {
     const text = extractedText ?? parsedText;
     const metadata: ProviderOutputMetadata = {
       outputFormatObserved: 'json',
-      parsed,
+      parsed
     };
     const parsedProviderOutput: ParsedProviderOutput = {
       text,
-      metadata,
+      metadata
     };
 
     return parsedProviderOutput;
@@ -102,11 +102,11 @@ const parseNdjson = (stdout: string): ParsedProviderOutput => {
   const parsedText = extractLatestParsedText(parsedLines) ?? JSON.stringify(parsedLines, null, 2);
   const metadata: ProviderOutputMetadata = {
     outputFormatObserved: 'stream-json',
-    parsed: parsedLines,
+    parsed: parsedLines
   };
   const parsedProviderOutput: ParsedProviderOutput = {
     text: parsedText,
-    metadata,
+    metadata
   };
 
   return parsedProviderOutput;
@@ -120,11 +120,11 @@ export const parseProviderOutput = (stdout: string, outputFormat: OutputFormat):
   if (outputFormat === 'stream-json') return parseNdjson(cleanOutput);
 
   const metadata: ProviderOutputMetadata = {
-    outputFormatObserved: 'text',
+    outputFormatObserved: 'text'
   };
   const parsedProviderOutput: ParsedProviderOutput = {
     text: cleanOutput,
-    metadata,
+    metadata
   };
 
   return parsedProviderOutput;

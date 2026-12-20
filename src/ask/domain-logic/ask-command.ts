@@ -7,7 +7,7 @@ import {
   extractAttemptedModel,
   fetchAvailableModels,
   parseFirstAvailableModel,
-  resolveProviderEnv,
+  resolveProviderEnv
 } from '../../shared';
 import type { ExecutionResult } from '../../shared/command-execution/common';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
@@ -83,7 +83,7 @@ export const buildCommandFailure = async (
     timedOut: result.timedOut,
     timeoutCause: result.timeoutCause,
     stderr: result.stderr,
-    output: buildFailureOutput(context, result),
+    output: buildFailureOutput(context, result)
   };
   const modelHintContext: ModelHintContext = { context, args, stdout: result.stdout, stderr: result.stderr, env };
   const suffix = await resolveModelHint(modelHintContext);

@@ -9,7 +9,7 @@ export {
   SKILL_CONSENT_REASON,
   SKILL_DRY_RUN_REASON,
   SKILL_VERIFICATION_FAILED_REASON,
-  SUPPORTED_CLIENTS,
+  SUPPORTED_CLIENTS
 } from './setup.const';
 
 export { SKILL_CONTENT } from './skill-content';
@@ -30,7 +30,7 @@ export type {
   StdioServerEntry,
   TimeoutKeyRule,
   TimeoutValue,
-  TomlRewriteCause,
+  TomlRewriteCause
 } from './client-target.type';
 
 export type { PlanWarningsInput } from './plan-warnings.type';
@@ -62,5 +62,5 @@ export type {
   SetupWriteIntent,
   SkillInstallDependencies,
   SkillInstallResult,
-  SupportedClient,
+  SupportedClient
 } from './setup.type';

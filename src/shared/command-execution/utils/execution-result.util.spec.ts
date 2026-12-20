@@ -11,7 +11,7 @@ describe('FEATURE: resolveTimeoutCause', () => {
         idleTimedOut: true,
         resultExitStopped: false,
         timeoutMs: 5_000,
-        idleTimeoutMs: 1_000,
+        idleTimeoutMs: 1_000
       });
       const expected: ExecutionTimeoutCause = { kind: 'wall-clock', limitMs: 5_000 };
 
@@ -26,7 +26,7 @@ describe('FEATURE: resolveTimeoutCause', () => {
         idleTimedOut: true,
         resultExitStopped: false,
         timeoutMs: 5_000,
-        idleTimeoutMs: 1_000,
+        idleTimeoutMs: 1_000
       });
       const expected: ExecutionTimeoutCause = { kind: 'idle', limitMs: 1_000 };
 
@@ -40,7 +40,7 @@ describe('FEATURE: resolveTimeoutCause', () => {
         wallClockTimedOut: true,
         idleTimedOut: false,
         resultExitStopped: true,
-        timeoutMs: 5_000,
+        timeoutMs: 5_000
       });
 
       expect(result?.kind).toBe('result-exit');
@@ -54,7 +54,7 @@ describe('FEATURE: resolveTimeoutCause', () => {
         idleTimedOut: false,
         resultExitStopped: true,
         exitedBeforeKill: true,
-        timeoutMs: 5_000,
+        timeoutMs: 5_000
       });
       const expected: ExecutionTimeoutCause = { kind: 'result-exit', limitMs: 0, outputHeldAfterExit: true };
 
@@ -67,7 +67,7 @@ describe('FEATURE: resolveTimeoutCause', () => {
         idleTimedOut: false,
         resultExitStopped: false,
         exitedBeforeKill: true,
-        timeoutMs: 5_000,
+        timeoutMs: 5_000
       });
 
       expect(result).toBeUndefined();
@@ -80,7 +80,7 @@ describe('FEATURE: resolveTimeoutCause', () => {
         wallClockTimedOut: false,
         idleTimedOut: false,
         resultExitStopped: false,
-        timeoutMs: 5_000,
+        timeoutMs: 5_000
       });
 
       expect(result).toBeUndefined();

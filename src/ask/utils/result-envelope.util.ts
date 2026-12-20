@@ -3,7 +3,7 @@ import {
   extractTerminalResultText,
   isProviderJsonRecord,
   parseStructuredLine,
-  splitTrimmedLines,
+  splitTrimmedLines
 } from './output-text.util';
 import { stripAnsi } from '../../shared';
 import type { OutputFormat } from '../../shared/mcp-protocol/common';

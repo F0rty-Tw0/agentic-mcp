@@ -127,7 +127,7 @@ const createPassthroughAdapter = (streamNotifier: StreamNotifier): ProviderLiveO
   const adapter: ProviderLiveOutputAdapter = {
     onStdoutChunk: streamNotifier.onStdoutChunk,
     onStderrChunk: streamNotifier.onStderrChunk,
-    flush: () => undefined,
+    flush: () => undefined
   };
 
   return adapter;
@@ -159,7 +159,7 @@ const createClaudeStreamJsonAdapter = (streamNotifier: StreamNotifier): Provider
       stdoutBuffer = '';
 
       if (remaining.length > 0) emitClaudeProgressLine(streamNotifier, remaining);
-    },
+    }
   };
 
   return adapter;

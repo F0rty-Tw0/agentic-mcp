@@ -37,7 +37,7 @@ const buildProviderMetricsSummaryText = (summary: ProviderMetricsSummary): strin
     `Total calls: ${summary.totalCalls}`,
     'Providers:',
     ...providerLines,
-    buildNextStepLine(summary),
+    buildNextStepLine(summary)
   ];
   const text = lines.join('\n');
 
@@ -51,7 +51,7 @@ export const handleProviderMetrics = async (): Promise<CallToolResult> => {
     const content: CallToolResult['content'] = [{ type: 'text', text }];
     const callToolResult: CallToolResult = {
       content,
-      structuredContent: summary,
+      structuredContent: summary
     };
 
     return callToolResult;
@@ -67,7 +67,7 @@ export const buildProviderMetricsToolDefinition = (): ToolDefinition => {
   const toolDefinition: ToolDefinition = {
     name: 'provider_metrics',
     description: 'See which providers you actually used, how often they succeeded, and how long they took',
-    annotations,
+    annotations
   };
 
   return toolDefinition;

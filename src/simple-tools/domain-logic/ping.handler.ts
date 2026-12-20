@@ -1,13 +1,6 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 
-import {
-  buildMinimalEnv,
-  buildProbeQueueOptions,
-  executeCommand,
-  resolveProviderEnv,
-  stripAnsi,
-  toMcpError,
-} from '../../shared';
+import { buildMinimalEnv, buildProbeQueueOptions, executeCommand, resolveProviderEnv, stripAnsi, toMcpError } from '../../shared';
 import type { ExecutionResult } from '../../shared/command-execution/common';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 
@@ -19,11 +12,11 @@ const createPingResponse = (text: string): CallToolResult => {
   const content: CallToolResult['content'] = [
     {
       type: 'text',
-      text,
-    },
+      text
+    }
   ];
   const pingResponse: CallToolResult = {
-    content,
+    content
   };
 
   return pingResponse;
@@ -68,7 +61,7 @@ export const handlePing = async (context: ResolvedProviderEntry, signal?: AbortS
       env,
       timeoutMs: PING_TIMEOUT_MS,
       providerQueue,
-      signal,
+      signal
     });
 
     if (result.timedOut || result.signal !== null || result.exitCode !== 0) {

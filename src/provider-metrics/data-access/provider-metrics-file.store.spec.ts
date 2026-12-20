@@ -6,11 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ProviderCallRecord, ProviderMetricsFile } from '../common';
 import { parseProviderMetricsFile } from './provider-metrics-file.schema';
-import {
-  appendProviderCallRecord,
-  loadProviderMetricsFile,
-  resetProviderMetricsStoreForTests,
-} from './provider-metrics-file.store';
+import { appendProviderCallRecord, loadProviderMetricsFile, resetProviderMetricsStoreForTests } from './provider-metrics-file.store';
 
 type FsModule = typeof fs;
 
@@ -25,7 +21,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
     rename: vi.fn(actual.rename),
     rm: vi.fn(actual.rm),
     stat: vi.fn(actual.stat),
-    writeFile: vi.fn(actual.writeFile),
+    writeFile: vi.fn(actual.writeFile)
   };
 
   return mockedModule;
@@ -80,7 +76,7 @@ const createProviderCallRecord = (): ProviderCallRecord => {
     provider: 'claude',
     executionTimeMs: 123,
     success: true,
-    calledAt: '2026-01-01T00:01:00.000Z',
+    calledAt: '2026-01-01T00:01:00.000Z'
   };
 
   return providerCallRecord;
@@ -130,7 +126,7 @@ describe('loadProviderMetricsFile', () => {
 
     expect(result).toStrictEqual({
       collectedSince: '2026-02-01T10:00:00.000Z',
-      records: [],
+      records: []
     });
     await expect(readPersistedMetricsFile(metricsFilePath)).rejects.toMatchObject({ code: 'ENOENT' });
   });
@@ -140,7 +136,7 @@ describe('loadProviderMetricsFile', () => {
     const metricsFilePath = await configureMetricsPath();
     const persistedMetricsFile: ProviderMetricsFile = {
       collectedSince: '2026-01-01T00:00:00.000Z',
-      records: [createProviderCallRecord()],
+      records: [createProviderCallRecord()]
     };
 
     await actualFs.mkdir(path.dirname(metricsFilePath), { recursive: true });
@@ -157,7 +153,7 @@ describe('loadProviderMetricsFile', () => {
 
     await expect(loadProviderMetricsFile()).rejects.toMatchObject({
       name: 'ValidationError',
-      message: 'Unable to read provider metrics: permission denied',
+      message: 'Unable to read provider metrics: permission denied'
     });
   });
 });
@@ -193,7 +189,7 @@ describe('appendProviderCallRecord', () => {
 
     expect(result).toStrictEqual({
       collectedSince: '2026-02-02T09:00:00.000Z',
-      records: [providerCallRecord],
+      records: [providerCallRecord]
     });
   });
 });
@@ -226,7 +222,7 @@ describe('resetProviderMetricsStoreForTests', () => {
 
     await expect(resetProviderMetricsStoreForTests()).rejects.toMatchObject({
       name: 'ValidationError',
-      message: 'Unable to clean provider metrics temp files: permission denied',
+      message: 'Unable to clean provider metrics temp files: permission denied'
     });
   });
 });

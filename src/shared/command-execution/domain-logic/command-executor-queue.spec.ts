@@ -25,7 +25,7 @@ type CrossSpawnResult = ChildProcess;
 const queueConfig = {
   providerName: 'codex',
   maxConcurrency: 1,
-  queueTimeoutMs: 50,
+  queueTimeoutMs: 50
 } as const;
 
 describe('executeCommand provider queue', () => {
@@ -48,7 +48,7 @@ describe('executeCommand provider queue', () => {
     const firstPromise = executeCommand({
       ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
       providerQueue: queueConfig,
-      bypassSemaphore: false,
+      bypassSemaphore: false
     });
 
     await Promise.resolve();
@@ -56,7 +56,7 @@ describe('executeCommand provider queue', () => {
     const secondPromise = executeCommand({
       ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
       providerQueue: queueConfig,
-      bypassSemaphore: false,
+      bypassSemaphore: false
     });
     const caughtSecondPromise = secondPromise.catch((value: unknown) => value);
 
@@ -83,7 +83,7 @@ describe('executeCommand provider queue', () => {
     const firstPromise = executeCommand({
       ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
       providerQueue: queueConfig,
-      bypassSemaphore: false,
+      bypassSemaphore: false
     });
 
     await Promise.resolve();
@@ -92,7 +92,7 @@ describe('executeCommand provider queue', () => {
       ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
       providerQueue: queueConfig,
       bypassSemaphore: false,
-      signal: controller.signal,
+      signal: controller.signal
     });
     const caughtSecondPromise = secondPromise.catch((value: unknown) => value);
 

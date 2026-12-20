@@ -44,10 +44,7 @@ export const buildFailedRunExecution = async (
   return execution;
 };
 
-export const buildThrownRunExecution = async (
-  failedRunInput: FailedRunInput,
-  error: unknown
-): Promise<AskExecution> => {
+export const buildThrownRunExecution = async (failedRunInput: FailedRunInput, error: unknown): Promise<AskExecution> => {
   const { context, streamNotifier } = failedRunInput;
   const errorMessage = error instanceof Error ? error.message : 'Unknown error';
   const errorResponse = toErrorResponse(error);

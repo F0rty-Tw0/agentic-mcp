@@ -1,10 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  createResultEnvelopeDetector,
-  resolveResultWarnings,
-  resolveTimeoutResultWarning,
-} from './complete-result.util';
+import { createResultEnvelopeDetector, resolveResultWarnings, resolveTimeoutResultWarning } from './complete-result.util';
 import { MAX_OUTPUT_BYTES } from '../../shared/command-execution/common';
 import type { ExecutionTimeoutCause } from '../../shared/command-execution/common';
 import type { OutputFormat } from '../../shared/mcp-protocol/common';
@@ -37,17 +33,13 @@ const resolveWarning = (stdout: string, outputFormat: OutputFormat, timedOut = t
     config,
     result,
     outputFormat,
-    wasCancelled: false,
+    wasCancelled: false
   });
 
   return warning;
 };
 
-const resolveAttributionWarning = (
-  stdout: string,
-  outputFormat: OutputFormat,
-  timedOut = false
-): string | undefined => {
+const resolveAttributionWarning = (stdout: string, outputFormat: OutputFormat, timedOut = false): string | undefined => {
   const config = { acceptResultOnTimeout: true };
   const result = { stdout, timedOut };
   const resultWarnings = resolveResultWarnings({
@@ -55,7 +47,7 @@ const resolveAttributionWarning = (
     config,
     result,
     outputFormat,
-    wasCancelled: false,
+    wasCancelled: false
   });
 
   return resultWarnings.warning;
@@ -93,7 +85,7 @@ describe('FEATURE: result warnings', () => {
       config: {},
       result,
       outputFormat: 'json',
-      wasCancelled: false,
+      wasCancelled: false
     });
 
     expect(resultWarnings.warning).toBeUndefined();
@@ -249,7 +241,7 @@ describe('FEATURE: timeout result acceptance', () => {
       config,
       result,
       outputFormat: 'json',
-      wasCancelled: false,
+      wasCancelled: false
     });
 
     expect(warning).toBe(

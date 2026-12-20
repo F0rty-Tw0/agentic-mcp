@@ -27,7 +27,7 @@ const validProviderConfig: Providers[string] = {
   env: {},
   outputFormat: 'json',
   commands: validCommands,
-  input: validInput,
+  input: validInput
 };
 
 type ProviderConfigWithoutOutputFormat = Omit<ProvidersFile['providers'][string], 'outputFormat'>;
@@ -67,9 +67,7 @@ const getRequiredAskCommand = (provider: Providers[string]): NonNullable<Provide
   return askCommand;
 };
 
-const getRequiredAskFlags = (
-  provider: Providers[string]
-): NonNullable<Providers[string]['commands']['ask']['flags']> => {
+const getRequiredAskFlags = (provider: Providers[string]): NonNullable<Providers[string]['commands']['ask']['flags']> => {
   const { flags } = getRequiredAskCommand(provider);
 
   if (flags == null) throw new Error(`Expected provider "${provider.command}" to declare ask flags`);
@@ -91,9 +89,7 @@ describe('providers config', () => {
     const parsed = providersFileSchema.safeParse(config);
 
     if (!parsed.success) {
-      throw new Error(
-        parsed.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`).join('\n')
-      );
+      throw new Error(parsed.error.issues.map((issue) => `${issue.path.join('.') || '(root)'}: ${issue.message}`).join('\n'));
     }
 
     expect(parsed.success).toBe(true);
@@ -107,9 +103,7 @@ describe('providers config', () => {
 
     if (parsed.success) throw new Error('Expected provider config without outputFormat to fail validation');
 
-    const outputFormatIssue = parsed.error.issues.find(
-      (issue) => issue.path.join('.') === 'providers.example.outputFormat'
-    );
+    const outputFormatIssue = parsed.error.issues.find((issue) => issue.path.join('.') === 'providers.example.outputFormat');
 
     expect(outputFormatIssue).toBeDefined();
   });
@@ -119,7 +113,7 @@ describe('providers config', () => {
     const sessionsOnlyCommands: Providers[string]['commands'] = { sessions };
     const providerWithoutAsk: ProvidersFile['providers'][string] = {
       ...validProviderConfig,
-      commands: sessionsOnlyCommands,
+      commands: sessionsOnlyCommands
     };
     const parsed = providersFileSchema.safeParse(buildProvidersConfig(providerWithoutAsk));
 
@@ -133,41 +127,31 @@ describe('providers config', () => {
   });
 
   it('GIVEN provider config with stable supportLevel WHEN validating THEN it passes', () => {
-    const parsed = providersFileSchema.safeParse(
-      buildProvidersConfig({ ...validProviderConfig, supportLevel: 'stable' })
-    );
+    const parsed = providersFileSchema.safeParse(buildProvidersConfig({ ...validProviderConfig, supportLevel: 'stable' }));
 
     expect(parsed.success).toBe(true);
   });
 
   it('GIVEN provider config with beta supportLevel WHEN validating THEN it passes', () => {
-    const parsed = providersFileSchema.safeParse(
-      buildProvidersConfig({ ...validProviderConfig, supportLevel: 'beta' })
-    );
+    const parsed = providersFileSchema.safeParse(buildProvidersConfig({ ...validProviderConfig, supportLevel: 'beta' }));
 
     expect(parsed.success).toBe(true);
   });
 
   it('GIVEN provider config with experimental supportLevel WHEN validating THEN it passes', () => {
-    const parsed = providersFileSchema.safeParse(
-      buildProvidersConfig({ ...validProviderConfig, supportLevel: 'experimental' })
-    );
+    const parsed = providersFileSchema.safeParse(buildProvidersConfig({ ...validProviderConfig, supportLevel: 'experimental' }));
 
     expect(parsed.success).toBe(true);
   });
 
   it('GIVEN provider config with community supportLevel WHEN validating THEN it passes', () => {
-    const parsed = providersFileSchema.safeParse(
-      buildProvidersConfig({ ...validProviderConfig, supportLevel: 'community' })
-    );
+    const parsed = providersFileSchema.safeParse(buildProvidersConfig({ ...validProviderConfig, supportLevel: 'community' }));
 
     expect(parsed.success).toBe(true);
   });
 
   it('GIVEN provider config with invalid supportLevel WHEN validating THEN it fails', () => {
-    const parsed = providersFileSchema.safeParse(
-      buildProvidersConfig({ ...validProviderConfig, supportLevel: 'unsupported' })
-    );
+    const parsed = providersFileSchema.safeParse(buildProvidersConfig({ ...validProviderConfig, supportLevel: 'unsupported' }));
 
     expect(parsed.success).toBe(false);
   });
@@ -249,7 +233,7 @@ describe('providers config', () => {
     expect(cursorFlags.workingDir).toBe('--workspace');
     expect(cursorFlags.sandbox).toStrictEqual({
       flag: '--sandbox',
-      values: ['enabled', 'disabled'],
+      values: ['enabled', 'disabled']
     });
   });
 

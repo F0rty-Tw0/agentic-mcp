@@ -16,7 +16,7 @@ export const buildAskToolDefinition = (providerName: string, config: ProviderCon
       `mode: "async", then poll with action: "status" and the returned job_id, so your MCP client's own ` +
       `tool-call timeout cannot cut the run off.`,
     inputSchema: buildAskInputSchema(config, askCmd),
-    annotations,
+    annotations
   };
 
   return definition;
@@ -28,7 +28,7 @@ export const buildSessionsToolDefinition = (providerName: string): ToolDefinitio
     name: `sessions_${providerName}`,
     description: `List known ask sessions for ${providerName}`,
     inputSchema: {},
-    annotations,
+    annotations
   };
 
   return definition;

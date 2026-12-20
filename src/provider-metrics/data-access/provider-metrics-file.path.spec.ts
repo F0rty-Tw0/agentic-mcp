@@ -55,9 +55,7 @@ describe('resolveProviderMetricsFilePath', () => {
 
     const result = resolveProviderMetricsFilePath();
 
-    expect(result).toBe(
-      path.join('/Users/tester', 'Library', 'Application Support', 'agentic-mcp', 'provider-metrics.json')
-    );
+    expect(result).toBe(path.join('/Users/tester', 'Library', 'Application Support', 'agentic-mcp', 'provider-metrics.json'));
   });
 
   it('GIVEN linux and XDG_STATE_HOME WHEN resolved THEN returns the XDG state path', () => {

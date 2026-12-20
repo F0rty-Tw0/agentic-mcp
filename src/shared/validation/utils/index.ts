@@ -5,5 +5,5 @@ export {
   validateModel,
   validatePromptSize,
   validateSessionId,
-  validateWorkingDirectory,
+  validateWorkingDirectory
 } from './validation.util';

@@ -10,7 +10,7 @@ const SUMMARY: AskStreamExecutionSummary = {
   truncated: false,
   stdoutBytes: 0,
   stderrBytes: 10,
-  executionTimeMs: 5,
+  executionTimeMs: 5
 };
 
 const createNotifier = (): StreamNotifier => {
@@ -22,7 +22,7 @@ const createNotifier = (): StreamNotifier => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled: true,
+    enabled: true
   };
 
   return streamNotifier;

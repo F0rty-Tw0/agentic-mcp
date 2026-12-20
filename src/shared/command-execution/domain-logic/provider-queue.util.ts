@@ -12,10 +12,7 @@ const removeQueuedRequest = (waitQueue: QueuedRequest[], queuedRequest: QueuedRe
   return true;
 };
 
-export const cleanupProviderQueueState = (
-  providerStates: Map<string, ProviderQueueState>,
-  providerName: string
-): void => {
+export const cleanupProviderQueueState = (providerStates: Map<string, ProviderQueueState>, providerName: string): void => {
   const state = providerStates.get(providerName);
 
   if (!state || state.activeCount > 0 || state.waitQueue.length > 0) return;
@@ -38,7 +35,7 @@ export const getOrCreateProviderQueueState = (
   const nextState: ProviderQueueState = {
     activeCount: 0,
     maxConcurrency: options.maxConcurrency,
-    waitQueue: [],
+    waitQueue: []
   };
 
   providerStates.set(options.providerName, nextState);
@@ -55,7 +52,7 @@ export const buildLease = (release: () => void): ProviderQueueLease => {
 
       released = true;
       release();
-    },
+    }
   };
 
   return lease;

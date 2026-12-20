@@ -15,11 +15,7 @@ const wasInterrupted = (execution: SessionFlowResult, extra?: ProgressContext): 
   return result;
 };
 
-export const canFallBackToTier1 = (
-  execution: SessionFlowResult,
-  state: SessionFlowState,
-  extra?: ProgressContext
-): boolean => {
+export const canFallBackToTier1 = (execution: SessionFlowResult, state: SessionFlowState, extra?: ProgressContext): boolean => {
   if (!execution.response.isError || state.mode !== 'tier2-native') return false;
 
   const result = !wasInterrupted(execution, extra);
@@ -67,8 +63,7 @@ export const canSessionFlowRetry = (
   startFlag: string | undefined,
   extra?: ProgressContext
 ): boolean => {
-  const result =
-    canRetryWithoutStartFlag(execution, state, startFlag, extra) || canFallBackToTier1(execution, state, extra);
+  const result = canRetryWithoutStartFlag(execution, state, startFlag, extra) || canFallBackToTier1(execution, state, extra);
 
   return result;
 };

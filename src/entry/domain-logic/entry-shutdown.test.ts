@@ -42,7 +42,7 @@ const buildFakeProviderConfig = (pidFile: string): string => {
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
   const providers = { fake };
   const config = { configVersion: 1, providers };
@@ -74,7 +74,7 @@ const startAskAndSigterm = async (directory: string): Promise<ShutdownRun> => {
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [DIST_ENTRY_PATH, '--config', configPath],
-    stderr: 'pipe',
+    stderr: 'pipe'
   });
 
   await client.connect(transport);

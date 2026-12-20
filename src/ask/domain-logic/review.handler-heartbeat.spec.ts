@@ -29,7 +29,7 @@ vi.mock('./ask-runner-response.builder', () => {
       const successResponse: CallToolResult = { content: successContent };
 
       return Promise.resolve(successResponse);
-    }),
+    })
   };
 
   return result;
@@ -103,10 +103,7 @@ describe('FEATURE: review heartbeat', () => {
       pendingExecution.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB);
       await reviewPromise;
 
-      expect(readProgressMessages(sendNotification)).toStrictEqual([
-        'Processing… (0s elapsed)',
-        'Processing… (30s elapsed)',
-      ]);
+      expect(readProgressMessages(sendNotification)).toStrictEqual(['Processing… (0s elapsed)', 'Processing… (30s elapsed)']);
     });
 
     it('WHEN the review has finished THEN no further heartbeat is sent', async () => {

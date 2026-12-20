@@ -5,7 +5,7 @@ import { runSetup } from './setup-cli';
 
 const TEST_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
@@ -20,7 +20,7 @@ const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
     configText: '{"mcpServers":{"agentic-mcp":{"command":"npx","args":["-y","agentic-mcp"]}}}\n',
     warnings: [],
     notes: [],
-    ...overrides,
+    ...overrides
   };
 
   return plan;
@@ -31,7 +31,7 @@ const createApplyResult = (overrides?: Partial<SetupApplyResult>): SetupApplyRes
     status: 'written',
     path: '/tmp/claude_desktop_config.json',
     backupPath: undefined,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -67,7 +67,7 @@ const createDependencies = (overrides?: Record<string, unknown>): Record<string,
     stdoutWrite: vi.fn(),
     stderrWrite: vi.fn(),
     isInteractive: false,
-    setExitCode: vi.fn(),
+    setExitCode: vi.fn()
   };
 
   const result = { ...defaults, ...overrides };
@@ -90,7 +90,7 @@ describe('runSetup', () => {
         client: 'cursor',
         mode: 'overwrite',
         pathOverride: '/tmp/custom.json',
-        backup: 'always',
+        backup: 'always'
       })
     );
     expect(applySetupPlan).toHaveBeenCalledTimes(1);
@@ -98,16 +98,11 @@ describe('runSetup', () => {
 
   it('GIVEN --output json WHEN running setup THEN prints JSON contract', async () => {
     const stdoutWrite = vi.fn<(message: string) => void>();
-    const buildSetupPlan = vi.fn(() =>
-      createPlan({ dryRun: true, writeIntent: 'skip', mergeStatusPreview: 'created' })
-    );
+    const buildSetupPlan = vi.fn(() => createPlan({ dryRun: true, writeIntent: 'skip', mergeStatusPreview: 'created' }));
     const skippedResult = createApplyResult({ status: 'skipped', path: undefined });
     const applySetupPlan = vi.fn().mockResolvedValue(skippedResult);
 
-    await runSetup(
-      ['--output', 'json', '--dry-run'],
-      createDependencies({ buildSetupPlan, applySetupPlan, stdoutWrite })
-    );
+    await runSetup(['--output', 'json', '--dry-run'], createDependencies({ buildSetupPlan, applySetupPlan, stdoutWrite }));
 
     const output = stdoutWrite.mock.calls.map((call) => call[0]).join('');
     const parsed = JSON.parse(output) as JsonSetupOutput;
@@ -134,7 +129,7 @@ describe('runSetup', () => {
       ['--dry-run'],
       createDependencies({
         buildSetupPlan: vi.fn(() => createPlan({ dryRun: true, writeIntent: 'skip' })),
-        applySetupPlan,
+        applySetupPlan
       })
     );
 
@@ -147,7 +142,7 @@ describe('runSetup', () => {
     const generateClientConfigEntry = vi.fn(() => TEST_SERVER_ENTRY);
     const installSkill = vi.fn().mockResolvedValue({
       status: 'installed',
-      skillPath: '/home/dev/.claude/skills/using-agentic-mcp/SKILL.md',
+      skillPath: '/home/dev/.claude/skills/using-agentic-mcp/SKILL.md'
     });
     const stdoutWrite = vi.fn<(message: string) => void>();
 
@@ -158,7 +153,7 @@ describe('runSetup', () => {
         buildSetupPlan,
         generateClientConfigEntry,
         installSkill,
-        stdoutWrite,
+        stdoutWrite
       })
     );
 
@@ -186,7 +181,7 @@ describe('runSetup', () => {
         applySetupPlan,
         stdoutWrite,
         isInteractive: true,
-        promptConfirm,
+        promptConfirm
       })
     );
 
@@ -232,10 +227,7 @@ describe('runSetup', () => {
     const manualResult = createApplyResult({ status: 'manual', path: undefined });
     const applySetupPlan = vi.fn().mockResolvedValue(manualResult);
 
-    await runSetup(
-      ['--client', 'generic', '--yes'],
-      createDependencies({ buildSetupPlan, applySetupPlan, readConfigFile })
-    );
+    await runSetup(['--client', 'generic', '--yes'], createDependencies({ buildSetupPlan, applySetupPlan, readConfigFile }));
 
     expect(readConfigFile).not.toHaveBeenCalled();
     expect(buildSetupPlan).toHaveBeenCalledWith(expect.objectContaining({ existingConfigText: undefined }));
@@ -244,7 +236,7 @@ describe('runSetup', () => {
   it('GIVEN detected providers WHEN running setup THEN passes them to generateClientConfigEntry', async () => {
     const providers: DetectedProvider[] = [
       { name: 'claude', available: true, binaryPath: '/usr/bin/claude' },
-      { name: 'copilot', available: false },
+      { name: 'copilot', available: false }
     ];
     const generateClientConfigEntry = vi.fn(() => TEST_SERVER_ENTRY);
     const detectInstalledProviders = vi.fn().mockResolvedValue(providers);
@@ -289,7 +281,7 @@ describe('runSetup', () => {
         buildSetupPlan: vi.fn(() => createPlan({ writeIntent: 'skip', dryRun: true })),
         applySetupPlan,
         isInteractive: true,
-        promptConfirm,
+        promptConfirm
       })
     );
 
@@ -309,7 +301,7 @@ describe('runSetup', () => {
       applySetupPlan,
       homeDirectory: '/home/dev',
       isInteractive: false,
-      setExitCode: vi.fn(),
+      setExitCode: vi.fn()
     });
 
     const writtenChunks = stderrWriteSpy.mock.calls.map((call) => decodeWriteChunk(call[0]));
@@ -333,7 +325,7 @@ describe('runSetup', () => {
       applySetupPlan,
       homeDirectory: '/home/dev',
       isInteractive: false,
-      setExitCode: vi.fn(),
+      setExitCode: vi.fn()
     });
 
     const writtenChunks = stdoutWriteSpy.mock.calls.map((call) => decodeWriteChunk(call[0]));

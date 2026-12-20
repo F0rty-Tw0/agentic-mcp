@@ -1,9 +1,4 @@
-import type {
-  ExecutionResult,
-  ExecutionTimeoutCause,
-  ResolveExecutionResultInput,
-  ResolveTimeoutCauseInput,
-} from '../common';
+import type { ExecutionResult, ExecutionTimeoutCause, ResolveExecutionResultInput, ResolveTimeoutCauseInput } from '../common';
 
 const resolveStopCause = (input: ResolveTimeoutCauseInput): ExecutionTimeoutCause | undefined => {
   const { wallClockTimedOut, idleTimedOut, resultExitStopped, timeoutMs, idleTimeoutMs } = input;
@@ -50,7 +45,7 @@ export const resolveExecutionResult = (input: ResolveExecutionResultInput): Exec
     truncated: stdout.truncated() || stderr.truncated(),
     stdoutBytes: stdout.bytes(),
     stderrBytes: stderr.bytes(),
-    executionTimeMs,
+    executionTimeMs
   };
 
   return executionResult;

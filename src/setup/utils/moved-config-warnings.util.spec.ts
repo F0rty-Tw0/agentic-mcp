@@ -17,7 +17,7 @@ const createInput = (env: SetupEnv): SetupPlanInput => {
     existingConfigText: undefined,
     agenticServerEntry: AGENTIC_SERVER_ENTRY,
     backup: 'if-exists',
-    env,
+    env
   };
 
   return input;
@@ -31,7 +31,7 @@ describe('FEATURE: warnings for a client config moved by an environment variable
       const result = buildMovedConfigWarnings(createInput(env), OPENCODE_PATH);
 
       expect(result).toStrictEqual([
-        'OPENCODE_CONFIG is set, so opencode may read /srv/opencode.json instead of /home/dev/.config/opencode/opencode.json, which setup writes. If it does, run setup again with --path /srv/opencode.json.',
+        'OPENCODE_CONFIG is set, so opencode may read /srv/opencode.json instead of /home/dev/.config/opencode/opencode.json, which setup writes. If it does, run setup again with --path /srv/opencode.json.'
       ]);
     });
   });

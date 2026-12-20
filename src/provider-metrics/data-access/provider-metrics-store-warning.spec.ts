@@ -7,10 +7,7 @@ import type { ProviderCallRecord, ProviderMetricsFile, ProviderMetricsSummary } 
 
 type AppendProviderCallRecord = (record: ProviderCallRecord) => Promise<void>;
 type LoadProviderMetricsFile = () => Promise<ProviderMetricsFile>;
-type BuildProviderMetricsSummary = (
-  providerMetricsFile: ProviderMetricsFile,
-  metricsFilePath: string
-) => ProviderMetricsSummary;
+type BuildProviderMetricsSummary = (providerMetricsFile: ProviderMetricsFile, metricsFilePath: string) => ProviderMetricsSummary;
 type ResetProviderMetricsStoreForTests = () => Promise<void>;
 type ResolveProviderMetricsFilePath = () => string;
 type NowIso = () => string;
@@ -22,7 +19,7 @@ const providerMetricsStoreMocks = vi.hoisted(() => {
     loadProviderMetricsFile: vi.fn<LoadProviderMetricsFile>(),
     buildProviderMetricsSummary: vi.fn<BuildProviderMetricsSummary>(),
     resetProviderMetricsStoreForTests: vi.fn<ResetProviderMetricsStoreForTests>(),
-    resolveProviderMetricsFilePath: vi.fn<ResolveProviderMetricsFilePath>(),
+    resolveProviderMetricsFilePath: vi.fn<ResolveProviderMetricsFilePath>()
   };
 
   return result;
@@ -30,7 +27,7 @@ const providerMetricsStoreMocks = vi.hoisted(() => {
 
 vi.mock('../../shared', () => {
   const mockedModule = {
-    nowIso: providerMetricsStoreMocks.nowIso,
+    nowIso: providerMetricsStoreMocks.nowIso
   };
 
   return mockedModule;
@@ -40,7 +37,7 @@ vi.mock('./provider-metrics-file.store', () => {
   const mockedModule = {
     appendProviderCallRecord: providerMetricsStoreMocks.appendProviderCallRecord,
     loadProviderMetricsFile: providerMetricsStoreMocks.loadProviderMetricsFile,
-    resetProviderMetricsStoreForTests: providerMetricsStoreMocks.resetProviderMetricsStoreForTests,
+    resetProviderMetricsStoreForTests: providerMetricsStoreMocks.resetProviderMetricsStoreForTests
   };
 
   return mockedModule;
@@ -48,7 +45,7 @@ vi.mock('./provider-metrics-file.store', () => {
 
 vi.mock('./provider-metrics-file.path', () => {
   const mockedModule = {
-    resolveProviderMetricsFilePath: providerMetricsStoreMocks.resolveProviderMetricsFilePath,
+    resolveProviderMetricsFilePath: providerMetricsStoreMocks.resolveProviderMetricsFilePath
   };
 
   return mockedModule;
@@ -56,7 +53,7 @@ vi.mock('./provider-metrics-file.path', () => {
 
 vi.mock('./provider-metrics-summary.builder', () => {
   const mockedModule = {
-    buildProviderMetricsSummary: providerMetricsStoreMocks.buildProviderMetricsSummary,
+    buildProviderMetricsSummary: providerMetricsStoreMocks.buildProviderMetricsSummary
   };
 
   return mockedModule;
@@ -67,7 +64,7 @@ const createProviderCallRecord = (): ProviderCallRecord => {
     provider: 'claude',
     executionTimeMs: 10,
     success: true,
-    calledAt: '2026-01-01T00:01:00.000Z',
+    calledAt: '2026-01-01T00:01:00.000Z'
   };
 
   return providerCallRecord;
@@ -76,7 +73,7 @@ const createProviderCallRecord = (): ProviderCallRecord => {
 const createProviderMetricsFile = (): ProviderMetricsFile => {
   const providerMetricsFile: ProviderMetricsFile = {
     collectedSince: '2026-01-01T00:00:00.000Z',
-    records: [createProviderCallRecord()],
+    records: [createProviderCallRecord()]
   };
 
   return providerMetricsFile;
@@ -84,10 +81,7 @@ const createProviderMetricsFile = (): ProviderMetricsFile => {
 
 const METRICS_FILE_PATH = '/tmp/provider-metrics.json';
 
-const createProviderMetricsSummary = (
-  providerMetricsFile: ProviderMetricsFile,
-  metricsFilePath: string
-): ProviderMetricsSummary => {
+const createProviderMetricsSummary = (providerMetricsFile: ProviderMetricsFile, metricsFilePath: string): ProviderMetricsSummary => {
   const providers = [
     {
       provider: 'claude',
@@ -96,14 +90,14 @@ const createProviderMetricsSummary = (
       failureCount: 0,
       totalExecutionTimeMs: 10,
       avgExecutionTimeMs: 10,
-      lastCallAt: '2026-01-01T00:01:00.000Z',
-    },
+      lastCallAt: '2026-01-01T00:01:00.000Z'
+    }
   ];
   const providerMetricsSummary: ProviderMetricsSummary = {
     collectedSince: providerMetricsFile.collectedSince,
     metricsFilePath,
     totalCalls: 1,
-    providers,
+    providers
   };
 
   return providerMetricsSummary;
@@ -165,7 +159,7 @@ describe('provider-metrics-store warning handling', () => {
       provider: 'gemini',
       executionTimeMs: 250,
       success: false,
-      calledAt: '2026-03-10T00:00:00.000Z',
+      calledAt: '2026-03-10T00:00:00.000Z'
     });
     expect(stderrSpy).toHaveBeenCalledWith('Warning: failed to persist provider metrics: disk full\n');
   });
@@ -193,14 +187,12 @@ describe('provider-metrics-store warning handling', () => {
 
       return loadedProviderMetricsFile;
     });
-    const buildProviderMetricsSummary = vi.fn<BuildProviderMetricsSummary>(
-      (loadedProviderMetricsFile, metricsFilePath) => {
-        expect(loadedProviderMetricsFile).toStrictEqual(providerMetricsFile);
-        expect(metricsFilePath).toBe(METRICS_FILE_PATH);
+    const buildProviderMetricsSummary = vi.fn<BuildProviderMetricsSummary>((loadedProviderMetricsFile, metricsFilePath) => {
+      expect(loadedProviderMetricsFile).toStrictEqual(providerMetricsFile);
+      expect(metricsFilePath).toBe(METRICS_FILE_PATH);
 
-        return providerMetricsSummary;
-      }
-    );
+      return providerMetricsSummary;
+    });
 
     providerMetricsStoreMocks.loadProviderMetricsFile.mockImplementation(loadProviderMetricsFile);
     providerMetricsStoreMocks.buildProviderMetricsSummary.mockImplementation(buildProviderMetricsSummary);

@@ -6,17 +6,13 @@ import type { OutputFormat } from '../../shared/mcp-protocol/common';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskExecution } from '../common';
 
-export const buildFailureExecution = (
-  response: CallToolResult,
-  wasCancelled: boolean,
-  wasStopped = false
-): AskExecution => {
+export const buildFailureExecution = (response: CallToolResult, wasCancelled: boolean, wasStopped = false): AskExecution => {
   const result: AskExecution = {
     response,
     sessionMode: 'none',
     responseText: '',
     wasCancelled,
-    wasStopped,
+    wasStopped
   };
 
   return result;
@@ -36,7 +32,7 @@ export const buildExecution = (
     sessionMode: 'none',
     responseText,
     nativeSessionId: extractNativeSessionId(context.name, stripAnsi(stdout), outputFormat),
-    wasCancelled: false,
+    wasCancelled: false
   };
 
   return result;

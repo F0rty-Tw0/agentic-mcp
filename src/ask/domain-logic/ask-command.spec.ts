@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => {
     parseFirstAvailableModel: vi.fn(),
     selectClosestAvailableModel: vi.fn(),
     buildModelHint: vi.fn(),
-    executeCommand: vi.fn(),
+    executeCommand: vi.fn()
   };
 
   return result;
@@ -36,7 +36,7 @@ vi.mock('../../shared/validation/utils/validation.util', () => {
     validateSessionId: mocks.validateSessionId,
     validateWorkingDirectory: mocks.validateWorkingDirectory,
     validateFiles: mocks.validateFiles,
-    modelRegex: mocks.modelRegex,
+    modelRegex: mocks.modelRegex
   };
 
   return result;
@@ -44,7 +44,7 @@ vi.mock('../../shared/validation/utils/validation.util', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const result = {
-    buildMinimalEnv: mocks.buildMinimalEnv,
+    buildMinimalEnv: mocks.buildMinimalEnv
   };
 
   return result;
@@ -52,7 +52,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const result = {
-    stripAnsi: mocks.stripAnsi,
+    stripAnsi: mocks.stripAnsi
   };
 
   return result;
@@ -65,7 +65,7 @@ vi.mock('../../shared/provider/utils/model-error.util', () => {
     fetchAvailableModels: mocks.fetchAvailableModels,
     parseFirstAvailableModel: mocks.parseFirstAvailableModel,
     selectClosestAvailableModel: mocks.selectClosestAvailableModel,
-    buildModelHint: mocks.buildModelHint,
+    buildModelHint: mocks.buildModelHint
   };
 
   return result;
@@ -73,7 +73,7 @@ vi.mock('../../shared/provider/utils/model-error.util', () => {
 
 vi.mock('../../shared/provider/domain-logic/provider-env-resolver', () => {
   const result = {
-    resolveProviderEnv: mocks.resolveProviderEnv,
+    resolveProviderEnv: mocks.resolveProviderEnv
   };
 
   return result;
@@ -81,7 +81,7 @@ vi.mock('../../shared/provider/domain-logic/provider-env-resolver', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const result = {
-    executeCommand: mocks.executeCommand,
+    executeCommand: mocks.executeCommand
   };
 
   return result;
@@ -90,7 +90,7 @@ vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
 const buildProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderConfig => {
   const ask = { args: [] };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const result: ProviderConfig = {
@@ -102,7 +102,7 @@ const buildProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderC
     outputFormat: 'text',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -113,7 +113,7 @@ const buildContext = (overrides: Partial<ResolvedProviderEntry> = {}): ResolvedP
     name: 'test-provider',
     binaryPath: '/usr/bin/test',
     config: buildProviderConfig(),
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -152,7 +152,7 @@ describe('resolveModelHint', () => {
       args,
       stdout: 'some output',
       stderr: '',
-      env: {},
+      env: {}
     });
 
     expect(result).toBe('');
@@ -173,7 +173,7 @@ describe('resolveModelHint', () => {
       args,
       stdout: 'error output',
       stderr: 'model not found',
-      env: TEST_MINIMAL_ENV_STUB,
+      env: TEST_MINIMAL_ENV_STUB
     });
 
     expect(mocks.fetchAvailableModels).toHaveBeenCalledWith(context, TEST_MINIMAL_ENV_STUB, mocks.executeCommand);
@@ -195,7 +195,7 @@ describe('resolveModelHint', () => {
       args,
       stdout: '',
       stderr: '',
-      env: {},
+      env: {}
     });
 
     expect(mocks.extractAttemptedModel).not.toHaveBeenCalled();
@@ -218,7 +218,7 @@ describe('buildCommandFailure', () => {
       truncated: false,
       stdoutBytes: 0,
       stderrBytes: 21,
-      executionTimeMs: 100,
+      executionTimeMs: 100
     };
 
     const error = await buildCommandFailure(context, args, TEST_MINIMAL_ENV_STUB, result);
@@ -249,7 +249,7 @@ describe('buildCommandFailure', () => {
       truncated: false,
       stdoutBytes: 15,
       stderrBytes: 0,
-      executionTimeMs: 100,
+      executionTimeMs: 100
     };
 
     const error = await buildCommandFailure(context, args, env, result);
@@ -272,7 +272,7 @@ describe('buildCommandFailure', () => {
       truncated: false,
       stdoutBytes: 0,
       stderrBytes: 0,
-      executionTimeMs: 100,
+      executionTimeMs: 100
     };
 
     const error = await buildCommandFailure(context, args, {}, result);
@@ -295,7 +295,7 @@ describe('buildCommandFailure', () => {
       truncated: false,
       stdoutBytes: 0,
       stderrBytes: 0,
-      executionTimeMs: 100,
+      executionTimeMs: 100
     };
 
     const error = await buildCommandFailure(context, args, {}, result);

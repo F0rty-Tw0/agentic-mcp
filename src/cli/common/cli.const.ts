@@ -2,14 +2,7 @@ export const ASK_ALL_PROVIDER_FLAGS: string[] = ['--provider', '--providers'];
 
 export const ASK_ALL_MODEL_FLAGS: string[] = ['--model', '--models'];
 
-export const ASK_ALL_VALUE_FLAGS: string[] = [
-  '--config',
-  '--context',
-  '--model',
-  '--providers',
-  '--system-prompt',
-  '--working-dir',
-];
+export const ASK_ALL_VALUE_FLAGS: string[] = ['--config', '--context', '--model', '--providers', '--system-prompt', '--working-dir'];
 
 export const ASK_ALL_BOOLEAN_FLAGS: string[] = ['--include-structured', '--stream-live'];
 

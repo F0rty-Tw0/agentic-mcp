@@ -12,7 +12,7 @@ describe('stream event types', () => {
       sequence: 1,
       channel: 'stdout',
       chunk: 'hello',
-      timestamp: '2026-02-21T00:00:00.000Z',
+      timestamp: '2026-02-21T00:00:00.000Z'
     };
 
     expect(event.schema).toBe('agentic-mcp.ask.stream.v1');

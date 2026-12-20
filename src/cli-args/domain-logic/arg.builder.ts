@@ -6,7 +6,7 @@ import {
   FLAG_MODEL,
   FLAG_SANDBOX,
   FLAG_SYSTEM_PROMPT,
-  FLAG_WORKING_DIR,
+  FLAG_WORKING_DIR
 } from '../../ask/common';
 import type { AskToolArgs, BuiltArgs, ReviewToolArgs } from '../../ask/common';
 import { getFlag, getReviewCommand, resolveAskCommand } from '../../ask/utils';
@@ -38,20 +38,13 @@ const resolveFlagToArgs = (flagValue?: FlagValue, argValue?: string): string[] =
   const isAllowedValue = flagValue.values.includes(argValue);
 
   if (!isAllowedValue) {
-    throw new ValidationError(
-      `Invalid value "${argValue}" for flag "${flagValue.flag}". Allowed: ${flagValue.values.join(', ')}`
-    );
+    throw new ValidationError(`Invalid value "${argValue}" for flag "${flagValue.flag}". Allowed: ${flagValue.values.join(', ')}`);
   }
 
   return [flagValue.flag, argValue];
 };
 
-const appendValueFlag = (
-  cliArgs: string[],
-  commandDef: CommandDef,
-  flagKey: string,
-  value?: string | boolean
-): void => {
+const appendValueFlag = (cliArgs: string[], commandDef: CommandDef, flagKey: string, value?: string | boolean): void => {
   if (!value) return;
 
   const flag = getFlag(commandDef, flagKey);
@@ -72,9 +65,7 @@ const appendFileFlags = (cliArgs: string[], askCmd: CommandDef, files?: AskToolA
   if (!flag) return;
 
   if (typeof flag !== 'string') {
-    throw new ValidationError(
-      `File flag must be a simple string flag, got ${Array.isArray(flag) ? 'array' : 'object'}`
-    );
+    throw new ValidationError(`File flag must be a simple string flag, got ${Array.isArray(flag) ? 'array' : 'object'}`);
   }
 
   for (const file of files) {

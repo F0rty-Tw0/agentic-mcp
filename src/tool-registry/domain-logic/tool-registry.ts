@@ -15,7 +15,7 @@ import {
   buildPingToolDefinition,
   handleHelp,
   handleListProviders,
-  handlePing,
+  handlePing
 } from '../../simple-tools';
 import { toInputSchema } from '../utils/input-schema.util';
 import { toProgressContext } from '../utils/progress-context.util';
@@ -27,18 +27,14 @@ const registerAskTool = (server: McpServer, provider: ResolvedProviderEntry): vo
   const askConfig = {
     description: askDef.description,
     inputSchema: toInputSchema(askDef.inputSchema),
-    annotations: askDef.annotations,
+    annotations: askDef.annotations
   };
 
-  server.registerTool(
-    askDef.name,
-    askConfig,
-    async (args: AskToolArgs, ctx: ServerContext): Promise<CallToolResult> => {
-      const progressContext = toProgressContext(ctx);
+  server.registerTool(askDef.name, askConfig, async (args: AskToolArgs, ctx: ServerContext): Promise<CallToolResult> => {
+    const progressContext = toProgressContext(ctx);
 
-      return handleAsk(provider, args, progressContext);
-    }
-  );
+    return handleAsk(provider, args, progressContext);
+  });
 };
 
 const registerProviderTools = (server: McpServer, provider: ResolvedProviderEntry): void => {
@@ -51,7 +47,7 @@ const registerProviderTools = (server: McpServer, provider: ResolvedProviderEntr
     const reviewConfig = {
       description: reviewDef.description,
       inputSchema: toInputSchema(reviewDef.inputSchema),
-      annotations: reviewDef.annotations,
+      annotations: reviewDef.annotations
     };
 
     server.registerTool(reviewDef.name, reviewConfig, async (args, ctx): Promise<CallToolResult> => {
@@ -68,7 +64,7 @@ const registerProviderTools = (server: McpServer, provider: ResolvedProviderEntr
     const sessionsConfig = {
       description: sessionsDef.description,
       annotations: sessionsDef.annotations,
-      inputSchema: toInputSchema(sessionsDef.inputSchema),
+      inputSchema: toInputSchema(sessionsDef.inputSchema)
     };
 
     server.registerTool(sessionsDef.name, sessionsConfig, (): CallToolResult => handleSessions(name));
@@ -77,7 +73,7 @@ const registerProviderTools = (server: McpServer, provider: ResolvedProviderEntr
   const pingDef = buildPingToolDefinition(name);
   const pingConfig = {
     description: pingDef.description,
-    annotations: pingDef.annotations,
+    annotations: pingDef.annotations
   };
 
   server.registerTool(pingDef.name, pingConfig, async (ctx: ServerContext): Promise<CallToolResult> => {
@@ -89,7 +85,7 @@ const registerProviderTools = (server: McpServer, provider: ResolvedProviderEntr
   const helpDef = buildHelpToolDefinition(name);
   const helpConfig = {
     description: helpDef.description,
-    annotations: helpDef.annotations,
+    annotations: helpDef.annotations
   };
 
   server.registerTool(helpDef.name, helpConfig, async (ctx: ServerContext): Promise<CallToolResult> => {
@@ -113,7 +109,7 @@ export const registerAllTools = (
   const askAllConfig = {
     description: askAllDef.description,
     inputSchema: toInputSchema(askAllDef.inputSchema),
-    annotations: askAllDef.annotations,
+    annotations: askAllDef.annotations
   };
 
   server.registerTool(askAllDef.name, askAllConfig, async (args, ctx): Promise<CallToolResult> => {
@@ -133,7 +129,7 @@ export const registerAllTools = (
 
   const config = {
     description: listDef.description,
-    annotations: listDef.annotations,
+    annotations: listDef.annotations
   };
 
   server.registerTool(listDef.name, config, (): CallToolResult => handleListProviders(allProviders));

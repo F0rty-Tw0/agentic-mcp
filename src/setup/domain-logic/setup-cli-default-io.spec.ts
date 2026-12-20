@@ -7,13 +7,13 @@ const processMocks = vi.hoisted(() => {
   const stderrWrite = vi.fn<(text: string | Uint8Array) => boolean>().mockReturnValue(true);
   const stdout = {
     isTTY: true,
-    write: stdoutWrite,
+    write: stdoutWrite
   };
   const stderr = {
-    write: stderrWrite,
+    write: stderrWrite
   };
   const stdin = {
-    isTTY: true,
+    isTTY: true
   };
 
   const processDefault = { stdin, stdout, stderr };
@@ -23,7 +23,7 @@ const processMocks = vi.hoisted(() => {
     stderrWrite,
     stdin,
     stdout,
-    stdoutWrite,
+    stdoutWrite
   };
 
   return hoistedProcessMocks;
@@ -37,7 +37,7 @@ vi.mock('node:process', () => {
 
 const TEST_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
@@ -52,7 +52,7 @@ const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
     configText: '{"mcpServers":{"agentic-mcp":{"command":"npx","args":["-y","agentic-mcp"]}}}\n',
     warnings: [],
     notes: [],
-    ...overrides,
+    ...overrides
   };
 
   return plan;
@@ -63,7 +63,7 @@ const createApplyResult = (overrides: Partial<SetupApplyResult> = {}): SetupAppl
     status: 'written',
     path: '/tmp/claude_desktop_config.json',
     backupPath: undefined,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -78,12 +78,12 @@ const createDependencies = (overrides: Partial<SetupCliDependencies> = {}): Part
     installSkill: async () => {
       return Promise.resolve({
         status: 'installed',
-        skillPath: '/home/dev/.claude/skills/using-agentic-mcp/SKILL.md',
+        skillPath: '/home/dev/.claude/skills/using-agentic-mcp/SKILL.md'
       });
     },
     homeDirectory: '/home/dev',
     readConfigFile: async () => Promise.resolve('{"mcpServers":{}}'),
-    ...overrides,
+    ...overrides
   };
 
   return dependencies;

@@ -7,7 +7,7 @@ import type { DetectedProvider } from '../../common';
 const CLAUDE_TEST_PROVIDER: DetectedProvider = {
   name: 'claude',
   available: true,
-  binaryPath: '/usr/bin/claude',
+  binaryPath: '/usr/bin/claude'
 };
 
 export const TEST_PROVIDERS: DetectedProvider[] = [CLAUDE_TEST_PROVIDER];

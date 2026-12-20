@@ -15,7 +15,7 @@ describe('toMcpError', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 
@@ -28,14 +28,14 @@ describe('toMcpError', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 
   it('GIVEN a CommandExecutionError with stderr WHEN converted THEN includes stderr in response', () => {
     const error = new CommandExecutionError('spawn failed', {
       exitCode: 2,
-      stderr: 'permission denied',
+      stderr: 'permission denied'
     });
 
     const result = toMcpError(error);
@@ -60,7 +60,7 @@ describe('toMcpError', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 
@@ -71,7 +71,7 @@ describe('toMcpError', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 
@@ -82,7 +82,7 @@ describe('toMcpError', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 
@@ -93,7 +93,7 @@ describe('toMcpError', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 
@@ -104,7 +104,7 @@ describe('toMcpError', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 

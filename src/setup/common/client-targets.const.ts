@@ -44,7 +44,7 @@ const CLAUDE_CODE_TARGET: ClientTarget = {
   preservedKeys: [],
   configPathEnvRules: [CLAUDE_CONFIG_DIR_RULE],
   timeoutNote: CLAUDE_CODE_TIMEOUT_NOTE,
-  keptTimeoutKey: 'timeout',
+  keptTimeoutKey: 'timeout'
 };
 
 // The agy CLI reads this file and waits 3 min per tool call unless timeoutSeconds is set (agy issue #780).
@@ -55,7 +55,7 @@ const ANTIGRAVITY_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [ANTIGRAVITY_TIMEOUT_RULE],
   preservedKeys: [],
-  configPathEnvRules: [],
+  configPathEnvRules: []
 };
 
 const CODEX_TARGET: ClientTarget = {
@@ -64,7 +64,7 @@ const CODEX_TARGET: ClientTarget = {
   serversKey: 'mcp_servers',
   timeoutKeys: [CODEX_TOOL_TIMEOUT_RULE, CODEX_STARTUP_TIMEOUT_RULE],
   preservedKeys: [],
-  configPathEnvRules: [CODEX_HOME_RULE],
+  configPathEnvRules: [CODEX_HOME_RULE]
 };
 
 const COPILOT_TARGET: ClientTarget = {
@@ -73,7 +73,7 @@ const COPILOT_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [TIMEOUT_MS_RULE],
   preservedKeys: ['tools'],
-  configPathEnvRules: [COPILOT_HOME_RULE],
+  configPathEnvRules: [COPILOT_HOME_RULE]
 };
 
 const CURSOR_TARGET: ClientTarget = {
@@ -82,7 +82,7 @@ const CURSOR_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [],
   preservedKeys: [],
-  configPathEnvRules: [],
+  configPathEnvRules: []
 };
 
 const GEMINI_TARGET: ClientTarget = {
@@ -91,7 +91,7 @@ const GEMINI_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [TIMEOUT_MS_RULE],
   preservedKeys: [],
-  configPathEnvRules: [GEMINI_CLI_HOME_RULE],
+  configPathEnvRules: [GEMINI_CLI_HOME_RULE]
 };
 
 const OPENCODE_TARGET: ClientTarget = {
@@ -100,7 +100,7 @@ const OPENCODE_TARGET: ClientTarget = {
   serversKey: 'mcp',
   timeoutKeys: [TIMEOUT_MS_RULE],
   preservedKeys: ['enabled'],
-  configPathEnvRules: [OPENCODE_CONFIG_RULE, XDG_CONFIG_HOME_RULE],
+  configPathEnvRules: [OPENCODE_CONFIG_RULE, XDG_CONFIG_HOME_RULE]
 };
 
 const WINDSURF_TARGET: ClientTarget = {
@@ -109,7 +109,7 @@ const WINDSURF_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [],
   preservedKeys: [],
-  configPathEnvRules: [],
+  configPathEnvRules: []
 };
 
 const GENERIC_TARGET: ClientTarget = {
@@ -118,7 +118,7 @@ const GENERIC_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [],
   preservedKeys: [],
-  configPathEnvRules: [],
+  configPathEnvRules: []
 };
 
 export const CLIENT_TARGETS: ClientTargetMap = {
@@ -130,5 +130,5 @@ export const CLIENT_TARGETS: ClientTargetMap = {
   gemini: GEMINI_TARGET,
   opencode: OPENCODE_TARGET,
   windsurf: WINDSURF_TARGET,
-  generic: GENERIC_TARGET,
+  generic: GENERIC_TARGET
 };

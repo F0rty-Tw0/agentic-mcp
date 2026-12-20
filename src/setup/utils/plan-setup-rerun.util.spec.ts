@@ -5,7 +5,7 @@ import type { ClientToolTimeout, McpServerEntry, SetupPlan, SetupPlanInput } fro
 
 const AGENTIC_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 const TOOL_TIMEOUT: ClientToolTimeout = { ms: 4_260_000, runMs: 3_600_000, queueMs: 600_000, source: 'defaults' };
@@ -24,7 +24,7 @@ const planRerun = (overrides: Partial<SetupPlanInput> = {}): SetupPlan => {
     existingConfigText: CONFIGURED_TEXT,
     agenticServerEntry: AGENTIC_SERVER_ENTRY,
     backup: 'if-exists',
-    ...overrides,
+    ...overrides
   };
   const plan = buildSetupPlan(input);
 
@@ -58,9 +58,7 @@ describe('buildSetupPlan on a rerun', () => {
     const plan = planRerun({ existingConfigText, toolTimeout: TOOL_TIMEOUT });
 
     expect(plan.configText).toContain('"timeout": 600000');
-    expect(plan.notes).toContainEqual(
-      expect.stringContaining('kept your 600000 ms, but it is lower than the 4260000 ms')
-    );
+    expect(plan.notes).toContainEqual(expect.stringContaining('kept your 600000 ms, but it is lower than the 4260000 ms'));
   });
 
   it('GIVEN no agentic-mcp entry yet WHEN building plan THEN the write intent is write', () => {

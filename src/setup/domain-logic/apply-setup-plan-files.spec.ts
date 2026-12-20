@@ -22,7 +22,7 @@ const createPlan = (targetPath: string): SetupPlan => {
     mergeStatusPreview: 'merged',
     configText: CONFIG_TEXT,
     warnings: [],
-    notes: [],
+    notes: []
   };
 
   return plan;
@@ -191,7 +191,7 @@ describe('applySetupPlan on a real filesystem', () => {
       status: 'unchanged',
       path: targetPath,
       backupPath: undefined,
-      reason: 'already configured; the agentic-mcp entry is up to date, so no file or backup was written',
+      reason: 'already configured; the agentic-mcp entry is up to date, so no file or backup was written'
     });
   });
 });

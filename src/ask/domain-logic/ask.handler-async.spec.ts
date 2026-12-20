@@ -14,7 +14,7 @@ import { readFirstText } from '../test/utils/text-content.spec.util';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {
-    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB),
+    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB)
   };
 
   return result;
@@ -22,7 +22,7 @@ vi.mock('../../cli-args/domain-logic/arg.builder', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const result = {
-    executeCommand: vi.fn(),
+    executeCommand: vi.fn()
   };
 
   return result;
@@ -32,7 +32,7 @@ vi.mock('../../provider-metrics', () => {
   const result = {
     recordCall: vi.fn(async () => {
       await Promise.resolve();
-    }),
+    })
   };
 
   return result;
@@ -40,7 +40,7 @@ vi.mock('../../provider-metrics', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const result = {
-    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB),
+    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB)
   };
 
   return result;
@@ -53,7 +53,7 @@ const createClientProgressContext = (): ProgressContext => {
   const progressMeta = { progressToken: 'client-token' };
   const progressContext: ProgressContext = {
     sendNotification,
-    ['_meta']: progressMeta,
+    ['_meta']: progressMeta
   };
 
   return progressContext;

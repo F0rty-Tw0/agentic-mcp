@@ -11,7 +11,7 @@ import { STDIO_RELEASE_GRACE_MS } from '../common';
 vi.mock('./platform', () => {
   const killProcessMock = vi.fn().mockResolvedValue(true);
   const mockedModule = {
-    killProcess: killProcessMock,
+    killProcess: killProcessMock
   };
 
   return mockedModule;
@@ -36,13 +36,13 @@ const createFakeChild = (overrides: Partial<StoppableChild> = {}): FakeChild => 
     on: (event, listener) => emitter.on(event, listener),
     stdout,
     stderr,
-    ...overrides,
+    ...overrides
   };
 
   const fakeChild: FakeChild = {
     child,
     emitExit: () => emitter.emit('exit'),
-    destroyed: () => stdout.destroyed && stderr.destroyed,
+    destroyed: () => stdout.destroyed && stderr.destroyed
   };
 
   return fakeChild;

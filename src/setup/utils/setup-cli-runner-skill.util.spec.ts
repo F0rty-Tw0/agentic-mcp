@@ -9,17 +9,16 @@ import {
   createSetupApplyResult,
   createSetupCliDependencies,
   createSetupPlan,
-  readStdoutOutput,
+  readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
 
 const SKIPPED_SKILL_LINE = 'Skill not installed: rerun with --yes to install it\n';
 
-const VERIFICATION_FAILED_SKILL_REASON =
-  'the config write failed its read-back check; fix the config and rerun to install it';
+const VERIFICATION_FAILED_SKILL_REASON = 'the config write failed its read-back check; fix the config and rerun to install it';
 
 const VERIFICATION_FAILED_RESULT: SetupApplyResult = createSetupApplyResult({
   status: 'verification-failed',
-  reason: 'Written config is not valid JSON.',
+  reason: 'Written config is not valid JSON.'
 });
 
 const applyVerificationFailed = async (): Promise<SetupApplyResult> => Promise.resolve(VERIFICATION_FAILED_RESULT);
@@ -33,7 +32,7 @@ const runConfirmedPromptSetup = async (writeIntent: SetupWriteIntent): Promise<M
   await runConfiguredSetup({
     parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: false }),
     dependencies,
-    detectedProviders: TEST_PROVIDERS,
+    detectedProviders: TEST_PROVIDERS
   });
 
   return installSkill;
@@ -46,8 +45,7 @@ describe('runConfiguredSetup skill install', () => {
 
   describe('GIVEN a claude-code manual plan without yes', () => {
     const buildSetupPlan = (): SetupPlan => createSetupPlan({ writeIntent: 'manual' });
-    const applySetupPlan = async (): Promise<SetupApplyResult> =>
-      Promise.resolve(createSetupApplyResult({ status: 'manual' }));
+    const applySetupPlan = async (): Promise<SetupApplyResult> => Promise.resolve(createSetupApplyResult({ status: 'manual' }));
 
     it('WHEN running configured setup with human output THEN it says the skill was not installed', async () => {
       const stdoutWrite = vi.fn<(text: string) => void>();
@@ -56,7 +54,7 @@ describe('runConfiguredSetup skill install', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: false }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       const output = readStdoutOutput(stdoutWrite);
@@ -70,13 +68,13 @@ describe('runConfiguredSetup skill install', () => {
       const expectedSkillResult = {
         status: 'skipped',
         skillPath: DEFAULT_SKILL_PATH,
-        reason: 'rerun with --yes to install it',
+        reason: 'rerun with --yes to install it'
       };
 
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: false, output: 'json' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       const parsed: unknown = JSON.parse(readStdoutOutput(stdoutWrite));
@@ -110,7 +108,7 @@ describe('runConfiguredSetup skill install', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: false }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(promptConfirm).toHaveBeenCalledWith(
@@ -127,7 +125,7 @@ describe('runConfiguredSetup skill install', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'claude-code' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(installSkill).not.toHaveBeenCalled();
@@ -139,13 +137,13 @@ describe('runConfiguredSetup skill install', () => {
       const expectedSkillResult = {
         status: 'skipped',
         skillPath: DEFAULT_SKILL_PATH,
-        reason: VERIFICATION_FAILED_SKILL_REASON,
+        reason: VERIFICATION_FAILED_SKILL_REASON
       };
 
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'claude-code', output: 'json' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       const parsed: unknown = JSON.parse(readStdoutOutput(stdoutWrite));

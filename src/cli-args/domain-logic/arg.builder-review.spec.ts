@@ -10,7 +10,7 @@ const createConfig = (): ProviderConfig => {
     uncommitted: ['--uncommitted'],
     base: '--base',
     commit: '--commit',
-    model: '-m',
+    model: '-m'
   };
   const review: CommandDef = { args: ['review'], flags: reviewFlags };
   const commands: ProviderConfig['commands'] = { ask, review };
@@ -23,7 +23,7 @@ const createConfig = (): ProviderConfig => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   return config;

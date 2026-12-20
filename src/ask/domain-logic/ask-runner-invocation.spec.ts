@@ -22,7 +22,7 @@ const { liveNotifier, failedResult, failedExecution } = vi.hoisted(() => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled: true,
+    enabled: true
   };
   const result: ExecutionResult = {
     stdout: '',
@@ -33,7 +33,7 @@ const { liveNotifier, failedResult, failedExecution } = vi.hoisted(() => {
     truncated: false,
     stdoutBytes: 0,
     stderrBytes: 4,
-    executionTimeMs: 100,
+    executionTimeMs: 100
   };
   const response: CallToolResult = { content: [], isError: true };
   const execution: AskExecution = { response, responseText: '', sessionMode: 'none', wasCancelled: false };
@@ -53,7 +53,7 @@ vi.mock('./ask-command', () => {
   const env = {};
   const result = {
     buildExecutionEnv: vi.fn(() => env),
-    resolveModelFallback: vi.fn(async () => Promise.resolve(undefined)),
+    resolveModelFallback: vi.fn(async () => Promise.resolve(undefined))
   };
 
   return result;
@@ -75,7 +75,7 @@ const runFailedInvocation = async (willRetry?: (execution: AskExecution) => bool
     context: ASK_RESOLVED_PROVIDER_ENTRY_STUB,
     args: ASK_ARGS,
     willRetry,
-    streamNotifier: liveNotifier,
+    streamNotifier: liveNotifier
   };
   const execution = await runAskInvocation(invocationInput);
 

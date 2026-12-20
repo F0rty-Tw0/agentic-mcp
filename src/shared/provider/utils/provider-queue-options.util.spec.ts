@@ -15,7 +15,7 @@ describe('FEATURE: buildProviderQueueOptions', () => {
       const expected: ProviderQueueOptions = {
         providerName: 'test',
         maxConcurrency: 1,
-        queueTimeoutMs: TEN_MINUTES_MS,
+        queueTimeoutMs: TEN_MINUTES_MS
       };
 
       expect(result).toStrictEqual(expected);
@@ -42,7 +42,7 @@ describe('FEATURE: buildProbeQueueOptions', () => {
         providerName: 'test',
         maxConcurrency: 1,
         queueTimeoutMs: 30_000,
-        globalSlotExtraWaitMs: 0,
+        globalSlotExtraWaitMs: 0
       };
 
       expect(result).toStrictEqual(expected);

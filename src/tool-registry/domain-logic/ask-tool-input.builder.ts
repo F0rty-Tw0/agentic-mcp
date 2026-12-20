@@ -8,7 +8,7 @@ import {
   FLAG_MODEL,
   FLAG_SANDBOX,
   FLAG_SYSTEM_PROMPT,
-  FLAG_WORKING_DIR,
+  FLAG_WORKING_DIR
 } from '../../ask/common';
 import { getFlag, isLeveledFlag } from '../../ask/utils';
 import type { CommandDef, FlagValue, ProviderConfig } from '../../shared/provider/common';
@@ -108,7 +108,7 @@ export const buildAskInputSchema = (config: ProviderConfig, askCmd: CommandDef):
   const prompt = z.string().optional().describe(promptDescription);
   const schema: MutableToolInputSchema = {
     context,
-    prompt,
+    prompt
   };
 
   addStreamingAndAsyncFields(schema);
@@ -141,8 +141,7 @@ export const buildAskInputSchema = (config: ProviderConfig, askCmd: CommandDef):
   const maxBudgetFlag = getFlag(askCmd, FLAG_MAX_BUDGET);
 
   if (maxBudgetFlag != null) {
-    const description =
-      'Maximum spend in USD for this request (e.g. "1.00"). The agent stops when the budget is exhausted';
+    const description = 'Maximum spend in USD for this request (e.g. "1.00"). The agent stops when the budget is exhausted';
 
     addOptionalStringField(schema, 'max_budget', description);
   }
@@ -150,8 +149,7 @@ export const buildAskInputSchema = (config: ProviderConfig, askCmd: CommandDef):
   const systemPromptFlag = getFlag(askCmd, FLAG_SYSTEM_PROMPT);
 
   if (systemPromptFlag != null) {
-    const description =
-      'Custom system prompt prepended to the conversation — use to set role, constraints, or output format';
+    const description = 'Custom system prompt prepended to the conversation — use to set role, constraints, or output format';
 
     addOptionalStringField(schema, 'system_prompt', description);
   }

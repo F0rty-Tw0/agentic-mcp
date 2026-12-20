@@ -8,7 +8,7 @@ const withDefaultMcpToolTimeout = (providerEnv: ProviderEnv): ProviderEnv => {
 
   const resolvedProviderEnv: ProviderEnv = {
     ...providerEnv,
-    [MCP_TOOL_TIMEOUT_ENV_KEY]: String(DEFAULT_MCP_TOOL_TIMEOUT_MS),
+    [MCP_TOOL_TIMEOUT_ENV_KEY]: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
   };
 
   return resolvedProviderEnv;

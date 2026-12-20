@@ -6,7 +6,7 @@ import {
   createAskExecution,
   createAskToolArgs,
   createResolvedProviderEntry,
-  createSessionFlowState,
+  createSessionFlowState
 } from '../test/utils/ask-session-flow.spec.util';
 
 const mockRunAskInvocation = vi.hoisted(() => vi.fn<() => Promise<AskExecution>>());
@@ -20,7 +20,7 @@ const mockSessionStore = vi.hoisted(() => {
     createOrGet: mockCreateOrGet,
     getNativeSessionId: mockGetNativeSessionId,
     getPrependContext: mockGetPrependContext,
-    isNativeStartDisabled: mockIsNativeStartDisabled,
+    isNativeStartDisabled: mockIsNativeStartDisabled
   };
 
   return result;
@@ -28,7 +28,7 @@ const mockSessionStore = vi.hoisted(() => {
 
 vi.mock('../../ask/domain-logic/ask-runner', () => {
   const result = {
-    runAskInvocation: mockRunAskInvocation,
+    runAskInvocation: mockRunAskInvocation
   };
 
   return result;
@@ -36,7 +36,7 @@ vi.mock('../../ask/domain-logic/ask-runner', () => {
 
 vi.mock('../utils/session-context.util', () => {
   const result = {
-    buildSessionPrompt: mockBuildSessionPrompt,
+    buildSessionPrompt: mockBuildSessionPrompt
   };
 
   return result;
@@ -124,7 +124,7 @@ describe('buildSessionFlowState', () => {
     expect(mockBuildSessionPrompt).toHaveBeenCalledWith({
       sessionTurnsText: 'previous turns text',
       userContext: 'extra ctx',
-      prompt: 'ask something',
+      prompt: 'ask something'
     });
   });
 });

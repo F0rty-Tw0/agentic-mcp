@@ -15,7 +15,7 @@ export {
   formatJsonSetupOutput,
   formatProviderSummary,
   formatSkillOutput,
-  readExistingConfigText,
+  readExistingConfigText
 } from './setup-cli-output.util';
 
 export { isNonInteractiveWriteBlocked } from './setup-consent.util';

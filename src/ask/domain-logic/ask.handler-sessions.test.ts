@@ -27,10 +27,10 @@ const createSessionProviderContext = (): ResolvedProviderEntry => {
 
   const ask = {
     args: ['-e', script],
-    flags: {},
+    flags: {}
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -41,13 +41,13 @@ const createSessionProviderContext = (): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-session',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;
@@ -60,7 +60,7 @@ describe('integration: session lock contention', () => {
 
     const [resultA, resultB] = await Promise.all([
       handleAsk(context, { prompt: 'first', session_id: sessionId }),
-      handleAsk(context, { prompt: 'second', session_id: sessionId }),
+      handleAsk(context, { prompt: 'second', session_id: sessionId })
     ]);
 
     const results = [resultA, resultB];

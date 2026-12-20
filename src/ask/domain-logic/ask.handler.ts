@@ -38,7 +38,7 @@ const handleSessionAsk = async (
     const content: TextContent[] = [{ type: 'text', text: `session in use: ${sessionId}` }];
     const callToolResult: CallToolResult = {
       isError: true,
-      content,
+      content
     };
 
     return callToolResult;
@@ -76,7 +76,7 @@ const startAsyncAsk = (context: ResolvedProviderEntry, args: AskToolArgs): CallT
   const text = JSON.stringify({ job_id: asyncJob.id, state: asyncJob.state });
   const content: TextContent[] = [{ type: 'text', text }];
   const callToolResult: CallToolResult = {
-    content,
+    content
   };
 
   return callToolResult;
@@ -92,7 +92,7 @@ export const handleAsk = async (
       const content: TextContent[] = [{ type: 'text', text: 'job_id is required when action=status' }];
       const calLToolResult: CallToolResult = {
         isError: true,
-        content,
+        content
       };
 
       return calLToolResult;

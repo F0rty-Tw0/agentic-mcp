@@ -5,7 +5,7 @@ import type {
   SetupCliFlowInput,
   SetupPlan,
   SkillInstallResult,
-  SupportedClient,
+  SupportedClient
 } from '../common';
 import { buildSkippedSkillResult, hasClientSkill } from './client-skill.util';
 import { reportSetupAbort } from './setup-abort.util';
@@ -13,7 +13,7 @@ import {
   formatHumanMinimalSetupOutput,
   formatHumanSetupOutput,
   formatJsonMinimalSetupOutput,
-  formatJsonSetupOutput,
+  formatJsonSetupOutput
 } from './setup-cli-output.util';
 import { buildConsentPrompt, isConsentRequired, isNonInteractiveWriteBlocked } from './setup-consent.util';
 import { buildSetupPlanFromArgs } from './setup-plan-from-args.util';

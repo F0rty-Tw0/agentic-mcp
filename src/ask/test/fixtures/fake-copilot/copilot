@@ -11,23 +11,8 @@
 
 const fs = process.getBuiltinModule('node:fs');
 
-const VALUE_FLAGS = new Set([
-  '-p',
-  '--model',
-  '--add-dir',
-  '--reasoning-effort',
-  '--max-autopilot-continues',
-  '--resume',
-]);
-const BOOLEAN_FLAGS = new Set([
-  '--allow-all',
-  '--disable-builtin-mcps',
-  '--no-ask-user',
-  '-s',
-  '--no-color',
-  '--yolo',
-  '--continue',
-]);
+const VALUE_FLAGS = new Set(['-p', '--model', '--add-dir', '--reasoning-effort', '--max-autopilot-continues', '--resume']);
+const BOOLEAN_FLAGS = new Set(['--allow-all', '--disable-builtin-mcps', '--no-ask-user', '-s', '--no-color', '--yolo', '--continue']);
 const SESSION_ID_PREFIX = '--session-id=';
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -37,8 +22,7 @@ const fail = (message) => {
 };
 
 const argv = process.argv.slice(2);
-const { FAKE_COPILOT_RUN_LOG, FAKE_COPILOT_LOST_SESSION, FAKE_COPILOT_REJECT_SESSION_ID, FAKE_COPILOT_FAIL_RUN } =
-  process.env;
+const { FAKE_COPILOT_RUN_LOG, FAKE_COPILOT_LOST_SESSION, FAKE_COPILOT_REJECT_SESSION_ID, FAKE_COPILOT_FAIL_RUN } = process.env;
 
 if (FAKE_COPILOT_RUN_LOG) fs.appendFileSync(FAKE_COPILOT_RUN_LOG, `${JSON.stringify(argv)}\n`);
 

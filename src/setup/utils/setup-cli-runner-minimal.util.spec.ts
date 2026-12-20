@@ -9,7 +9,7 @@ import {
   createParsedSetupArgs,
   createSetupCliDependencies,
   readStdoutCallOutput,
-  readStdoutOutput,
+  readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
 
 const FIRST_PROOF_COMMAND = 'npx agentic-mcp prove claude';
@@ -23,14 +23,14 @@ describe('runMinimalSetup', () => {
     const stdoutWrite = vi.fn<(text: string) => void>();
     const installSkill = vi.fn().mockResolvedValue({
       status: 'installed',
-      skillPath: DEFAULT_SKILL_PATH,
+      skillPath: DEFAULT_SKILL_PATH
     });
     const dependencies = createSetupCliDependencies({ stdoutWrite, installSkill });
 
     await runMinimalSetup({
       parsedArgs: createParsedSetupArgs({ client: 'generic', output: 'human', minimal: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     const output = readStdoutOutput(stdoutWrite);
@@ -49,14 +49,14 @@ describe('runMinimalSetup', () => {
     const stdoutWrite = vi.fn<(text: string) => void>();
     const installSkill = vi.fn().mockResolvedValue({
       status: 'already-exists',
-      skillPath: DEFAULT_SKILL_PATH,
+      skillPath: DEFAULT_SKILL_PATH
     });
     const dependencies = createSetupCliDependencies({ stdoutWrite, installSkill });
 
     await runMinimalSetup({
       parsedArgs: createParsedSetupArgs({ client: 'cursor', output: 'json', minimal: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     const output = readStdoutCallOutput(stdoutWrite, 0);
@@ -67,7 +67,7 @@ describe('runMinimalSetup', () => {
     expect(parsed.providers).toStrictEqual(TEST_PROVIDERS);
     expect(parsed.skillResult).toStrictEqual({
       status: 'already-exists',
-      skillPath: DEFAULT_SKILL_PATH,
+      skillPath: DEFAULT_SKILL_PATH
     });
     expect(parsed.nextSteps).toContain('npx agentic-mcp setup --client cursor --yes');
     expect(parsed.summary.nextStep.kind).toBe('setup');
@@ -83,7 +83,7 @@ describe('runMinimalSetup', () => {
     await runMinimalSetup({
       parsedArgs: createParsedSetupArgs({ minimal: true, dryRun: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(installSkill).not.toHaveBeenCalled();
@@ -96,14 +96,14 @@ describe('runMinimalSetup', () => {
     await runMinimalSetup({
       parsedArgs: createParsedSetupArgs({ output: 'json', minimal: true, dryRun: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     const parsed: unknown = JSON.parse(readStdoutCallOutput(stdoutWrite, 0));
     const expectedSkillResult: SkillInstallResult = {
       status: 'skipped',
       skillPath: DEFAULT_SKILL_PATH,
-      reason: SKILL_DRY_RUN_REASON,
+      reason: SKILL_DRY_RUN_REASON
     };
 
     expect(parsed).toMatchObject({ skillResult: expectedSkillResult });

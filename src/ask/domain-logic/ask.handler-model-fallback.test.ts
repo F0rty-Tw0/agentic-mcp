@@ -34,18 +34,18 @@ const MODELS_LIST_SCRIPT = `
 
 const createFallbackContext = (): ResolvedProviderEntry => {
   const flags = {
-    model: '-m',
+    model: '-m'
   };
   const ask = {
     args: ['-e', MODEL_FALLBACK_SCRIPT],
-    flags,
+    flags
   };
   const models = {
-    args: ['-e', MODELS_LIST_SCRIPT],
+    args: ['-e', MODELS_LIST_SCRIPT]
   };
   const commands = {
     ask,
-    models,
+    models
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -56,13 +56,13 @@ const createFallbackContext = (): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-fallback',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;
@@ -70,14 +70,14 @@ const createFallbackContext = (): ResolvedProviderEntry => {
 
 const createFallbackContextWithoutModelsCommand = (): ResolvedProviderEntry => {
   const flags = {
-    model: '-m',
+    model: '-m'
   };
   const ask = {
     args: ['-e', MODEL_FALLBACK_SCRIPT],
-    flags,
+    flags
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -88,13 +88,13 @@ const createFallbackContextWithoutModelsCommand = (): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-fallback-no-models',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;

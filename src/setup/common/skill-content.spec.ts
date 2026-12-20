@@ -14,7 +14,7 @@ describe('SKILL_CONTENT', () => {
       '`ask_all`',
       '`sessions_<provider>`',
       '`provider_metrics`',
-      '`prove`',
+      '`prove`'
     ];
 
     for (const requiredCommand of requiredCommands) {
@@ -31,7 +31,7 @@ describe('SKILL_CONTENT', () => {
       'Need one provider to answer a task',
       'Need to compare providers on the same prompt',
       'Need to resume or inspect multi-turn work',
-      'Need usage and reliability metrics',
+      'Need usage and reliability metrics'
     ];
 
     for (const guidanceLine of expectedGuidance) {
@@ -49,7 +49,7 @@ describe('SKILL_CONTENT', () => {
       '--job-id <id>',
       '--session-id <id>',
       '--model <name>',
-      '--minimal',
+      '--minimal'
     ];
 
     for (const expectedFlag of expectedFlags) {
@@ -63,7 +63,7 @@ describe('SKILL_CONTENT', () => {
       '## Long-Running Work',
       'more than about a minute',
       '`mode: "async"`',
-      '`action: "status"`',
+      '`action: "status"`'
     ];
 
     for (const guidanceLine of expectedGuidance) {

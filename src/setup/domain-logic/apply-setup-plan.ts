@@ -16,7 +16,7 @@ const defaultFs: SetupFs = {
   writeFile,
   copyFile,
   stat: async (targetPath) => stat(targetPath),
-  realpath: async (targetPath) => realpath(targetPath),
+  realpath: async (targetPath) => realpath(targetPath)
 };
 
 const hasExistingFile = async (targetPath: string, fs: SetupFs): Promise<boolean> => {
@@ -35,7 +35,7 @@ const resolveNoWriteResult = (plan: SetupPlan): SetupApplyResult | undefined => 
     const skippedResult: SetupApplyResult = {
       status: 'skipped',
       path: plan.targetPath,
-      backupPath: undefined,
+      backupPath: undefined
     };
 
     return skippedResult;
@@ -46,7 +46,7 @@ const resolveNoWriteResult = (plan: SetupPlan): SetupApplyResult | undefined => 
       status: 'unchanged',
       path: plan.targetPath,
       backupPath: undefined,
-      reason: 'already configured; the agentic-mcp entry is up to date, so no file or backup was written',
+      reason: 'already configured; the agentic-mcp entry is up to date, so no file or backup was written'
     };
 
     return unchangedResult;
@@ -64,7 +64,7 @@ export const applySetupPlan = async (plan: SetupPlan, fs: SetupFs = defaultFs): 
     const manualResult: SetupApplyResult = {
       status: 'manual',
       path: plan.targetPath,
-      backupPath: undefined,
+      backupPath: undefined
     };
 
     return manualResult;
@@ -98,7 +98,7 @@ export const applySetupPlan = async (plan: SetupPlan, fs: SetupFs = defaultFs): 
       status: verification.status,
       path: plan.targetPath,
       backupPath,
-      reason: verification.reason,
+      reason: verification.reason
     };
 
     return failedResult;
@@ -107,7 +107,7 @@ export const applySetupPlan = async (plan: SetupPlan, fs: SetupFs = defaultFs): 
   const writtenResult: SetupApplyResult = {
     status: 'written',
     path: plan.targetPath,
-    backupPath,
+    backupPath
   };
 
   return writtenResult;

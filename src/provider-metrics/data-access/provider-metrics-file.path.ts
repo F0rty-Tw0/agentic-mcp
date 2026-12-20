@@ -38,8 +38,7 @@ const resolveLinuxMetricsDirectory = (): string => {
 const resolveMetricsDirectory = (): string => {
   if (process.platform === 'win32') return resolveWindowsMetricsDirectory();
 
-  if (process.platform === 'darwin')
-    return path.join(os.homedir(), 'Library', 'Application Support', METRICS_DIRECTORY_NAME);
+  if (process.platform === 'darwin') return path.join(os.homedir(), 'Library', 'Application Support', METRICS_DIRECTORY_NAME);
 
   return resolveLinuxMetricsDirectory();
 };

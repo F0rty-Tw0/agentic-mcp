@@ -23,7 +23,7 @@ const noopNotifier: StreamNotifier = {
   emitError: vi.fn(),
   flush: vi.fn(),
   stop: vi.fn(),
-  enabled: false,
+  enabled: false
 };
 
 const makeExtra = (): ProgressContext => {
@@ -32,7 +32,7 @@ const makeExtra = (): ProgressContext => {
   const progressContext: ProgressContext = {
     sendNotification,
     // eslint-disable-next-line @typescript-eslint/naming-convention
-    _meta: meta,
+    _meta: meta
   };
 
   return progressContext;
@@ -66,7 +66,7 @@ describe('createStreamNotifier', () => {
       const result = createStreamNotifier({
         providerName: 'test',
         args,
-        extra: makeExtra(),
+        extra: makeExtra()
       });
 
       expect(result).toBe(noopNotifier);
@@ -82,7 +82,7 @@ describe('createStreamNotifier', () => {
       const result = createStreamNotifier({
         providerName: 'test',
         args,
-        extra: makeExtra(),
+        extra: makeExtra()
       });
 
       expect(result).toBe(noopNotifier);
@@ -103,7 +103,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
 
       expect(notifier.enabled).toBe(true);
@@ -116,7 +116,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
 
       expect(notifier.enabled).toBe(true);
@@ -128,7 +128,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
 
       notifier.onStdoutChunk('hello');
@@ -147,7 +147,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
 
       notifier.onStderrChunk('error text');
@@ -166,7 +166,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
 
       notifier.emitStart();
@@ -184,7 +184,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
       const summary = {
         exitCode: 0,
@@ -193,7 +193,7 @@ describe('createStreamNotifier', () => {
         truncated: false,
         stdoutBytes: 100,
         stderrBytes: 0,
-        executionTimeMs: 500,
+        executionTimeMs: 500
       };
 
       notifier.emitDone(summary);
@@ -211,7 +211,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
       const summary = {
         exitCode: 1,
@@ -220,7 +220,7 @@ describe('createStreamNotifier', () => {
         truncated: false,
         stdoutBytes: 0,
         stderrBytes: 50,
-        executionTimeMs: 200,
+        executionTimeMs: 200
       };
 
       notifier.emitError('something failed', summary);
@@ -252,7 +252,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
 
       notifier.stop();
@@ -266,7 +266,7 @@ describe('createStreamNotifier', () => {
       const notifier = createStreamNotifier({
         providerName: 'test',
         args,
-        extra,
+        extra
       });
 
       vi.advanceTimersByTime(HEARTBEAT_IDLE_INTERVAL_MS);

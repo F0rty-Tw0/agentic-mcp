@@ -8,7 +8,7 @@ import {
   isStreamEnabled,
   resolveProgressToken,
   splitChunkByBytes,
-  withEventEnvelope,
+  withEventEnvelope
 } from './notifier.helpers';
 import type { ProgressContext } from '../../shared';
 import { ASK_STREAM_EVENT_SCHEMA, MAX_STREAM_CHUNK_BYTES, TERMINAL_EVENT_GRACE_TIMEOUT_MS } from '../common';
@@ -41,7 +41,7 @@ describe('resolveProgressToken', () => {
     const meta = { progressToken: 7 };
     const extra = {
       sendNotification: async () => {},
-      _meta: meta,
+      _meta: meta
     } as ProgressContext;
 
     const result = resolveProgressToken(extra);
@@ -53,7 +53,7 @@ describe('resolveProgressToken', () => {
     const meta = { progressToken: 'tok-abc' };
     const extra = {
       sendNotification: async () => {},
-      _meta: meta,
+      _meta: meta
     } as ProgressContext;
 
     const result = resolveProgressToken(extra);
@@ -159,7 +159,7 @@ describe('buildStreamDiagnostics', () => {
       sequence: 5,
       emittedChunks: 0,
       droppedChunks: 0,
-      coalescedChunks: 0,
+      coalescedChunks: 0
     });
 
     expect(result.lastSequence).toBe(4);
@@ -171,7 +171,7 @@ describe('buildStreamDiagnostics', () => {
       sequence: 10,
       emittedChunks: 3,
       droppedChunks: 1,
-      coalescedChunks: 2,
+      coalescedChunks: 2
     });
 
     expect(result).toStrictEqual({
@@ -180,7 +180,7 @@ describe('buildStreamDiagnostics', () => {
       emittedChunks: 3,
       droppedChunks: 1,
       coalescedChunks: 2,
-      terminalEventGraceTimeoutMs: TERMINAL_EVENT_GRACE_TIMEOUT_MS,
+      terminalEventGraceTimeoutMs: TERMINAL_EVENT_GRACE_TIMEOUT_MS
     });
   });
 });
@@ -239,7 +239,7 @@ describe('createNoopStreamNotifier', () => {
       truncated: false,
       stdoutBytes: 0,
       stderrBytes: 0,
-      executionTimeMs: 0,
+      executionTimeMs: 0
     };
 
     expect(() => notifier.emitDone(summary)).not.toThrow();
@@ -267,7 +267,7 @@ describe('buildExecutionSummary', () => {
       truncated: true,
       stdoutBytes: 1024,
       stderrBytes: 256,
-      executionTimeMs: 3500,
+      executionTimeMs: 3500
     };
 
     const result = buildExecutionSummary(input);
@@ -279,7 +279,7 @@ describe('buildExecutionSummary', () => {
       truncated: true,
       stdoutBytes: 1024,
       stderrBytes: 256,
-      executionTimeMs: 3500,
+      executionTimeMs: 3500
     });
   });
 });

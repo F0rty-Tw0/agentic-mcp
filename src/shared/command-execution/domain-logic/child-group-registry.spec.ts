@@ -173,7 +173,7 @@ describe('FEATURE: child process group registry', () => {
       expect(signals).toStrictEqual([
         [-4242, 'SIGTERM'],
         [-4242, 'SIGKILL'],
-        [process.pid, 'SIGINT'],
+        [process.pid, 'SIGINT']
       ]);
     });
 
@@ -196,7 +196,7 @@ describe('FEATURE: child process group registry', () => {
       expect(signals).toStrictEqual([
         [-4242, 'SIGTERM'],
         [-4242, 'SIGKILL'],
-        [process.pid, 'SIGTERM'],
+        [process.pid, 'SIGTERM']
       ]);
       expect(process.removeListener).toHaveBeenCalledTimes(3);
     });

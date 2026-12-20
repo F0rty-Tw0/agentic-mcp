@@ -34,7 +34,7 @@ describe('bundled provider env passthrough', () => {
     ['claude', 'CLAUDE_CONFIG_DIR'],
     ['codex', 'CODEX_HOME'],
     ['copilot', 'COPILOT_HOME'],
-    ['opencode', 'OPENCODE_CONFIG'],
+    ['opencode', 'OPENCODE_CONFIG']
   ])('GIVEN the bundled %s provider WHEN reading envPassthrough THEN it passes %s', async (name, variable) => {
     const providers = await readBundledProviders();
     const passthrough = providers[name]?.envPassthrough ?? [];

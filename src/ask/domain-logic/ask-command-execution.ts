@@ -35,9 +35,7 @@ const resolveSessionArgs = (runCommandExecutionInput: RunCommandExecutionInput):
   return [];
 };
 
-export const runCommandExecution = async (
-  runCommandExecutionInput: RunCommandExecutionInput
-): Promise<CommandExecutionOutcome> => {
+export const runCommandExecution = async (runCommandExecutionInput: RunCommandExecutionInput): Promise<CommandExecutionOutcome> => {
   const { context, args, extra, streamNotifier } = runCommandExecutionInput;
   const env = buildExecutionEnv(context);
   const remappedArgs = await resolveRequestedModel({ context, args, env });
@@ -47,7 +45,7 @@ export const runCommandExecution = async (
   const liveOutputAdapter = createProviderLiveOutputAdapter({
     providerName: context.name,
     outputFormat,
-    streamNotifier,
+    streamNotifier
   });
 
   streamNotifier.emitStart();
@@ -61,7 +59,7 @@ export const runCommandExecution = async (
     onStdoutChunk: liveOutputAdapter.onStdoutChunk,
     onStderrChunk: liveOutputAdapter.onStderrChunk,
     signal: extra?.signal,
-    outputFormat,
+    outputFormat
   });
 
   try {

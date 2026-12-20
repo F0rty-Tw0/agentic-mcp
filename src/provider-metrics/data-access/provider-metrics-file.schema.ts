@@ -10,7 +10,7 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 export const createEmptyProviderMetricsFile = (): ProviderMetricsFile => {
   const providerMetricsFile: ProviderMetricsFile = {
     collectedSince: nowIso(),
-    records: [],
+    records: []
   };
 
   return providerMetricsFile;
@@ -33,7 +33,7 @@ const parseProviderCallRecord = (value: unknown): ProviderCallRecord => {
     provider,
     executionTimeMs,
     success,
-    calledAt,
+    calledAt
   };
 
   return record;
@@ -74,7 +74,7 @@ export const parseProviderMetricsFile = (content: string): ProviderMetricsFile =
 
   const providerMetricsFile: ProviderMetricsFile = {
     collectedSince: readCollectedSince(parsed),
-    records: readRecords(parsed),
+    records: readRecords(parsed)
   };
 
   return providerMetricsFile;

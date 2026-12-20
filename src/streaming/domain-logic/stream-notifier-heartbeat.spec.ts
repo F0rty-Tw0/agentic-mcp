@@ -52,7 +52,7 @@ const runStreamWithEarlyChunk = async (progressLog: ProgressLog): Promise<void> 
   const notifier: StreamNotifier = createStreamNotifier({
     providerName: 'test',
     args,
-    extra: buildRecordingContext(progressLog),
+    extra: buildRecordingContext(progressLog)
   });
 
   notifier.emitStart();

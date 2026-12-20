@@ -35,7 +35,7 @@ const resolveProviderQueueOptions = (options: ExecuteCommandOptions): ProviderQu
     providerName: options.binaryPath,
     maxConcurrency: GLOBAL_MAX_CONCURRENT_SPAWNS,
     queueTimeoutMs: DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS,
-    signal: options.signal,
+    signal: options.signal
   };
 
   return fallbackProviderQueueOptions;
@@ -127,7 +127,7 @@ const spawnChild = async (options: ExecuteCommandOptions, startTime: number): Pr
         resultExitStopped: resultExitWatch.stopped(),
         exitedBeforeKill: childStop.exitedBeforeStop(),
         timeoutMs,
-        idleTimeoutMs,
+        idleTimeoutMs
       });
 
       const executionTimeMs = Date.now() - startTime;

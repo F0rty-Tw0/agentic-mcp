@@ -17,13 +17,13 @@ const createContext = (overrides: Partial<ProviderConfig> = {}, providerName = '
     outputFormat: 'json',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   const resolvedProviderEntry: ResolvedProviderEntry = {
     name: providerName,
     binaryPath: '/usr/bin/test-cli',
-    config,
+    config
   };
 
   return resolvedProviderEntry;
@@ -38,7 +38,7 @@ describe('resolveProviderEnv', () => {
 
     expect(resolvedEnv).toStrictEqual({
       API_KEY: 'secret',
-      MCP_TOOL_TIMEOUT: '3600000',
+      MCP_TOOL_TIMEOUT: '3600000'
     });
   });
 
@@ -50,7 +50,7 @@ describe('resolveProviderEnv', () => {
 
     expect(resolvedEnv).toStrictEqual({
       MCP_TOOL_TIMEOUT: '900000',
-      API_KEY: 'secret',
+      API_KEY: 'secret'
     });
   });
   describe('envPassthrough', () => {

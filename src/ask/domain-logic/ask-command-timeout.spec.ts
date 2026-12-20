@@ -10,7 +10,7 @@ const buildTimedOutResult = (timeoutCause: ExecutionTimeoutCause): ExecutionResu
     ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
     exitCode: null,
     timedOut: true,
-    timeoutCause,
+    timeoutCause
   };
 
   return result;

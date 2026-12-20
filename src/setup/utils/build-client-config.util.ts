@@ -18,7 +18,7 @@ const buildJsonClientConfig = (input: BuildClientConfigInput): ClientConfigMerge
     notes: merged.notes,
     warnings: merged.warnings,
     rewritten: false,
-    reason: merged.reason,
+    reason: merged.reason
   };
 
   return result;

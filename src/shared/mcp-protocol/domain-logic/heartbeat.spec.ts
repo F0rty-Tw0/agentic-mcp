@@ -22,7 +22,7 @@ const createExtra = (token?: string | number): ProgressContext => {
   const meta = createMeta(token);
   const progressContext: ProgressContext = {
     sendNotification,
-    ['_meta']: meta,
+    ['_meta']: meta
   };
 
   return progressContext;
@@ -71,12 +71,12 @@ describe('startHeartbeat', () => {
       const params = {
         progressToken: 'tok-1',
         progress: 0,
-        message: 'Processing… (0s elapsed)',
+        message: 'Processing… (0s elapsed)'
       };
 
       expect(extra.sendNotification).toHaveBeenCalledWith({
         method: 'notifications/progress',
-        params,
+        params
       });
     });
 
@@ -88,12 +88,12 @@ describe('startHeartbeat', () => {
       const params = {
         progressToken: 42,
         progress: 0,
-        message: 'Processing… (0s elapsed)',
+        message: 'Processing… (0s elapsed)'
       };
 
       expect(extra.sendNotification).toHaveBeenCalledWith({
         method: 'notifications/progress',
-        params,
+        params
       });
     });
 
@@ -105,12 +105,12 @@ describe('startHeartbeat', () => {
       const params = {
         progressToken: 0,
         progress: 0,
-        message: 'Processing… (0s elapsed)',
+        message: 'Processing… (0s elapsed)'
       };
 
       expect(extra.sendNotification).toHaveBeenCalledWith({
         method: 'notifications/progress',
-        params,
+        params
       });
     });
   });
@@ -127,12 +127,12 @@ describe('startHeartbeat', () => {
       const params = {
         progressToken: 'tok-1',
         progress: 1,
-        message: 'Processing… (30s elapsed)',
+        message: 'Processing… (30s elapsed)'
       };
 
       expect(extra.sendNotification).toHaveBeenLastCalledWith({
         method: 'notifications/progress',
-        params,
+        params
       });
     });
 
@@ -149,7 +149,7 @@ describe('startHeartbeat', () => {
         const params = { progressToken: 'tok-1', progress, message: `Processing… (${seconds}s elapsed)` };
         const progressNotificationPayload: ProgressNotificationPayload = {
           method: 'notifications/progress',
-          params,
+          params
         };
 
         return progressNotificationPayload;

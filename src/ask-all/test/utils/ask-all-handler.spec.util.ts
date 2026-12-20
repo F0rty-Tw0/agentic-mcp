@@ -12,12 +12,12 @@ export const makeProvider = (name: string, config: Partial<ProviderConfig> = {})
   const providerConfig: ProviderConfig = {
     ...ASK_PROVIDER_CONFIG_STUB,
     timeout: DEFAULT_MCP_TOOL_TIMEOUT_MS,
-    ...config,
+    ...config
   };
   const provider: ResolvedProviderEntry = {
     name,
     binaryPath: `/usr/bin/${name}`,
-    config: providerConfig,
+    config: providerConfig
   };
 
   return provider;
@@ -27,7 +27,7 @@ export const makeSuccessResult = (text: string): CallToolResult => {
   const content: TextContent[] = [{ type: 'text', text }];
   const result: CallToolResult = {
     content,
-    isError: false,
+    isError: false
   };
 
   return result;
@@ -37,7 +37,7 @@ export const makeErrorResult = (text: string): CallToolResult => {
   const content: TextContent[] = [{ type: 'text', text }];
   const result: CallToolResult = {
     content,
-    isError: true,
+    isError: true
   };
 
   return result;
@@ -59,7 +59,7 @@ export const parseResult = (result: CallToolResult): AskAllResult => {
 
 const EXPLICIT_MODEL_RESULTS: Readonly<Record<string, CallToolResult>> = {
   [`gemini:${EXPLICIT_SHARED_MODEL}`]: makeErrorResult('ModelNotFoundError: Requested entity was not found.'),
-  [`gemini:${NO_MODEL}`]: makeSuccessResult('gemini ok'),
+  [`gemini:${NO_MODEL}`]: makeSuccessResult('gemini ok')
 };
 
 const resolveExplicitModelKey = (model?: string): string => model ?? NO_MODEL;

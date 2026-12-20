@@ -34,7 +34,7 @@ describe('client-skill utilities', () => {
     expect(skippedResult).toStrictEqual({
       status: 'skipped',
       skillPath: DEFAULT_SKILL_PATH,
-      reason: 'rerun with --yes to install it',
+      reason: 'rerun with --yes to install it'
     });
   });
 });

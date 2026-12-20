@@ -13,16 +13,13 @@ import { ASK_STREAM_EVENT_SCHEMA, HEARTBEAT_IDLE_INTERVAL_MS } from '../../strea
 import type { AskStreamEvent } from '../../streaming/common';
 import type { AskToolArgs, ProgressNotification } from '../common';
 import { ASK_DEFAULT_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
-import {
-  ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB,
-  ASK_SUCCESS_EXECUTION_RESULT_STUB,
-} from '../test/stubs/ask-execution-result.stub';
+import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB, ASK_SUCCESS_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
 import { readFirstText } from '../test/utils/text-content.spec.util';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {
-    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB),
+    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB)
   };
 
   return result;
@@ -34,7 +31,7 @@ vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
       await Promise.resolve();
 
       return ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB;
-    }),
+    })
   };
 
   return result;
@@ -44,7 +41,7 @@ vi.mock('../../provider-metrics', () => {
   const result = {
     recordCall: vi.fn(async () => {
       await Promise.resolve();
-    }),
+    })
   };
 
   return result;
@@ -52,7 +49,7 @@ vi.mock('../../provider-metrics', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const result = {
-    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB),
+    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB)
   };
 
   return result;
@@ -60,7 +57,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const result = {
-    stripAnsi: vi.fn((input: string) => input),
+    stripAnsi: vi.fn((input: string) => input)
   };
 
   return result;
@@ -78,7 +75,7 @@ const createProgressContext = (notifications: ProgressNotification[]): ProgressC
   const context: ProgressContext = {
     sendNotification,
     // eslint-disable-next-line @typescript-eslint/naming-convention
-    _meta: progressMeta,
+    _meta: progressMeta
   };
 
   return context;
@@ -173,7 +170,7 @@ describe('handleAsk', () => {
       const result = await handleAsk(context, {
         prompt: 'test prompt',
         session_id: sessionId,
-        include_structured: true,
+        include_structured: true
       });
 
       const attribution = {
@@ -182,13 +179,13 @@ describe('handleAsk', () => {
         outputBytes: 14,
         truncated: false,
         outputFormat: 'json',
-        sessionMode: 'tier1-prepend',
+        sessionMode: 'tier1-prepend'
       };
 
       expect(result.structuredContent).toMatchObject({
         response: 'command output',
         attribution,
-        sessionMode: 'tier1-prepend',
+        sessionMode: 'tier1-prepend'
       });
     });
 
@@ -230,7 +227,7 @@ describe('handleAsk', () => {
       vi.mocked(executeCommand).mockResolvedValue({
         ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
         exitCode: null,
-        signal: 'SIGTERM',
+        signal: 'SIGTERM'
       });
 
       await handleAsk(context, { prompt: 'cancel me', session_id: 'ask-session-cancelled' });
@@ -249,7 +246,7 @@ describe('handleAsk', () => {
         stderr: 'command failed',
         exitCode: 1,
         stderrBytes: 14,
-        executionTimeMs: 100,
+        executionTimeMs: 100
       });
 
       await handleAsk(context, { prompt: 'fail me', session_id: 'ask-session-error' });
@@ -288,7 +285,7 @@ describe('handleAsk', () => {
       vi.mocked(executeCommand).mockResolvedValue({
         ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: 'completed output',
-        stdoutBytes: 16,
+        stdoutBytes: 16
       });
 
       const startResult = await handleAsk(context, { prompt: 'x', mode: 'async' });
@@ -312,7 +309,7 @@ describe('handleAsk', () => {
       vi.mocked(executeCommand).mockResolvedValue({
         ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: 'completed output',
-        stdoutBytes: 16,
+        stdoutBytes: 16
       });
 
       const startResult = await handleAsk(context, { prompt: 'x', mode: 'async', include_structured: true });
@@ -331,12 +328,12 @@ describe('handleAsk', () => {
         executionTimeMs: 100,
         outputBytes: 16,
         truncated: false,
-        outputFormat: 'json',
+        outputFormat: 'json'
       };
 
       expect(statusPayload.structuredContent).toMatchObject({
         response: 'completed output',
-        attribution,
+        attribution
       });
     });
   });
@@ -365,9 +362,7 @@ describe('handleAsk', () => {
       expect(eventTypes.at(-1)).toBe('done');
       expect(eventTypes.filter((type) => type === 'chunk').length).toBeGreaterThan(0);
       expect(events[0]?.schema).toBe(ASK_STREAM_EVENT_SCHEMA);
-      expect(events.map((event) => event.sequence)).toStrictEqual(
-        Array.from({ length: events.length }, (_, index) => index + 1)
-      );
+      expect(events.map((event) => event.sequence)).toStrictEqual(Array.from({ length: events.length }, (_, index) => index + 1));
     });
 
     it('GIVEN stream_live true WHEN chunk emitted recently THEN idle heartbeat is skipped', async () => {

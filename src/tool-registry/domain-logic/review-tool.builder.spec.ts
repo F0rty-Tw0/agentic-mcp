@@ -7,7 +7,7 @@ const createReviewFlags = (includeModel: boolean): NonNullable<ProviderConfig['c
   const reviewFlags: NonNullable<ProviderConfig['commands']['review']>['flags'] = {
     uncommitted: ['--uncommitted'],
     base: '--base',
-    commit: '--commit',
+    commit: '--commit'
   };
 
   if (includeModel) {
@@ -21,11 +21,11 @@ const createConfig = (includeModel = true): ProviderConfig => {
   const ask = { args: ['exec'] };
   const review = {
     args: ['review'],
-    flags: createReviewFlags(includeModel),
+    flags: createReviewFlags(includeModel)
   };
   const commands = {
     ask,
-    review,
+    review
   };
   const input: ProviderConfig['input'] = { method: 'positional' };
   const providerConfig: ProviderConfig = {
@@ -36,7 +36,7 @@ const createConfig = (includeModel = true): ProviderConfig => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   return providerConfig;
@@ -79,19 +79,19 @@ describe('buildReviewToolDefinition', () => {
 
     const flags = {
       ...baseReview.flags,
-      workingDir: '-C',
+      workingDir: '-C'
     };
     const review = {
       ...baseReview,
-      flags,
+      flags
     };
     const commands = {
       ...baseConfig.commands,
-      review,
+      review
     };
     const config: ProviderConfig = {
       ...baseConfig,
-      commands,
+      commands
     };
 
     const result = buildReviewToolDefinition('codex', config);

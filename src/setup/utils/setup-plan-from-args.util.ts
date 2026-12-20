@@ -27,7 +27,7 @@ export const buildSetupPlanFromArgs = async (input: SetupCliFlowInput): Promise<
   const targetPath = resolveTargetPath({
     client: parsedArgs.client,
     homeDirectory: dependencies.homeDirectory,
-    pathOverride: parsedArgs.pathOverride,
+    pathOverride: parsedArgs.pathOverride
   });
   const existingConfigText = await readExistingConfigText(targetPath, dependencies.readConfigFile);
   const plan = dependencies.buildSetupPlan({
@@ -40,7 +40,7 @@ export const buildSetupPlanFromArgs = async (input: SetupCliFlowInput): Promise<
     agenticServerEntry: serverEntry,
     backup: parsedArgs.backup,
     env: dependencies.env,
-    toolTimeout,
+    toolTimeout
   });
 
   return plan;

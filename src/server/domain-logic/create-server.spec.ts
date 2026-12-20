@@ -20,7 +20,7 @@ const mocks = vi.hoisted(() => {
   const result = {
     loadConfig,
     resolveCliBinary,
-    registerAllTools,
+    registerAllTools
   };
 
   return result;
@@ -29,7 +29,7 @@ const mocks = vi.hoisted(() => {
 vi.mock('../../config/loader', () => {
   const mockedModule = {
     loadConfig: mocks.loadConfig,
-    warnDangerousFlags: vi.fn(),
+    warnDangerousFlags: vi.fn()
   };
 
   return mockedModule;
@@ -38,7 +38,7 @@ vi.mock('../../config/loader', () => {
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const mockedModule = {
     resolveCliBinary: mocks.resolveCliBinary,
-    killProcess: vi.fn(),
+    killProcess: vi.fn()
   };
 
   return mockedModule;
@@ -46,7 +46,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../tool-registry', () => {
   const mockedModule = {
-    registerAllTools: mocks.registerAllTools,
+    registerAllTools: mocks.registerAllTools
   };
 
   return mockedModule;
@@ -54,17 +54,15 @@ vi.mock('../../tool-registry', () => {
 
 type ProviderInput = ProvidersFile['providers'][string]['input'];
 
-const buildProvider = (
-  overrides: Partial<ProvidersFile['providers'][string]> = {}
-): ProvidersFile['providers'][string] => {
+const buildProvider = (overrides: Partial<ProvidersFile['providers'][string]> = {}): ProvidersFile['providers'][string] => {
   const ask = {
-    args: ['run'],
+    args: ['run']
   };
   const commands = {
-    ask,
+    ask
   };
   const input: ProviderInput = {
-    method: 'positional',
+    method: 'positional'
   };
   const result: ProvidersFile['providers'][string] = {
     enabled: true,
@@ -75,7 +73,7 @@ const buildProvider = (
     outputFormat: 'json',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -92,25 +90,25 @@ describe('createServer', () => {
   it('GIVEN a mixed provider set WHEN creating a server THEN it resolves only enabled binaries and registers only enabled+available providers', async () => {
     const availableProvider = buildProvider({
       description: 'Available provider',
-      command: 'available-cli',
+      command: 'available-cli'
     });
     const missingProvider = buildProvider({
       description: 'Missing provider',
-      command: 'missing-cli',
+      command: 'missing-cli'
     });
     const disabledProvider = buildProvider({
       enabled: false,
       description: 'Disabled provider',
-      command: 'disabled-cli',
+      command: 'disabled-cli'
     });
     const providers = {
       available: availableProvider,
       missing: missingProvider,
-      disabled: disabledProvider,
+      disabled: disabledProvider
     };
     const config: ProvidersFile = {
       configVersion: 1,
-      providers,
+      providers
     };
 
     mocks.loadConfig.mockResolvedValue(config);
@@ -118,7 +116,7 @@ describe('createServer', () => {
     mocks.resolveCliBinary.mockResolvedValueOnce(undefined);
 
     const server = await createServer({
-      configPath: 'custom/providers.json',
+      configPath: 'custom/providers.json'
     });
 
     expect(mocks.loadConfig).toHaveBeenCalledWith({ configPath: 'custom/providers.json' });
@@ -132,8 +130,8 @@ describe('createServer', () => {
         {
           name: 'available',
           binaryPath: 'C:/bin/available-cli',
-          config: availableProvider,
-        },
+          config: availableProvider
+        }
       ],
       [
         {
@@ -141,22 +139,22 @@ describe('createServer', () => {
           description: 'Available provider',
           enabled: true,
           available: true,
-          binaryPath: 'C:/bin/available-cli',
+          binaryPath: 'C:/bin/available-cli'
         },
         {
           name: 'missing',
           description: 'Missing provider',
           enabled: true,
           available: false,
-          binaryPath: undefined,
+          binaryPath: undefined
         },
         {
           name: 'disabled',
           description: 'Disabled provider',
           enabled: false,
           available: false,
-          binaryPath: undefined,
-        },
+          binaryPath: undefined
+        }
       ]
     );
   });
@@ -165,14 +163,14 @@ describe('createServer', () => {
     const disabledProvider = buildProvider({
       enabled: false,
       description: 'Disabled provider',
-      command: 'disabled-cli',
+      command: 'disabled-cli'
     });
     const providers = {
-      disabled: disabledProvider,
+      disabled: disabledProvider
     };
     const config: ProvidersFile = {
       configVersion: 1,
-      providers,
+      providers
     };
 
     mocks.loadConfig.mockResolvedValue(config);
@@ -190,8 +188,8 @@ describe('createServer', () => {
           description: 'Disabled provider',
           enabled: false,
           available: false,
-          binaryPath: undefined,
-        },
+          binaryPath: undefined
+        }
       ]
     );
   });

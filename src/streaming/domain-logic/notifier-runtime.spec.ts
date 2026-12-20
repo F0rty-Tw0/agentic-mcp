@@ -222,7 +222,7 @@ describe('emitDone', () => {
       truncated: false,
       stdoutBytes: 100,
       stderrBytes: 0,
-      executionTimeMs: 500,
+      executionTimeMs: 500
     };
 
     emitDone(state, context, summary);
@@ -251,7 +251,7 @@ describe('emitDone', () => {
       truncated: false,
       stdoutBytes: 100,
       stderrBytes: 0,
-      executionTimeMs: 500,
+      executionTimeMs: 500
     };
 
     emitDone(state, context, summary);
@@ -276,7 +276,7 @@ describe('emitDone', () => {
       truncated: false,
       stdoutBytes: 0,
       stderrBytes: 0,
-      executionTimeMs: 0,
+      executionTimeMs: 0
     };
 
     emitDone(state, context, summary);
@@ -311,7 +311,7 @@ describe('emitError', () => {
       truncated: false,
       stdoutBytes: 0,
       stderrBytes: 50,
-      executionTimeMs: 200,
+      executionTimeMs: 200
     };
 
     emitError(state, context, 'fatal', summary);
@@ -383,12 +383,12 @@ describe('emitEvent (internal, via exported functions)', () => {
     const params = {
       progressToken: 42,
       progress: 1,
-      message: JSON.stringify(envelope),
+      message: JSON.stringify(envelope)
     };
 
     expect(context.extra.sendNotification).toHaveBeenCalledWith({
       method: 'notifications/progress',
-      params,
+      params
     });
   });
 });

@@ -16,7 +16,7 @@ describe('createEmptyProviderMetricsFile', () => {
 
     expect(result).toStrictEqual({
       collectedSince: '2026-01-02T03:04:05.000Z',
-      records: [],
+      records: []
     });
   });
 });
@@ -28,12 +28,12 @@ describe('parseProviderMetricsFile', () => {
         provider: 'claude',
         executionTimeMs: 123,
         success: true,
-        calledAt: '2026-01-01T00:01:00.000Z',
-      },
+        calledAt: '2026-01-01T00:01:00.000Z'
+      }
     ];
     const content = JSON.stringify({
       collectedSince: '2026-01-01T00:00:00.000Z',
-      records,
+      records
     });
 
     const result = parseProviderMetricsFile(content);
@@ -43,13 +43,13 @@ describe('parseProviderMetricsFile', () => {
         provider: 'claude',
         executionTimeMs: 123,
         success: true,
-        calledAt: '2026-01-01T00:01:00.000Z',
-      },
+        calledAt: '2026-01-01T00:01:00.000Z'
+      }
     ];
 
     expect(result).toStrictEqual({
       collectedSince: '2026-01-01T00:00:00.000Z',
-      records: expectedRecords,
+      records: expectedRecords
     });
   });
 
@@ -91,14 +91,12 @@ describe('parseProviderMetricsFile', () => {
 
   it('GIVEN an invalid stored record WHEN parsed THEN throws a ValidationError', () => {
     const parseContent = (): void => {
-      const records = [
-        { provider: 'claude', executionTimeMs: 'slow', success: true, calledAt: '2026-01-01T00:01:00.000Z' },
-      ];
+      const records = [{ provider: 'claude', executionTimeMs: 'slow', success: true, calledAt: '2026-01-01T00:01:00.000Z' }];
 
       parseProviderMetricsFile(
         JSON.stringify({
           collectedSince: '2026-01-01T00:00:00.000Z',
-          records,
+          records
         })
       );
     };

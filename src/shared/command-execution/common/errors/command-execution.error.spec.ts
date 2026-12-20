@@ -53,9 +53,7 @@ describe('CommandExecutionError.toMcpResponse', () => {
 
     const result = error.toMcpResponse();
 
-    expect(result.content[0]?.text).toBe(
-      'silent command Process killed after no output for 600 s (provider idleTimeout).'
-    );
+    expect(result.content[0]?.text).toBe('silent command Process killed after no output for 600 s (provider idleTimeout).');
   });
 
   it('GIVEN a result-exit cause after the child exited WHEN toMcpResponse called THEN it says a process the CLI started held the output', () => {
@@ -101,7 +99,7 @@ describe('CommandExecutionError.toMcpResponse', () => {
   it('GIVEN error with parsed stdout output WHEN toMcpResponse called THEN includes output section', () => {
     const error = new CommandExecutionError('command failed', {
       exitCode: 1,
-      output: 'Please run claude login to authenticate.',
+      output: 'Please run claude login to authenticate.'
     });
 
     const result = error.toMcpResponse();

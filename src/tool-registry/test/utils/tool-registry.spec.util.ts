@@ -6,7 +6,7 @@ import type { ToolRequestContext } from '../../common';
 import {
   TOOL_REGISTRY_PROVIDER_CONFIG_STUB,
   TOOL_REGISTRY_RESOLVED_PROVIDER_ENTRY_STUB,
-  TOOL_REGISTRY_RESOLVED_PROVIDER_STUB,
+  TOOL_REGISTRY_RESOLVED_PROVIDER_STUB
 } from '../stubs/tool-registry.stub';
 
 type ToolRequestNotify = ToolRequestContext['mcpReq']['notify'];
@@ -23,7 +23,7 @@ export const makeProvider = (name = 'claude'): ResolvedProviderEntry => {
     ...TOOL_REGISTRY_RESOLVED_PROVIDER_ENTRY_STUB,
     name,
     binaryPath: `/usr/bin/${name}`,
-    config,
+    config
   };
 
   return resolvedProviderEntry;
@@ -34,7 +34,7 @@ export const makeResolvedProvider = (name = 'claude'): ResolvedProvider => {
     ...TOOL_REGISTRY_RESOLVED_PROVIDER_STUB,
     name,
     description: `${name} provider`,
-    binaryPath: `/usr/bin/${name}`,
+    binaryPath: `/usr/bin/${name}`
   };
 
   return resolvedProvider;
@@ -48,7 +48,7 @@ export const makeToolRequestContext = (): ToolRequestContext => {
     id: 'request-1',
     ['_meta']: meta,
     signal: abortController.signal,
-    notify,
+    notify
   };
   const toolRequestContext: ToolRequestContext = { mcpReq };
 
@@ -61,7 +61,7 @@ export const makeExpectedProgressContext = (ctx: ToolRequestContext): ProgressCo
     sendNotification: notify,
     ['_meta']: requestMeta,
     signal,
-    requestId: id,
+    requestId: id
   };
 
   return progressContext;

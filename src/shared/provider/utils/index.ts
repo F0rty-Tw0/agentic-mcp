@@ -4,7 +4,7 @@ export {
   extractAttemptedModel,
   fetchAvailableModels,
   parseFirstAvailableModel,
-  selectClosestAvailableModel,
+  selectClosestAvailableModel
 } from './model-error.util';
 
 export { buildProbeQueueOptions, buildProviderQueueOptions } from './provider-queue-options.util';

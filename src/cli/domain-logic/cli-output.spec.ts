@@ -121,9 +121,7 @@ describe('printResult', () => {
 
     printResult({ content, structuredContent });
 
-    expect(stdoutSpy).toHaveBeenCalledWith(
-      'hello\n{\n  "response": "hello",\n  "attribution": {\n    "provider": "test"\n  }\n}\n'
-    );
+    expect(stdoutSpy).toHaveBeenCalledWith('hello\n{\n  "response": "hello",\n  "attribution": {\n    "provider": "test"\n  }\n}\n');
   });
 
   it('GIVEN successful result with structuredContent and includeStructuredContent false WHEN printed THEN it writes text without JSON', () => {

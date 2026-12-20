@@ -59,7 +59,7 @@ export const attachStreamCollector = (stream: Readable | null, onChunk?: StreamC
   const streamCollector: StreamCollector = {
     output: () => Buffer.concat(chunks).toString('utf-8'),
     bytes: () => currentBytes,
-    truncated: () => isTruncated,
+    truncated: () => isTruncated
   };
 
   return streamCollector;

@@ -2,10 +2,7 @@ import type { IdleTimeoutHandle, StopChild } from '../common';
 
 const NOOP_HANDLE: IdleTimeoutHandle = { reset: () => undefined, clear: () => undefined, timedOut: () => false };
 
-export const setupIdleTimeout = (
-  idleTimeoutMs: number | undefined,
-  stopChild: StopChild | undefined
-): IdleTimeoutHandle => {
+export const setupIdleTimeout = (idleTimeoutMs: number | undefined, stopChild: StopChild | undefined): IdleTimeoutHandle => {
   if (!idleTimeoutMs || !stopChild) return NOOP_HANDLE;
 
   let timer: NodeJS.Timeout | undefined;

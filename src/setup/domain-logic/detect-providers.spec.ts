@@ -4,7 +4,7 @@ import { detectInstalledProviders } from './detect-providers';
 
 const mocks = vi.hoisted(() => {
   const mocksValue = {
-    resolveCliBinary: vi.fn<(command: string) => Promise<string | undefined>>(),
+    resolveCliBinary: vi.fn<(command: string) => Promise<string | undefined>>()
   };
 
   return mocksValue;
@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const platformUtilModule = {
-    resolveCliBinary: mocks.resolveCliBinary,
+    resolveCliBinary: mocks.resolveCliBinary
   };
 
   return platformUtilModule;
@@ -72,7 +72,7 @@ describe('detectInstalledProviders', () => {
         expect.objectContaining({
           name: 'claude',
           available: true,
-          binaryPath: '/usr/bin/claude',
+          binaryPath: '/usr/bin/claude'
         })
       );
 

@@ -24,16 +24,14 @@ export const buildAskAllToolDefinition = (providerNames: string[]): ToolDefiniti
     'Working directory path — the agent will have access to files in this directory'
   );
   const optionalSystemPrompt = z.string().optional();
-  const systemPrompt = optionalSystemPrompt.describe(
-    'Custom system prompt prepended to the conversation for each provider'
-  );
+  const systemPrompt = optionalSystemPrompt.describe('Custom system prompt prepended to the conversation for each provider');
   const inputSchema: AskAllInputSchema = {
     prompt,
     providers,
     model,
     context,
     working_directory: workingDirectory,
-    system_prompt: systemPrompt,
+    system_prompt: systemPrompt
   };
 
   const annotations = { destructiveHint: true, openWorldHint: true };
@@ -46,7 +44,7 @@ export const buildAskAllToolDefinition = (providerNames: string[]): ToolDefiniti
       `Runs synchronously and waits for the slowest provider; for work likely to take more than about a minute, ` +
       `call ask_<provider> with mode: "async" for each provider instead, then poll each job with action: "status".`,
     inputSchema,
-    annotations,
+    annotations
   };
 
   return definition;

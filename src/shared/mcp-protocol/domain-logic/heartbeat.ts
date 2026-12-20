@@ -11,17 +11,12 @@ const resolveProgressToken = (extra?: ProgressContext): ProgressToken | undefine
   return providedToken;
 };
 
-const sendHeartbeat = (
-  extra: ProgressContext,
-  progressToken: ProgressToken,
-  progress: number,
-  elapsedSeconds: number
-): void => {
+const sendHeartbeat = (extra: ProgressContext, progressToken: ProgressToken, progress: number, elapsedSeconds: number): void => {
   const message = `Processing… (${elapsedSeconds}s elapsed)`;
   const params = {
     progressToken,
     progress,
-    message,
+    message
   };
 
   const notificationSent = extra.sendNotification({ method: 'notifications/progress', params });

@@ -17,7 +17,7 @@ const OTHER_COMMAND_START_WITH_ID_PATH: string[] = [
   'properties',
   'flags',
   'properties',
-  'startWithId',
+  'startWithId'
 ];
 
 const isJsonRecord = (value: unknown): value is JsonRecord => typeof value === 'object' && value !== null;
@@ -46,7 +46,7 @@ const buildProvidersInput = (startWithId: unknown, commandName = 'sessions'): un
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
   const providers = { example: provider };
   const result = { configVersion: 1, providers };

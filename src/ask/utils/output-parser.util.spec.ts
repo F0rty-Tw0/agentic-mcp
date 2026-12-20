@@ -37,7 +37,7 @@ describe('parseProviderOutput', () => {
     const outputLines = [
       '{"type":"assistant","message":{"role":"assistant","content":[{"type":"thinking","thinking":"planning"}]}}',
       '{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Exploring repo..."}]}}',
-      '{"type":"result","subtype":"success","is_error":false,"result":"final answer","session_id":"session-123"}',
+      '{"type":"result","subtype":"success","is_error":false,"result":"final answer","session_id":"session-123"}'
     ];
     const output = outputLines.join('\n');
 
@@ -67,7 +67,7 @@ describe('parseProviderOutput', () => {
     const outputLines = [
       '{"type":"system","subtype":"init"}',
       'Warning: something non-JSON',
-      '{"type":"result","subtype":"success","result":"final answer"}',
+      '{"type":"result","subtype":"success","result":"final answer"}'
     ];
     const output = outputLines.join('\n');
 
@@ -92,7 +92,7 @@ describe('parseProviderOutput', () => {
       'Initializing Shell...',
       '{"type":"item.completed","item":{"type":"agent_message","text":"first"}}',
       'Profile loaded successfully.',
-      '{"type":"item.completed","item":{"type":"agent_message","text":"final answer"}}',
+      '{"type":"item.completed","item":{"type":"agent_message","text":"final answer"}}'
     ];
     const output = outputLines.join('\n');
 
@@ -108,7 +108,7 @@ describe('parseProviderOutput', () => {
       subtype: 'success',
       is_error: false,
       result: 'TypeScript is typed JavaScript.',
-      session_id: 'session-123',
+      session_id: 'session-123'
     });
 
     const result = parseProviderOutput(output, 'json');
@@ -120,7 +120,7 @@ describe('parseProviderOutput', () => {
       subtype: 'success',
       is_error: false,
       result: 'TypeScript is typed JavaScript.',
-      session_id: 'session-123',
+      session_id: 'session-123'
     });
   });
 
@@ -129,12 +129,12 @@ describe('parseProviderOutput', () => {
     const flashLiteModel = { api };
     const models = { 'gemini-2.5-flash-lite': flashLiteModel };
     const stats = {
-      models,
+      models
     };
     const output = JSON.stringify({
       session_id: 'gemini-session-123',
       response: 'hi',
-      stats,
+      stats
     });
 
     const result = parseProviderOutput(output, 'json');
@@ -144,22 +144,22 @@ describe('parseProviderOutput', () => {
     expect(result.metadata?.parsed).toStrictEqual({
       session_id: 'gemini-session-123',
       response: 'hi',
-      stats,
+      stats
     });
   });
 
   it('GIVEN opencode json event stream WHEN parsing THEN extracts latest text event text', () => {
     const part = {
       type: 'text',
-      text: 'alpha\nbeta\ngamma',
+      text: 'alpha\nbeta\ngamma'
     };
     const outputLines = [
       JSON.stringify({ type: 'step_start', sessionID: 'ses_123' }),
       JSON.stringify({
         type: 'text',
-        part,
+        part
       }),
-      JSON.stringify({ type: 'step_finish', sessionID: 'ses_123', reason: 'stop' }),
+      JSON.stringify({ type: 'step_finish', sessionID: 'ses_123', reason: 'stop' })
     ];
     const output = outputLines.join('\n');
 
@@ -170,7 +170,7 @@ describe('parseProviderOutput', () => {
     expect(result.metadata?.parsed).toStrictEqual([
       { type: 'step_start', sessionID: 'ses_123' },
       { type: 'text', part },
-      { type: 'step_finish', sessionID: 'ses_123', reason: 'stop' },
+      { type: 'step_finish', sessionID: 'ses_123', reason: 'stop' }
     ]);
   });
 
@@ -225,7 +225,7 @@ describe('parseProviderOutput', () => {
     const outputLines = [
       '{"event":"init","init":{"conversation_id":"11a21e91-0000-4000-8000-000000000001"}}',
       '{"event":"step_update","step_update":{"step_index":1,"state":"DONE","step_type":"agent_response"}}',
-      '{"event":"result","result":{"status":"SUCCESS","response":"agy answer","conversation_id":"11a21e91-0000-4000-8000-000000000001"}}',
+      '{"event":"result","result":{"status":"SUCCESS","response":"agy answer","conversation_id":"11a21e91-0000-4000-8000-000000000001"}}'
     ];
 
     it('WHEN parsing THEN the nested result response is the answer text', () => {

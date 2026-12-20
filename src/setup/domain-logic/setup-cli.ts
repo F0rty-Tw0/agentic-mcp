@@ -44,7 +44,7 @@ const defaultDependencies: SetupCliDependencies = {
   env: process.env,
   setExitCode: (code) => {
     process.exitCode = code;
-  },
+  }
 };
 
 export const runSetup = async (args: string[], injectedDependencies?: Partial<SetupCliDependencies>): Promise<void> => {

@@ -12,7 +12,7 @@ import {
   createFakeCopilotRunLog,
   readFakeCopilotRuns,
   readStartedId,
-  uniqueCopilotSessionId,
+  uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
 
 let runLogDir = '';
@@ -36,11 +36,7 @@ const readEventType = (notification: ServerNotification): string => {
   return event.type;
 };
 
-const askStreamingTurn = async (
-  context: ResolvedProviderEntry,
-  sessionId: string,
-  prompt: string
-): Promise<string[]> => {
+const askStreamingTurn = async (context: ResolvedProviderEntry, sessionId: string, prompt: string): Promise<string[]> => {
   const eventTypes: string[] = [];
   const sendNotification = async (notification: ServerNotification): Promise<void> => {
     eventTypes.push(readEventType(notification));

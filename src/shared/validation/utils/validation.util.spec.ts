@@ -2,13 +2,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import {
-  validateFiles,
-  validateModel,
-  validatePromptSize,
-  validateSessionId,
-  validateWorkingDirectory,
-} from './validation.util';
+import { validateFiles, validateModel, validatePromptSize, validateSessionId, validateWorkingDirectory } from './validation.util';
 import { MAX_FILES, MAX_PROMPT_BYTES, ValidationError } from '../common';
 
 describe('validateModel', () => {

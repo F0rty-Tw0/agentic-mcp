@@ -6,7 +6,7 @@ import type { McpServerEntry, SetupPlan, SetupPlanInput } from '../common';
 const ANTIGRAVITY_ENTRY: McpServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
-  timeoutSeconds: 4260,
+  timeoutSeconds: 4260
 };
 
 const ANTIGRAVITY_PLAN_INPUT: SetupPlanInput = {
@@ -17,7 +17,7 @@ const ANTIGRAVITY_PLAN_INPUT: SetupPlanInput = {
   dryRun: false,
   existingConfigText: undefined,
   agenticServerEntry: ANTIGRAVITY_ENTRY,
-  backup: 'if-exists',
+  backup: 'if-exists'
 };
 
 const NON_POSITIVE_WARNING =

@@ -77,10 +77,7 @@ const createStreamingFixture = async (): Promise<StreamingFixture> => {
   const tempDir = await mkdtemp(path.join(os.tmpdir(), 'cli-stream-fixture-'));
   const scriptPath = path.join(tempDir, 'stream-provider.js');
   const configPath = path.join(tempDir, 'providers.json');
-  const scriptLines = [
-    `process.stderr.write('${STREAMED_STDERR_MARKER}');`,
-    `process.stdout.write('${FINAL_STDOUT_MARKER}');`,
-  ];
+  const scriptLines = [`process.stderr.write('${STREAMED_STDERR_MARKER}');`, `process.stdout.write('${FINAL_STDOUT_MARKER}');`];
   const script = scriptLines.join('\n');
   const ask = { args: [scriptPath] };
   const commands = { ask };
@@ -93,12 +90,12 @@ const createStreamingFixture = async (): Promise<StreamingFixture> => {
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
   const providers = { fixture };
   const config = {
     configVersion: 1,
-    providers,
+    providers
   };
 
   await writeFile(scriptPath, script, 'utf8');
@@ -193,13 +190,7 @@ describe('integration: CLI router', () => {
         const { configPath, tempDir } = await createStreamingFixture();
 
         try {
-          const result = await execFileAsync(process.execPath, [
-            BINARY_PATH,
-            'ask_fixture',
-            'ignored prompt',
-            '--config',
-            configPath,
-          ]);
+          const result = await execFileAsync(process.execPath, [BINARY_PATH, 'ask_fixture', 'ignored prompt', '--config', configPath]);
           const stdout = result.stdout;
 
           expect(stdout).toContain(FINAL_STDOUT_MARKER);
@@ -225,7 +216,7 @@ describe('integration: CLI router', () => {
           'ignored prompt',
           '--stream-live',
           '--config',
-          configPath,
+          configPath
         ]);
 
         expect(result.stderr).toContain(STREAMED_STDERR_MARKER);
@@ -262,7 +253,7 @@ describe('integration: CLI router', () => {
           BINARY_PATH,
           'list_providers',
           '--config',
-          '/nonexistent/path.json',
+          '/nonexistent/path.json'
         ]).catch((err: unknown) => err)) as ExecFailure;
 
         expect(error.code).not.toBe(0);

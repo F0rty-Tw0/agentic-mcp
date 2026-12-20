@@ -64,7 +64,7 @@ const HELP_LINES = [
   'CLI subcommands call the matching MCP tools in-process.',
   '',
   'When run without a command, starts as an MCP stdio server.',
-  '',
+  ''
 ];
 
 export const HELP_TEXT = HELP_LINES.join('\n');

@@ -1,9 +1,6 @@
 import type { IdleTimeoutHandle, ResultExitWatch, StreamChunkCallback } from '../common';
 
-export const wrapChunkCallback = (
-  idleTimeout: IdleTimeoutHandle,
-  callback?: StreamChunkCallback
-): StreamChunkCallback => {
+export const wrapChunkCallback = (idleTimeout: IdleTimeoutHandle, callback?: StreamChunkCallback): StreamChunkCallback => {
   return (chunk: string): void => {
     idleTimeout.reset();
     callback?.(chunk);

@@ -11,7 +11,7 @@ import {
   createFakeCopilotContext,
   createFakeCopilotRunLog,
   readStartedId,
-  uniqueCopilotSessionId,
+  uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
 
 type LostSessionTurns = {
@@ -43,7 +43,7 @@ const askLostSessionTurns = async (): Promise<LostSessionTurns> => {
   const turns: LostSessionTurns = {
     firstStartedId,
     replayStartedId: readStartedId(secondTurn.runs[1]),
-    thirdTurnRuns: thirdTurn.runs,
+    thirdTurnRuns: thirdTurn.runs
   };
 
   return turns;

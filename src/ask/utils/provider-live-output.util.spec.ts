@@ -26,7 +26,7 @@ const createStreamNotifierStub = (): StreamNotifierStub => {
     emitError: emitErrorSpy,
     flush: vi.fn(),
     stop: stopSpy,
-    enabled: true,
+    enabled: true
   };
 
   const result: StreamNotifierStub = { notifier, stdoutSpy, stderrSpy };
@@ -37,11 +37,11 @@ const createStreamNotifierStub = (): StreamNotifierStub => {
 const createAssistantLine = (item: Record<string, unknown>): string => {
   const message = {
     role: 'assistant',
-    content: [item],
+    content: [item]
   };
   const line = JSON.stringify({
     type: 'assistant',
-    message,
+    message
   });
 
   return line;
@@ -50,11 +50,11 @@ const createAssistantLine = (item: Record<string, unknown>): string => {
 const createAssistantMessageLine = (content: Record<string, unknown>[]): string => {
   const message = {
     role: 'assistant',
-    content,
+    content
   };
   const line = JSON.stringify({
     type: 'assistant',
-    message,
+    message
   });
 
   return line;
@@ -66,7 +66,7 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'codex',
       outputFormat: 'text',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
 
     adapter.onStdoutChunk('stdout text');
@@ -82,14 +82,14 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const thinkingLine = `${createAssistantLine({ type: 'thinking', thinking: 'planning' })}\n`;
     const input = { command: 'pwd' };
     const toolUseLine = createAssistantLine({
       type: 'tool_use',
       name: 'bash',
-      input,
+      input
     });
     const textLine = `${createAssistantLine({ type: 'text', text: '  done  ' })}\n`;
 
@@ -108,13 +108,13 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const input = { file_path: 'src/ask/utils/provider-live-output.util.ts' };
     const toolUseLine = createAssistantLine({
       type: 'tool_use',
       name: 'write',
-      input,
+      input
     });
 
     adapter.onStdoutChunk(toolUseLine);
@@ -128,7 +128,7 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const rawProgressLine = '  scanning repo  ';
     const ignoredEventLine = JSON.stringify({ type: 'result', result: 'ignored' });
@@ -144,7 +144,7 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'text',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
 
     adapter.onStdoutChunk('plain stdout');
@@ -160,17 +160,17 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const input = {
       description: 'Reading target file',
       file_path: 'ignored.ts',
-      command: 'ignored command',
+      command: 'ignored command'
     };
     const toolUseLine = `${createAssistantLine({
       type: 'tool_use',
       name: 'read',
-      input,
+      input
     })}\n`;
 
     adapter.onStdoutChunk(toolUseLine);
@@ -183,12 +183,12 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const toolUseLine = `${createAssistantLine({
       type: 'tool_use',
       name: 'grep',
-      input: 'pwd',
+      input: 'pwd'
     })}\n`;
 
     adapter.onStdoutChunk(toolUseLine);
@@ -201,13 +201,13 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const input = { command: 'pwd' };
     const toolUseLine = `${createAssistantLine({
       type: 'tool_use',
       name: 'bash',
-      input,
+      input
     })}\n`;
 
     adapter.onStdoutChunk(toolUseLine);
@@ -220,13 +220,13 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const input = { command: 123 };
     const toolUseLine = `${createAssistantLine({
       type: 'tool_use',
       name: 'bash',
-      input,
+      input
     })}\n`;
 
     adapter.onStdoutChunk(toolUseLine);
@@ -239,7 +239,7 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const input = { command: 'pwd' };
     const assistantLine = `${createAssistantMessageLine([
@@ -247,7 +247,7 @@ describe('createProviderLiveOutputAdapter', () => {
       { type: 'image', url: 'ignored' },
       { type: 'tool_use', input },
       {},
-      { type: 'text', text: ' kept ' },
+      { type: 'text', text: ' kept ' }
     ])}\n`;
 
     adapter.onStdoutChunk(assistantLine);
@@ -260,12 +260,12 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const message = { role: 'assistant', content: 'not-an-array' };
     const invalidAssistantLine = `${JSON.stringify({
       type: 'assistant',
-      message,
+      message
     })}\n`;
 
     adapter.onStdoutChunk(invalidAssistantLine);
@@ -278,11 +278,11 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
     const invalidAssistantLine = `${JSON.stringify({
       type: 'assistant',
-      message: null,
+      message: null
     })}\n`;
 
     adapter.onStdoutChunk(invalidAssistantLine);
@@ -295,7 +295,7 @@ describe('createProviderLiveOutputAdapter', () => {
     const adapter = createProviderLiveOutputAdapter({
       providerName: 'claude',
       outputFormat: 'stream-json',
-      streamNotifier: notifier,
+      streamNotifier: notifier
     });
 
     adapter.flush();

@@ -27,7 +27,7 @@ const createCallerContext = (signal?: AbortSignal): ProgressContext => {
   const callerContext: ProgressContext = {
     sendNotification,
     ['_meta']: progressMeta,
-    signal,
+    signal
   };
 
   return callerContext;

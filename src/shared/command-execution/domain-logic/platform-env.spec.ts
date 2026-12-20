@@ -22,7 +22,7 @@ describe('buildMinimalEnv network and identity keys', () => {
     'all_proxy',
     'NODE_EXTRA_CA_CERTS',
     'SSL_CERT_FILE',
-    'SSL_CERT_DIR',
+    'SSL_CERT_DIR'
   ])('GIVEN %s in process.env WHEN building minimal env THEN the provider CLI gets it', (key) => {
     vi.stubEnv(key, 'value-from-parent');
 

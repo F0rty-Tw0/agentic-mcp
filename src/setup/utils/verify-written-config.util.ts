@@ -11,7 +11,7 @@ type ParsedWrittenConfig = {
 
 const FORMAT_LABELS: Readonly<Record<ClientConfigFormat, string>> = {
   json: 'JSON',
-  toml: 'TOML',
+  toml: 'TOML'
 };
 
 const isRecord = (value: unknown): value is ConfigRecord => {
@@ -23,7 +23,7 @@ const createFailedVerificationResult = (reason: string): SetupApplyResult => {
     status: 'verification-failed',
     path: undefined,
     backupPath: undefined,
-    reason,
+    reason
   };
 
   return result;
@@ -46,10 +46,7 @@ const parseWrittenConfig = (content: string, format: ClientConfigFormat): Parsed
 
     return parsedResult;
   } catch (error: unknown) {
-    const reason =
-      error instanceof Error
-        ? `Invalid ${label} in written file: ${error.message}`
-        : `Invalid ${label} in written file`;
+    const reason = error instanceof Error ? `Invalid ${label} in written file: ${error.message}` : `Invalid ${label} in written file`;
     const failedResult: ParsedWrittenConfig = { reason };
 
     return failedResult;
@@ -66,8 +63,7 @@ export const verifyWrittenConfig = (content: string, target: ClientTarget): Setu
 
   const servers = parsed[serversKey];
 
-  if (!isRecord(servers))
-    return createFailedVerificationResult(`Written config must include object key ${serversKey}.`);
+  if (!isRecord(servers)) return createFailedVerificationResult(`Written config must include object key ${serversKey}.`);
 
   if (servers['agentic-mcp'] == null) {
     return createFailedVerificationResult(`Written config must include ${serversKey}["agentic-mcp"].`);
@@ -76,7 +72,7 @@ export const verifyWrittenConfig = (content: string, target: ClientTarget): Setu
   const successResult: SetupApplyResult = {
     status: 'written',
     path: undefined,
-    backupPath: undefined,
+    backupPath: undefined
   };
 
   return successResult;

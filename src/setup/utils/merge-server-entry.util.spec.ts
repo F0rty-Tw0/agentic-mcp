@@ -13,7 +13,7 @@ const TIMED_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [TIMEOUT_RULE],
   preservedKeys: ['tools'],
-  configPathEnvRules: [],
+  configPathEnvRules: []
 };
 
 const CODEX_LIKE_TARGET: ClientTarget = {
@@ -22,20 +22,20 @@ const CODEX_LIKE_TARGET: ClientTarget = {
   serversKey: 'mcp_servers',
   timeoutKeys: [STARTUP_RULE],
   preservedKeys: [],
-  configPathEnvRules: [],
+  configPathEnvRules: []
 };
 
 const CODEX_LIKE_ENTRY: McpServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
   tool_timeout_sec: 4260,
-  startup_timeout_sec: 60,
+  startup_timeout_sec: 60
 };
 
 const TIMED_ENTRY: McpServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
-  timeout: 4_260_000,
+  timeout: 4_260_000
 };
 
 describe('FEATURE: agentic-mcp server entry merge', () => {
@@ -44,13 +44,13 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       const result = mergeAgenticServerEntry({
         existingEntry: undefined,
         agenticServerEntry: TIMED_ENTRY,
-        target: TIMED_TARGET,
+        target: TIMED_TARGET
       });
 
       expect(result).toStrictEqual({
         entry: TIMED_ENTRY,
         notes: ['agentic-mcp timeout: set to 4260000 (was not set).'],
-        warnings: [],
+        warnings: []
       });
     });
   });
@@ -64,7 +64,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       expect(result).toStrictEqual({
         entry: TIMED_ENTRY,
         notes: ['agentic-mcp timeout: raised from 600000 to 4260000.'],
-        warnings: [],
+        warnings: []
       });
     });
   });
@@ -78,7 +78,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       expect(result).toStrictEqual({
         entry: TIMED_ENTRY,
         notes: ['agentic-mcp timeout: raised from 0 to 4260000.'],
-        warnings: [],
+        warnings: []
       });
     });
   });
@@ -92,7 +92,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       expect(result).toStrictEqual({
         entry: existingEntry,
         notes: ['agentic-mcp timeout: kept your 7200000 (not lower than 4260000).'],
-        warnings: [],
+        warnings: []
       });
     });
   });
@@ -106,7 +106,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       expect(result).toStrictEqual({
         entry: existingEntry,
         notes: ['agentic-mcp timeout: kept your 99999999999999999999 (not lower than 4260000).'],
-        warnings: [],
+        warnings: []
       });
     });
   });
@@ -138,7 +138,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       const result = mergeAgenticServerEntry({
         existingEntry,
         agenticServerEntry: generatedEntry,
-        target: TIMED_TARGET,
+        target: TIMED_TARGET
       });
 
       expect(result.entry).toStrictEqual(existingEntry);
@@ -161,7 +161,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       const result = mergeAgenticServerEntry({
         existingEntry: 'broken',
         agenticServerEntry: TIMED_ENTRY,
-        target: TIMED_TARGET,
+        target: TIMED_TARGET
       });
 
       expect(result.entry).toStrictEqual(TIMED_ENTRY);
@@ -174,19 +174,19 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
         command: 'npx',
         args: ['-y', 'agentic-mcp'],
         tool_timeout_sec: 4260,
-        startup_timeout_ms: 120_000,
+        startup_timeout_ms: 120_000
       };
 
       const result = mergeAgenticServerEntry({
         existingEntry,
         agenticServerEntry: CODEX_LIKE_ENTRY,
-        target: CODEX_LIKE_TARGET,
+        target: CODEX_LIKE_TARGET
       });
 
       expect(result).toStrictEqual({
         entry: existingEntry,
         notes: ['agentic-mcp startup_timeout_sec: not set; kept your startup_timeout_ms 120000 (not lower than 60 s).'],
-        warnings: [],
+        warnings: []
       });
     });
   });
@@ -196,17 +196,17 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       const existingEntry = {
         command: 'npx',
         args: ['-y', 'agentic-mcp'],
-        startup_timeout_ms: 99_999_999_999_999_999_999n,
+        startup_timeout_ms: 99_999_999_999_999_999_999n
       };
 
       const result = mergeAgenticServerEntry({
         existingEntry,
         agenticServerEntry: CODEX_LIKE_ENTRY,
-        target: CODEX_LIKE_TARGET,
+        target: CODEX_LIKE_TARGET
       });
 
       expect(result.notes).toStrictEqual([
-        'agentic-mcp startup_timeout_sec: not set; kept your startup_timeout_ms 99999999999999999999 (not lower than 60 s).',
+        'agentic-mcp startup_timeout_sec: not set; kept your startup_timeout_ms 99999999999999999999 (not lower than 60 s).'
       ]);
     });
   });
@@ -218,7 +218,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       const result = mergeAgenticServerEntry({
         existingEntry,
         agenticServerEntry: CODEX_LIKE_ENTRY,
-        target: CODEX_LIKE_TARGET,
+        target: CODEX_LIKE_TARGET
       });
 
       const expectedEntry = { ...CODEX_LIKE_ENTRY, startup_timeout_ms: 10_000 };
@@ -226,7 +226,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       expect(result).toStrictEqual({
         entry: expectedEntry,
         notes: ['agentic-mcp startup_timeout_sec: set to 60 (your startup_timeout_ms 10000 was lower).'],
-        warnings: [],
+        warnings: []
       });
     });
   });
@@ -238,7 +238,7 @@ describe('FEATURE: agentic-mcp server entry merge', () => {
       const result = mergeAgenticServerEntry({
         existingEntry,
         agenticServerEntry: CODEX_LIKE_ENTRY,
-        target: CODEX_LIKE_TARGET,
+        target: CODEX_LIKE_TARGET
       });
 
       expect(result.notes).toStrictEqual(['agentic-mcp startup_timeout_sec: set to 60 (was not set).']);

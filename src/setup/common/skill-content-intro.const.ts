@@ -59,5 +59,5 @@ export const SKILL_CONTENT_INTRO_LINES = [
   '',
   'Use `init` to install the skill first, then run the full client-specific setup command when you are ready to write MCP config.',
   '',
-  'Then verify in order: `list_providers` -> `prove` -> `ask_<provider>` for focused work.',
+  'Then verify in order: `list_providers` -> `prove` -> `ask_<provider>` for focused work.'
 ] as const;

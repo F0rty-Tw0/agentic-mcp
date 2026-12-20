@@ -20,7 +20,7 @@ export const toMcpError = (error: unknown): McpErrorResponse => {
   const content: McpTextContent[] = [{ type: 'text', text: `Error: ${message}` }];
   const mcpErrorResponse: McpErrorResponse = {
     isError: true,
-    content,
+    content
   };
 
   return mcpErrorResponse;

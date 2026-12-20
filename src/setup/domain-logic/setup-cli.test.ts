@@ -53,7 +53,7 @@ const commonDeps = (): CommonDeps => {
     stderrWrite: captureStderr,
     homeDirectory: tempDir,
     isInteractive: false,
-    setExitCode: captureExitCode,
+    setExitCode: captureExitCode
   };
 
   return deps;

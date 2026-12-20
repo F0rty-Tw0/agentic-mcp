@@ -2,14 +2,7 @@ import path from 'node:path';
 
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type {
-  SetupApplyResult,
-  SetupFileStat,
-  SetupFs,
-  SetupMkdirOptions,
-  SetupPlan,
-  SetupWriteOptions,
-} from '../common';
+import type { SetupApplyResult, SetupFileStat, SetupFs, SetupMkdirOptions, SetupPlan, SetupWriteOptions } from '../common';
 
 const nodeFsMocks = vi.hoisted(() => {
   const mkdir = vi.fn<(targetPath: string, options: SetupMkdirOptions) => Promise<void>>();
@@ -38,7 +31,7 @@ vi.mock('node:fs/promises', () => {
     writeFile: nodeFsMocks.writeFile,
     copyFile: nodeFsMocks.copyFile,
     stat: nodeFsMocks.stat,
-    realpath: nodeFsMocks.realpath,
+    realpath: nodeFsMocks.realpath
   };
 
   return fsModule;
@@ -62,7 +55,7 @@ const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
     configText: '{"mcpServers":{"agentic-mcp":{"command":"npx","args":["-y","agentic-mcp"]}}}\n',
     warnings: [],
     notes: [],
-    ...overrides,
+    ...overrides
   };
 
   return plan;
@@ -142,7 +135,7 @@ describe('applySetupPlan', () => {
 
     expect(fs.writeFile).toHaveBeenCalledWith(expect.stringMatching(TEMP_FILE_PATTERN), plan.configText, {
       encoding: 'utf8',
-      mode: 0o644,
+      mode: 0o644
     });
     expect(fs.rename).toHaveBeenCalledWith(expect.stringMatching(TEMP_FILE_PATTERN), plan.targetPath);
   });
@@ -162,7 +155,7 @@ describe('applySetupPlan', () => {
     const fs = createFsMocks();
     const plan = createPlan({
       dryRun: true,
-      writeIntent: 'skip',
+      writeIntent: 'skip'
     });
 
     const result = await applySetupPlan(plan, fs);
@@ -186,7 +179,7 @@ describe('applySetupPlan', () => {
   it('GIVEN write intent manual WHEN applying THEN returns manual and skips writes', async () => {
     const fs = createFsMocks();
     const plan = createPlan({
-      writeIntent: 'manual',
+      writeIntent: 'manual'
     });
 
     const result = await applySetupPlan(plan, fs);
@@ -201,7 +194,7 @@ describe('applySetupPlan', () => {
   it('GIVEN missing target path WHEN applying THEN returns manual', async () => {
     const fs = createFsMocks();
     const plan = createPlan({
-      targetPath: undefined,
+      targetPath: undefined
     });
 
     const result = await applySetupPlan(plan, fs);
@@ -214,7 +207,7 @@ describe('applySetupPlan', () => {
   it('GIVEN backup policy never WHEN applying THEN skips backup copy', async () => {
     const fs = createFsMocks();
     const plan = createPlan({
-      backup: 'never',
+      backup: 'never'
     });
 
     vi.spyOn(fs, 'readFile').mockResolvedValueOnce(VALID_WRITTEN_CONFIG);
@@ -302,14 +295,14 @@ describe('applySetupPlan', () => {
     expect(nodeFsMocks.copyFile).toHaveBeenCalledWith(targetPath, `${targetPath}.bak`, expect.any(Number));
     expect(nodeFsMocks.writeFile).toHaveBeenCalledWith(expect.stringMatching(TEMP_FILE_PATTERN), plan.configText, {
       encoding: 'utf8',
-      mode: 0o644,
+      mode: 0o644
     });
     expect(nodeFsMocks.rename).toHaveBeenCalledWith(expect.stringMatching(TEMP_FILE_PATTERN), targetPath);
     expect(nodeFsMocks.readFile).toHaveBeenCalledWith(targetPath, 'utf8');
     expect(result).toStrictEqual({
       status: 'written',
       path: plan.targetPath,
-      backupPath: `${plan.targetPath}.bak`,
+      backupPath: `${plan.targetPath}.bak`
     });
   });
 });

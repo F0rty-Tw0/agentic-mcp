@@ -7,7 +7,7 @@ import {
   extractAttemptedModel,
   fetchAvailableModels,
   parseFirstAvailableModel,
-  selectClosestAvailableModel,
+  selectClosestAvailableModel
 } from './model-error.util';
 import type { ExecuteCommandOptions, ExecutionResult } from '../../command-execution/common';
 import { TEST_MINIMAL_ENV_STUB } from '../../command-execution/test/stubs/env.stub';
@@ -142,12 +142,12 @@ describe('fetchAvailableModels', () => {
     const ask = { args: ['run'], flags: {} };
     const config: ProviderConfig = {
       ...TEST_PROVIDER_CONFIG_STUB,
-      commands: commandsOverride ?? { ask },
+      commands: commandsOverride ?? { ask }
     };
 
     const context: ResolvedProviderEntry = {
       ...TEST_RESOLVED_PROVIDER_ENTRY_STUB,
-      config,
+      config
     };
 
     return context;
@@ -165,14 +165,14 @@ describe('fetchAvailableModels', () => {
     const models = { args: ['models'] };
     const context = createContext({
       ask,
-      models,
+      models
     });
 
     mockExecuteCommand.mockResolvedValue({
       ...SUCCESS_EXECUTION_RESULT_STUB,
       stdout: '  opencode/gpt-5-nano\n  github-copilot/claude-sonnet-4\n',
       stdoutBytes: 50,
-      executionTimeMs: 200,
+      executionTimeMs: 200
     });
 
     const result = await fetchAvailableModels(context, mockEnv, mockExecuteCommand);
@@ -181,14 +181,14 @@ describe('fetchAvailableModels', () => {
     const providerQueue = {
       providerName: 'test',
       maxConcurrency: 1,
-      queueTimeoutMs: 600_000,
+      queueTimeoutMs: 600_000
     };
 
     expect(mockExecuteCommand).toHaveBeenCalledWith(
       expect.objectContaining({
         binaryPath: '/usr/bin/test-cli',
         args: ['models'],
-        providerQueue,
+        providerQueue
       })
     );
   });
@@ -208,7 +208,7 @@ describe('fetchAvailableModels', () => {
     const models = { args: ['models'] };
     const context = createContext({
       ask,
-      models,
+      models
     });
 
     mockExecuteCommand.mockResolvedValue({
@@ -217,7 +217,7 @@ describe('fetchAvailableModels', () => {
       stderr: 'error',
       exitCode: 1,
       stderrBytes: 5,
-      executionTimeMs: 100,
+      executionTimeMs: 100
     });
 
     const result = await fetchAvailableModels(context, mockEnv, mockExecuteCommand);
@@ -230,7 +230,7 @@ describe('fetchAvailableModels', () => {
     const models = { args: ['models'] };
     const context = createContext({
       ask,
-      models,
+      models
     });
 
     mockExecuteCommand.mockResolvedValue({
@@ -239,7 +239,7 @@ describe('fetchAvailableModels', () => {
       exitCode: null,
       signal: null,
       timedOut: true,
-      executionTimeMs: 10_000,
+      executionTimeMs: 10_000
     });
 
     const result = await fetchAvailableModels(context, mockEnv, mockExecuteCommand);
@@ -252,7 +252,7 @@ describe('fetchAvailableModels', () => {
     const models = { args: ['models'] };
     const context = createContext({
       ask,
-      models,
+      models
     });
 
     mockExecuteCommand.mockResolvedValue({
@@ -261,7 +261,7 @@ describe('fetchAvailableModels', () => {
       exitCode: null,
       signal: 'SIGTERM',
       timedOut: false,
-      executionTimeMs: 250,
+      executionTimeMs: 250
     });
 
     const result = await fetchAvailableModels(context, mockEnv, mockExecuteCommand);
@@ -274,7 +274,7 @@ describe('fetchAvailableModels', () => {
     const models = { args: ['models'] };
     const context = createContext({
       ask,
-      models,
+      models
     });
 
     mockExecuteCommand.mockRejectedValue(new Error('spawn ENOENT'));
@@ -289,14 +289,14 @@ describe('fetchAvailableModels', () => {
     const models = { args: ['models'] };
     const context = createContext({
       ask,
-      models,
+      models
     });
 
     mockExecuteCommand.mockResolvedValue({
       ...SUCCESS_EXECUTION_RESULT_STUB,
       stdout: '   \n  ',
       stdoutBytes: 5,
-      executionTimeMs: 50,
+      executionTimeMs: 50
     });
 
     const result = await fetchAvailableModels(context, mockEnv, mockExecuteCommand);

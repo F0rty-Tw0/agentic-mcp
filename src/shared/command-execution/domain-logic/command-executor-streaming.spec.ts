@@ -32,7 +32,7 @@ describe('executeCommand streaming callbacks', () => {
       ...baseOptions,
       onStdoutChunk: (chunk: string): void => {
         chunks.push(chunk);
-      },
+      }
     });
 
     controllable.emitStdout(Buffer.from('first'));
@@ -53,7 +53,7 @@ describe('executeCommand streaming callbacks', () => {
       ...baseOptions,
       onStderrChunk: (chunk: string): void => {
         chunks.push(chunk);
-      },
+      }
     });
 
     controllable.emitStderr(Buffer.from('err1'));
@@ -73,7 +73,7 @@ describe('executeCommand streaming callbacks', () => {
       ...baseOptions,
       onStdoutChunk: (): void => {
         throw new Error('boom');
-      },
+      }
     });
 
     controllable.emitStdout(Buffer.from('safe-output'));

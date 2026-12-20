@@ -5,11 +5,7 @@ import type { ProvidersFile } from '../../shared/provider/common';
 import type { ParsedSetupArgs, SetupCliDependencies, SetupPlan, SetupPlanInput } from '../common';
 import { DEFAULT_CLAUDE_PATH, TEST_PROVIDERS } from '../test/common/setup.const';
 import { AGENTIC_SERVER_ENTRY_STUB } from '../test/stubs/setup-plan.stub';
-import {
-  createParsedSetupArgs,
-  createSetupCliDependencies,
-  createSetupPlan,
-} from '../test/utils/setup-cli-runner.spec.util';
+import { createParsedSetupArgs, createSetupCliDependencies, createSetupPlan } from '../test/utils/setup-cli-runner.spec.util';
 
 type PlanBuilder = (input: SetupPlanInput) => SetupPlan;
 
@@ -51,7 +47,7 @@ describe('FEATURE: setup plan from parsed CLI args', () => {
         existingConfigText: EXISTING_CONFIG_TEXT,
         agenticServerEntry: AGENTIC_SERVER_ENTRY_STUB,
         backup: 'never',
-        env: {},
+        env: {}
       };
 
       await buildFromArgs(parsedArgs, dependencies);

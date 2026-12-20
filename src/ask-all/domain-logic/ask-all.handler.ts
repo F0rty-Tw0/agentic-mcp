@@ -18,7 +18,7 @@ const resolveAskAllInput = (resolvedProviders: ResolvedProviderEntry[], args: As
     const requestedProviders = resolvedProviders.filter((provider) => args.providers?.includes(provider.name) ?? false);
     const result: ResolvedAskAllInput = {
       filteredProviders: requestedProviders,
-      model: args.model,
+      model: args.model
     };
 
     return result;
@@ -26,7 +26,7 @@ const resolveAskAllInput = (resolvedProviders: ResolvedProviderEntry[], args: As
 
   const result: ResolvedAskAllInput = {
     filteredProviders: resolvedProviders,
-    model: args.model,
+    model: args.model
   };
 
   return result;
@@ -94,7 +94,7 @@ export const handleAskAll = async (
     succeeded: succeeded.length,
     failed,
     totalExecutionTimeMs,
-    results,
+    results
   };
 
   const summaryText = buildAskAllSummary(askAllResult);
@@ -102,7 +102,7 @@ export const handleAskAll = async (
   const callToolResult: CallToolResult = {
     isError: succeeded.length === 0,
     content,
-    structuredContent: askAllResult,
+    structuredContent: askAllResult
   };
 
   return callToolResult;

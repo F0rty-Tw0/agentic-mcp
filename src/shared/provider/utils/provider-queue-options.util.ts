@@ -2,7 +2,7 @@ import type { ProviderQueueOptions } from '../../command-execution/common';
 import {
   DEFAULT_PROVIDER_MAX_CONCURRENCY,
   DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS,
-  PROBE_QUEUE_TIMEOUT_MS,
+  PROBE_QUEUE_TIMEOUT_MS
 } from '../../command-execution/common';
 import type { ProviderConfig, ResolvedProviderEntry } from '../common';
 
@@ -21,7 +21,7 @@ export const buildProviderQueueOptions = (context: QueueContext): ProviderQueueO
   const providerQueueOptions: ProviderQueueOptions = {
     providerName: context.name,
     maxConcurrency: resolveMaxConcurrency(context.config),
-    queueTimeoutMs: resolveQueueTimeoutMs(context.config),
+    queueTimeoutMs: resolveQueueTimeoutMs(context.config)
   };
 
   return providerQueueOptions;
@@ -34,7 +34,7 @@ export const buildProbeQueueOptions = (context: QueueContext): ProviderQueueOpti
   const probeQueueOptions: ProviderQueueOptions = {
     ...providerQueueOptions,
     queueTimeoutMs,
-    globalSlotExtraWaitMs: 0,
+    globalSlotExtraWaitMs: 0
   };
 
   return probeQueueOptions;

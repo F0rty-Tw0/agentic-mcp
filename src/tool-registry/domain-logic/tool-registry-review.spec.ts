@@ -21,18 +21,18 @@ const createConfig = (withReview: boolean): ProviderConfig => {
   const flags = {
     uncommitted: ['--uncommitted'],
     base: '--base',
-    commit: '--commit',
+    commit: '--commit'
   };
   const review = {
     args: ['review'],
-    flags,
+    flags
   };
   const reviewCommands: ProviderCommands = { review };
   const noReviewCommands: ProviderCommands = {};
   const optionalCommands = withReview ? reviewCommands : noReviewCommands;
   const commands = {
     ask,
-    ...optionalCommands,
+    ...optionalCommands
   };
   const input: ProviderConfig['input'] = { method: 'positional' };
   const providerConfig: ProviderConfig = {
@@ -43,7 +43,7 @@ const createConfig = (withReview: boolean): ProviderConfig => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   return providerConfig;
@@ -53,7 +53,7 @@ const createProviderEntry = (name: string, withReview: boolean): ResolvedProvide
   const resolvedProviderEntry: ResolvedProviderEntry = {
     name,
     binaryPath: `/usr/bin/${name}`,
-    config: createConfig(withReview),
+    config: createConfig(withReview)
   };
 
   return resolvedProviderEntry;
@@ -65,7 +65,7 @@ const createResolvedProvider = (name: string): ResolvedProvider => {
     description: `${name} provider`,
     enabled: true,
     available: true,
-    binaryPath: `/usr/bin/${name}`,
+    binaryPath: `/usr/bin/${name}`
   };
 
   return resolvedProvider;

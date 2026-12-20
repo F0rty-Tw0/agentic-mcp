@@ -7,10 +7,7 @@ import type { McpPlainTextContent, ProgressContext, ResolvedProviderEntry } from
 import { DEFAULT_MCP_TOOL_TIMEOUT_MS, buildMinimalEnv, executeCommand, stripAnsi } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
 import { ASK_DEFAULT_ARG_ARRAY_STUB, ASK_STDIN_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
-import {
-  ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB,
-  ASK_SUCCESS_EXECUTION_RESULT_STUB,
-} from '../test/stubs/ask-execution-result.stub';
+import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB, ASK_SUCCESS_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
 
 type NotificationParams = {
@@ -25,7 +22,7 @@ type ProgressNotificationMockCalls = Array<[ServerNotification & NotificationPar
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {
-    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB),
+    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB)
   };
 
   return result;
@@ -33,7 +30,7 @@ vi.mock('../../cli-args/domain-logic/arg.builder', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const result = {
-    executeCommand: vi.fn(async () => Promise.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB)),
+    executeCommand: vi.fn(async () => Promise.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB))
   };
 
   return result;
@@ -41,7 +38,7 @@ vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const result = {
-    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB),
+    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB)
   };
 
   return result;
@@ -49,7 +46,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const result = {
-    stripAnsi: vi.fn((input: string) => input),
+    stripAnsi: vi.fn((input: string) => input)
   };
 
   return result;
@@ -61,7 +58,7 @@ vi.mock('../../shared/provider/utils/model-error.util', () => {
     detectModelError: vi.fn(() => false),
     extractAttemptedModel: vi.fn(() => undefined),
     fetchAvailableModels: fetchAvailableModelsMock,
-    buildModelHint: vi.fn(() => ''),
+    buildModelHint: vi.fn(() => '')
   };
 
   return result;
@@ -75,7 +72,7 @@ describe('handleAsk', () => {
     const context: ProgressContext = {
       sendNotification: vi.fn(async () => {
         await Promise.resolve();
-      }),
+      })
     };
 
     // eslint-disable-next-line no-underscore-dangle
@@ -117,12 +114,12 @@ describe('handleAsk', () => {
         executionTimeMs: 100,
         outputBytes: 14,
         truncated: false,
-        outputFormat: 'json',
+        outputFormat: 'json'
       };
 
       expect(result.structuredContent).toMatchObject({
         response: 'command output',
-        attribution,
+        attribution
       });
     });
 
@@ -131,11 +128,7 @@ describe('handleAsk', () => {
 
       await handleAsk(context, { prompt: 'test prompt' });
 
-      expect(buildArgArray).toHaveBeenCalledWith(
-        context.config,
-        expect.objectContaining({ prompt: 'test prompt' }),
-        []
-      );
+      expect(buildArgArray).toHaveBeenCalledWith(context.config, expect.objectContaining({ prompt: 'test prompt' }), []);
     });
 
     it('GIVEN provider env without MCP_TOOL_TIMEOUT WHEN handling ask THEN injects default timeout env', async () => {
@@ -146,7 +139,7 @@ describe('handleAsk', () => {
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         [API_KEY]: 'secret',
-        [MCP_TOOL_TIMEOUT]: String(DEFAULT_MCP_TOOL_TIMEOUT_MS),
+        [MCP_TOOL_TIMEOUT]: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });
 
@@ -155,14 +148,14 @@ describe('handleAsk', () => {
       const askContext = createAskContext({ env });
       const context: ResolvedProviderEntry = {
         ...askContext,
-        name: 'codex',
+        name: 'codex'
       };
 
       await handleAsk(context, { prompt: 'test prompt' });
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         [API_KEY]: 'secret',
-        [MCP_TOOL_TIMEOUT]: String(DEFAULT_MCP_TOOL_TIMEOUT_MS),
+        [MCP_TOOL_TIMEOUT]: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });
 
@@ -178,7 +171,7 @@ describe('handleAsk', () => {
           env: TEST_MINIMAL_ENV_STUB,
           timeoutMs: 120_000,
           stdin: undefined,
-          cwd: undefined,
+          cwd: undefined
         })
       );
     });
@@ -198,7 +191,7 @@ describe('handleAsk', () => {
       const context = createAskContext();
 
       vi.mocked(executeCommand).mockResolvedValue({
-        ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
+        ...ASK_SUCCESS_EXECUTION_RESULT_STUB
       });
 
       vi.mocked(stripAnsi).mockReturnValue('');
@@ -237,7 +230,7 @@ describe('handleAsk', () => {
       await handleAsk(context, {
         prompt: 'test prompt',
         files: ['src/'],
-        working_directory: '/home/user/project',
+        working_directory: '/home/user/project'
       });
 
       expect(buildArgArray).toHaveBeenCalledWith(
@@ -258,7 +251,7 @@ describe('handleAsk', () => {
         const result = {
           ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
           stdout: 'chunk-data',
-          stdoutBytes: 10,
+          stdoutBytes: 10
         };
 
         return result;
@@ -279,7 +272,7 @@ describe('handleAsk', () => {
       vi.mocked(executeCommand).mockResolvedValue({
         ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: 'command output',
-        stdoutBytes: 14,
+        stdoutBytes: 14
       });
 
       const result = await handleAsk(context, { prompt: 'x', stream_live: true }, extra);

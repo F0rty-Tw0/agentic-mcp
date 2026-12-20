@@ -12,7 +12,7 @@ import {
   createFakeCopilotRunLog,
   hasStartFlag,
   readPromptArg,
-  uniqueCopilotSessionId,
+  uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
 
 type StartTurns = {

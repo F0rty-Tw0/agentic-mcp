@@ -50,7 +50,7 @@ const buildReviewInputSchema = (config: ProviderConfig): ToolInputSchema => {
   const scopeDescription = 'Review scope — choose uncommitted changes, a single commit, or a range from a base ref.';
   const scope = z.enum(scopeValues).describe(scopeDescription);
   const schema: MutableToolInputSchema = {
-    scope,
+    scope
   };
   const commitFlag = getFlag(reviewCmd, 'commit');
   const baseFlag = getFlag(reviewCmd, 'base');
@@ -87,7 +87,7 @@ export const buildReviewToolDefinition = (providerName: string, config: Provider
       `than about a minute, call ask_${providerName} with mode: "async" and a review prompt instead, then poll ` +
       `with action: "status".`,
     inputSchema: buildReviewInputSchema(config),
-    annotations,
+    annotations
   };
 
   return definition;

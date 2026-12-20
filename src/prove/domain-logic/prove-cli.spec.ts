@@ -9,9 +9,7 @@ const DEFAULT_PROVE_PROMPT = 'Reply with OK and your provider name.';
 
 type MockDependencies = {
   readonly detectInstalledProviders: ReturnType<typeof vi.fn<() => Promise<DetectedProvider[]>>>;
-  readonly runCli: ReturnType<
-    typeof vi.fn<(subcommand: string, remainingArgs: string[], configPath?: string) => Promise<void>>
-  >;
+  readonly runCli: ReturnType<typeof vi.fn<(subcommand: string, remainingArgs: string[], configPath?: string) => Promise<void>>>;
   readonly stdoutWrite: ReturnType<typeof vi.fn<(text: string) => void>>;
   readonly stderrWrite: ReturnType<typeof vi.fn<(text: string) => void>>;
 };
@@ -21,7 +19,7 @@ const createDetectedProvider = (overrides: Partial<DetectedProvider> = {}): Dete
     name: 'claude',
     available: true,
     binaryPath: '/usr/bin/claude',
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -32,7 +30,7 @@ const createDependencies = (): MockDependencies => {
     detectInstalledProviders: vi.fn<() => Promise<DetectedProvider[]>>(),
     runCli: vi.fn<(subcommand: string, remainingArgs: string[], configPath?: string) => Promise<void>>(),
     stdoutWrite: vi.fn<(text: string) => void>(),
-    stderrWrite: vi.fn<(text: string) => void>(),
+    stderrWrite: vi.fn<(text: string) => void>()
   };
 
   return dependencies;
@@ -64,7 +62,7 @@ describe('runProve', () => {
   it('GIVEN an explicit provider and extra flags WHEN proving THEN it forwards the flags after the prove prompt', async () => {
     const providers = [
       createDetectedProvider({ name: 'claude' }),
-      createDetectedProvider({ name: 'codex', binaryPath: '/usr/bin/codex' }),
+      createDetectedProvider({ name: 'codex', binaryPath: '/usr/bin/codex' })
     ];
 
     mockDependencies.detectInstalledProviders.mockResolvedValue(providers);
@@ -73,7 +71,7 @@ describe('runProve', () => {
     await runProve({
       args: ['codex', '--context', 'Focus on correctness'],
       configPath: '/tmp/providers.json',
-      dependencies: mockDependencies,
+      dependencies: mockDependencies
     });
 
     expect(mockDependencies.stdoutWrite).toHaveBeenCalledWith('Proving codex with a real ask...\n');
@@ -86,7 +84,7 @@ describe('runProve', () => {
 
   it('GIVEN no detected providers WHEN proving THEN it writes a next-step error and does not call runCli', async () => {
     mockDependencies.detectInstalledProviders.mockResolvedValue([
-      createDetectedProvider({ name: 'claude', available: false, binaryPath: undefined }),
+      createDetectedProvider({ name: 'claude', available: false, binaryPath: undefined })
     ]);
 
     await runProve({ args: [], configPath: undefined, dependencies: mockDependencies });

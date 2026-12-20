@@ -9,7 +9,7 @@ import type { AskToolArgs } from '../common';
 const buildProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderConfig => {
   const ask = { args: [] };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const providerConfig: ProviderConfig = {
@@ -21,7 +21,7 @@ const buildProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderC
     outputFormat: 'text',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return providerConfig;
@@ -32,7 +32,7 @@ const buildContext = (overrides: Partial<ResolvedProviderEntry> = {}): ResolvedP
     name: 'test-provider',
     binaryPath: '/usr/bin/test',
     config: buildProviderConfig(),
-    ...overrides,
+    ...overrides
   };
 
   return context;

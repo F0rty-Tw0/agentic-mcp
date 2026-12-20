@@ -31,10 +31,10 @@ const parsePayload = (result: CallToolResult): JobPayload => {
 const createAsyncProviderContext = (script: string): ResolvedProviderEntry => {
   const ask = {
     args: ['-e', script],
-    flags: {},
+    flags: {}
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -45,13 +45,13 @@ const createAsyncProviderContext = (script: string): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-async',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;
@@ -68,11 +68,7 @@ const pollOnce = async (context: ResolvedProviderEntry, jobId: string): Promise<
 
 const delay = async (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
-const pollLoop = async (
-  context: ResolvedProviderEntry,
-  jobId: string,
-  maxAttempts: number
-): Promise<JobPayload | undefined> => {
+const pollLoop = async (context: ResolvedProviderEntry, jobId: string, maxAttempts: number): Promise<JobPayload | undefined> => {
   for (let i = 0; i < maxAttempts; i++) {
     const result = await pollOnce(context, jobId);
 

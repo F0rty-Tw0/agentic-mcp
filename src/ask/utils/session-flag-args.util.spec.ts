@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  buildNativeSessionArgs,
-  buildStartSessionArgs,
-  canStartNativeSession,
-  resolveStartFlagName,
-} from './session-flag-args.util';
+import { buildNativeSessionArgs, buildStartSessionArgs, canStartNativeSession, resolveStartFlagName } from './session-flag-args.util';
 import type { CommandDef, ProviderConfig } from '../../shared';
 
 const START_SESSION_ID = '0b7c1f9e-2d4a-4c1b-9f3e-5a6b7c8d9e0f';
@@ -31,7 +26,7 @@ const buildProviderConfig = (sessions?: CommandDef): ProviderConfig => {
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
 
   return result;

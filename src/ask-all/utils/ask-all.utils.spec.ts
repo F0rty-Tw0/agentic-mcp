@@ -7,7 +7,7 @@ describe('extractResponseText', () => {
   it('GIVEN response with text content WHEN called THEN returns the text', () => {
     const content: TextContent[] = [{ type: 'text', text: 'hello world' }];
     const result: CallToolResult = {
-      content,
+      content
     };
 
     expect(extractResponseText(result)).toBe('hello world');
@@ -16,7 +16,7 @@ describe('extractResponseText', () => {
   it('GIVEN response with empty text WHEN called THEN returns empty string', () => {
     const content: TextContent[] = [{ type: 'text', text: '' }];
     const result: CallToolResult = {
-      content,
+      content
     };
 
     expect(extractResponseText(result)).toBe('');
@@ -25,7 +25,7 @@ describe('extractResponseText', () => {
   it('GIVEN response with image content WHEN called THEN returns empty string', () => {
     const content: ContentBlock[] = [{ type: 'image', data: 'base64data', mimeType: 'image/png' }];
     const result: CallToolResult = {
-      content,
+      content
     };
 
     expect(extractResponseText(result)).toBe('');
@@ -33,7 +33,7 @@ describe('extractResponseText', () => {
 
   it('GIVEN response with empty content array WHEN called THEN returns empty string', () => {
     const result: CallToolResult = {
-      content: [],
+      content: []
     };
 
     expect(extractResponseText(result)).toBe('');
@@ -42,10 +42,10 @@ describe('extractResponseText', () => {
   it('GIVEN response with multiple content items WHEN called THEN returns text from first item only', () => {
     const content: TextContent[] = [
       { type: 'text', text: 'first' },
-      { type: 'text', text: 'second' },
+      { type: 'text', text: 'second' }
     ];
     const result: CallToolResult = {
-      content,
+      content
     };
 
     expect(extractResponseText(result)).toBe('first');
@@ -54,10 +54,10 @@ describe('extractResponseText', () => {
   it('GIVEN response with non-text first item and text second WHEN called THEN returns empty string', () => {
     const content: ContentBlock[] = [
       { type: 'image', data: 'base64data', mimeType: 'image/png' },
-      { type: 'text', text: 'second' },
+      { type: 'text', text: 'second' }
     ];
     const result: CallToolResult = {
-      content,
+      content
     };
 
     expect(extractResponseText(result)).toBe('');

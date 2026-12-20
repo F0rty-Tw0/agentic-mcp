@@ -18,10 +18,10 @@ const createLongRunningContext = (timeoutMs = 10_000): ResolvedProviderEntry => 
 
   const ask = {
     args: ['-e', script],
-    flags: {},
+    flags: {}
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -32,13 +32,13 @@ const createLongRunningContext = (timeoutMs = 10_000): ResolvedProviderEntry => 
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-long',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;

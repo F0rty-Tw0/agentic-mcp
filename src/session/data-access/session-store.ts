@@ -36,7 +36,7 @@ export class InMemorySessionStore {
       provider,
       turns: [],
       createdAt: now,
-      lastAccessedAt: now,
+      lastAccessedAt: now
     };
 
     this.entries.set(key, created);

@@ -14,7 +14,7 @@ import { readFirstText } from '../test/utils/text-content.spec.util';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {
-    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB),
+    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB)
   };
 
   return result;
@@ -22,7 +22,7 @@ vi.mock('../../cli-args/domain-logic/arg.builder', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const result = {
-    executeCommand: vi.fn(),
+    executeCommand: vi.fn()
   };
 
   return result;
@@ -30,7 +30,7 @@ vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const result = {
-    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB),
+    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB)
   };
 
   return result;
@@ -38,7 +38,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const result = {
-    stripAnsi: vi.fn((input: string) => input),
+    stripAnsi: vi.fn((input: string) => input)
   };
 
   return result;
@@ -50,7 +50,7 @@ vi.mock('../../shared/provider/utils/model-error.util', () => {
     detectModelError: vi.fn(() => false),
     extractAttemptedModel: vi.fn(() => undefined),
     fetchAvailableModels: fetchAvailableModelsMock,
-    buildModelHint: vi.fn(() => ''),
+    buildModelHint: vi.fn(() => '')
   };
 
   return result;
@@ -65,7 +65,7 @@ const buildKilledResult = (stdout: string): ExecutionResult => {
     stdoutBytes: stdout.length,
     exitCode: null,
     signal: 'SIGKILL',
-    timedOut: true,
+    timedOut: true
   };
 
   return result;
@@ -133,8 +133,7 @@ describe('FEATURE: ask result accepted after a timeout', () => {
     });
 
     it('WHEN the killed run printed an error envelope THEN the response is an error', async () => {
-      const errorEnvelope =
-        '{"status":"ERROR","error":"RESOURCE_EXHAUSTED: quota","response":"I started to answer but"}';
+      const errorEnvelope = '{"status":"ERROR","error":"RESOURCE_EXHAUSTED: quota","response":"I started to answer but"}';
 
       vi.mocked(executeCommand).mockResolvedValue(buildKilledResult(errorEnvelope));
 

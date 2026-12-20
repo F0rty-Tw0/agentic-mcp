@@ -49,7 +49,7 @@ export const createStreamNotifier = (input: CreateStreamNotifierInput): StreamNo
     queuedStderr: '',
     lastEmitAtMs: Date.now(),
     stopped: false,
-    flushTimer: undefined,
+    flushTimer: undefined
   };
   const context = { extra: input.extra, progressToken };
 
@@ -81,7 +81,7 @@ export const createStreamNotifier = (input: CreateStreamNotifierInput): StreamNo
 
       if (state.flushTimer) clearTimeout(state.flushTimer);
     },
-    enabled: true,
+    enabled: true
   };
 
   return streamNotifier;

@@ -40,7 +40,7 @@ const runSingleExecution = async (input: StreamedSessionExecutionInput): Promise
     tier2SessionId: state.nativeSessionId,
     startSessionId: state.startSessionId,
     willRetry,
-    streamNotifier,
+    streamNotifier
   });
   const nativeSessionId = state.startSessionId ?? execution.nativeSessionId;
   const result: SessionFlowResult = { ...execution, nativeSessionId, sessionMode: state.mode };
@@ -107,7 +107,7 @@ const runStreamedSessionFlow = async (input: StreamedSessionExecutionInput): Pro
     prompt: fallbackPrompt,
     mode: 'tier2-fallback-to-tier1',
     nativeSessionId: undefined,
-    startSessionId: resolveStartSessionId(context, state.sessionId),
+    startSessionId: resolveStartSessionId(context, state.sessionId)
   };
   const fallbackExecution = await runSessionExecution({ ...input, state: fallbackState });
   const result: SessionFlowResult = {
@@ -116,7 +116,7 @@ const runStreamedSessionFlow = async (input: StreamedSessionExecutionInput): Pro
     nativeSessionId: fallbackExecution.nativeSessionId,
     sessionMode: 'tier2-fallback-to-tier1',
     wasCancelled: fallbackExecution.wasCancelled,
-    hasDroppedStartFlag: fallbackExecution.hasDroppedStartFlag,
+    hasDroppedStartFlag: fallbackExecution.hasDroppedStartFlag
   };
 
   return result;
@@ -146,7 +146,7 @@ export const buildSessionFlowState = (context: ResolvedProviderEntry, args: AskT
       sessionId,
       prompt: args.prompt,
       nativeSessionId: existingNativeSessionId,
-      mode: 'tier2-native',
+      mode: 'tier2-native'
     };
 
     return result;

@@ -6,15 +6,12 @@ import type { McpPlainTextContent } from '../../shared';
 import { buildMinimalEnv, buildModelHint, detectModelError, executeCommand, stripAnsi } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
 import { ASK_DEFAULT_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
-import {
-  ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB,
-  ASK_SUCCESS_EXECUTION_RESULT_STUB,
-} from '../test/stubs/ask-execution-result.stub';
+import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB, ASK_SUCCESS_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {
-    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB),
+    buildArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB)
   };
 
   return result;
@@ -22,7 +19,7 @@ vi.mock('../../cli-args/domain-logic/arg.builder', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const result = {
-    executeCommand: vi.fn(async () => Promise.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB)),
+    executeCommand: vi.fn(async () => Promise.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB))
   };
 
   return result;
@@ -30,7 +27,7 @@ vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const result = {
-    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB),
+    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB)
   };
 
   return result;
@@ -38,7 +35,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const result = {
-    stripAnsi: vi.fn((input: string) => input),
+    stripAnsi: vi.fn((input: string) => input)
   };
 
   return result;
@@ -50,7 +47,7 @@ vi.mock('../../shared/provider/utils/model-error.util', () => {
     detectModelError: vi.fn(() => false),
     extractAttemptedModel: vi.fn(() => undefined),
     fetchAvailableModels: fetchAvailableModelsMock,
-    buildModelHint: vi.fn(() => ''),
+    buildModelHint: vi.fn(() => '')
   };
 
   return result;
@@ -133,7 +130,7 @@ describe('handleAsk – errors', () => {
         exitCode: null,
         signal: null,
         timedOut: true,
-        executionTimeMs: 120_000,
+        executionTimeMs: 120_000
       });
 
       const result = await handleAsk(context, { prompt: 'test prompt' });
@@ -152,7 +149,7 @@ describe('handleAsk – errors', () => {
         exitCode: null,
         signal: 'SIGKILL',
         timedOut: false,
-        executionTimeMs: 500,
+        executionTimeMs: 500
       });
 
       const result = await handleAsk(context, { prompt: 'test prompt' });
@@ -170,7 +167,7 @@ describe('handleAsk – errors', () => {
         stderr: 'something went wrong',
         exitCode: 1,
         stderrBytes: 20,
-        executionTimeMs: 200,
+        executionTimeMs: 200
       });
 
       const result = await handleAsk(context, { prompt: 'test prompt' });
@@ -188,7 +185,7 @@ describe('handleAsk – errors', () => {
         stderr: 'fatal: unknown flag',
         exitCode: 2,
         stderrBytes: 19,
-        executionTimeMs: 50,
+        executionTimeMs: 50
       });
 
       const result = await handleAsk(context, { prompt: 'test prompt' });
@@ -207,13 +204,13 @@ describe('handleAsk – errors', () => {
           subtype: 'error_max_turns',
           is_error: true,
           result: 'Please run claude login to authenticate.',
-          session_id: 'session-123',
+          session_id: 'session-123'
         }),
         stdoutBytes: 135,
         stderr: '',
         exitCode: 1,
         stderrBytes: 0,
-        executionTimeMs: 50,
+        executionTimeMs: 50
       });
 
       const result = await handleAsk(context, { prompt: 'test prompt' });
@@ -234,7 +231,7 @@ describe('handleAsk – errors', () => {
         stderr: 'unknown model "bad-model"',
         exitCode: 1,
         stderrBytes: 25,
-        executionTimeMs: 100,
+        executionTimeMs: 100
       });
 
       vi.mocked(detectModelError).mockReturnValue(true);
@@ -254,7 +251,7 @@ describe('handleAsk – errors', () => {
         ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: modelError,
         stdoutBytes: modelError.length,
-        executionTimeMs: 200,
+        executionTimeMs: 200
       });
 
       vi.mocked(stripAnsi).mockReturnValue(modelError);

@@ -29,7 +29,7 @@ const buildProviderSection = (providerResult: AskAllProviderResult): string[] =>
     `## ${providerResult.provider}`,
     `- Status: ${providerResult.success ? 'success' : 'failed'}`,
     `- Execution time: ${providerResult.executionTimeMs}ms`,
-    '',
+    ''
   ];
 
   if (providerResult.success && providerResult.response != null) {
@@ -48,7 +48,7 @@ const buildMarkdownReportContent = (structuredContent: AskAllResult): string => 
     `- Succeeded: ${structuredContent.succeeded}`,
     `- Failed: ${structuredContent.failed}`,
     `- Total execution time: ${structuredContent.totalExecutionTimeMs}ms`,
-    '',
+    ''
   ];
 
   for (const providerResult of structuredContent.results) {

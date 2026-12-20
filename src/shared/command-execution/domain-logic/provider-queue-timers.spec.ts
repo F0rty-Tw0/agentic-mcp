@@ -9,7 +9,7 @@ const createQueueInput = (overrides: Partial<ProviderQueueOptions> = {}): Provid
     providerName: 'codex',
     maxConcurrency: 1,
     queueTimeoutMs: 50,
-    ...overrides,
+    ...overrides
   };
 
   return providerQueueOptions;

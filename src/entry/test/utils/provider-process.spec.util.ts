@@ -6,10 +6,7 @@ const POLL_INTERVAL_MS = 100;
 const sleep = async (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Polls instead of fixed sleeps so a slow CI runner does not race a process start or exit.
-const pollFor = async <T>(
-  probe: () => T | undefined | Promise<T | undefined>,
-  limitMs: number
-): Promise<T | undefined> => {
+const pollFor = async <T>(probe: () => T | undefined | Promise<T | undefined>, limitMs: number): Promise<T | undefined> => {
   const deadline = Date.now() + limitMs;
 
   while (Date.now() < deadline) {

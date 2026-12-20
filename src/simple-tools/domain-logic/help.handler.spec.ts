@@ -7,13 +7,13 @@ import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs
 import {
   SIMPLE_TOOLS_HELP_OUTPUT_RESULT_STUB,
   SIMPLE_TOOLS_PROVIDER_CONFIG_STUB,
-  SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
+  SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB
 } from '../test/stubs/simple-tools.stub';
 import { createSimpleToolsContext } from '../test/utils/simple-tools-context.spec.util';
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const mockedModule = {
-    executeCommand: vi.fn(async () => Promise.resolve(SIMPLE_TOOLS_HELP_OUTPUT_RESULT_STUB)),
+    executeCommand: vi.fn(async () => Promise.resolve(SIMPLE_TOOLS_HELP_OUTPUT_RESULT_STUB))
   };
 
   return mockedModule;
@@ -21,7 +21,7 @@ vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const mockedModule = {
-    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB),
+    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB)
   };
 
   return mockedModule;
@@ -29,7 +29,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const mockedModule = {
-    stripAnsi: vi.fn((input: string) => input),
+    stripAnsi: vi.fn((input: string) => input)
   };
 
   return mockedModule;
@@ -72,7 +72,7 @@ describe('handleHelp', () => {
       const content = [{ type: 'text', text: 'Usage: test-cli [options]' }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -85,7 +85,7 @@ describe('handleHelp', () => {
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
         // eslint-disable-next-line @typescript-eslint/naming-convention
-        MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS),
+        MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });
 
@@ -94,7 +94,7 @@ describe('handleHelp', () => {
       const baseContext = createSimpleToolsContext({ env });
       const context: ResolvedProviderEntry = {
         ...baseContext,
-        name: 'opencode',
+        name: 'opencode'
       };
 
       await handleHelp(context);
@@ -102,7 +102,7 @@ describe('handleHelp', () => {
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
         // eslint-disable-next-line @typescript-eslint/naming-convention
-        MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS),
+        MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });
 
@@ -115,7 +115,7 @@ describe('handleHelp', () => {
         providerName: 'test',
         maxConcurrency: 1,
         queueTimeoutMs: 30_000,
-        globalSlotExtraWaitMs: 0,
+        globalSlotExtraWaitMs: 0
       };
 
       expect(executeCommand).toHaveBeenCalledWith({
@@ -123,7 +123,7 @@ describe('handleHelp', () => {
         args: ['--help'],
         env: TEST_MINIMAL_ENV_STUB,
         timeoutMs: 30_000,
-        providerQueue,
+        providerQueue
       });
     });
 
@@ -149,7 +149,7 @@ describe('handleHelp', () => {
       const content = [{ type: 'text', text: 'clean help output' }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -163,7 +163,7 @@ describe('handleHelp', () => {
       const content = [{ type: 'text', text: 'help output' }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
   });
@@ -176,7 +176,7 @@ describe('handleHelp', () => {
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: '',
         stderr: 'Usage from stderr',
-        stderrBytes: 17,
+        stderrBytes: 17
       });
 
       await handleHelp(context);
@@ -192,7 +192,7 @@ describe('handleHelp', () => {
         stdout: 'stdout help',
         stderr: 'stderr help',
         stdoutBytes: 11,
-        stderrBytes: 11,
+        stderrBytes: 11
       });
 
       await handleHelp(context);
@@ -209,7 +209,7 @@ describe('handleHelp', () => {
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: 'Usage: stubborn-cli [options]',
         exitCode: 1,
-        stdoutBytes: 28,
+        stdoutBytes: 28
       });
 
       const result = await handleHelp(context);
@@ -218,7 +218,7 @@ describe('handleHelp', () => {
       const content = [{ type: 'text', text: 'Usage: stubborn-cli [options]' }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
   });
@@ -231,7 +231,7 @@ describe('handleHelp', () => {
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         timedOut: true,
         stdout: '',
-        stderr: '',
+        stderr: ''
       });
 
       const result = await handleHelp(context);
@@ -250,7 +250,7 @@ describe('handleHelp', () => {
         stdout: '',
         stderr: '',
         exitCode: 1,
-        signal: null,
+        signal: null
       });
 
       const result = await handleHelp(context);

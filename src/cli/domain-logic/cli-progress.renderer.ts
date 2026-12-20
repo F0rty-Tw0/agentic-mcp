@@ -51,7 +51,7 @@ const STREAM_EVENT_VALIDATORS = {
   done: isDoneEvent,
   error: isErrorEvent,
   heartbeat: isSystemEvent,
-  start: isSystemEvent,
+  start: isSystemEvent
 } as const;
 
 const isAskStreamEventType = (value: string): value is AskStreamEvent['type'] => {

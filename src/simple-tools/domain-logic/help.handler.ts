@@ -1,13 +1,6 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 
-import {
-  buildMinimalEnv,
-  buildProbeQueueOptions,
-  executeCommand,
-  resolveProviderEnv,
-  stripAnsi,
-  toMcpError,
-} from '../../shared';
+import { buildMinimalEnv, buildProbeQueueOptions, executeCommand, resolveProviderEnv, stripAnsi, toMcpError } from '../../shared';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import { describeSessionSupport } from '../utils';
 
@@ -24,16 +17,16 @@ export const handleHelp = async (context: ResolvedProviderEntry, signal?: AbortS
       env,
       timeoutMs: HELP_TIMEOUT_MS,
       providerQueue,
-      signal,
+      signal
     });
 
     if (result.timedOut) {
       const content: CallToolResult['content'] = [
-        { type: 'text', text: `${context.name}: help timed out after ${HELP_TIMEOUT_MS}ms` },
+        { type: 'text', text: `${context.name}: help timed out after ${HELP_TIMEOUT_MS}ms` }
       ];
       const helpTimeout: CallToolResult = {
         content,
-        isError: true,
+        isError: true
       };
 
       return helpTimeout;
@@ -47,12 +40,12 @@ export const handleHelp = async (context: ResolvedProviderEntry, signal?: AbortS
       const content: CallToolResult['content'] = [
         {
           type: 'text',
-          text: `${context.name}: no help output (exit ${result.exitCode}, signal: ${result.signal})`,
-        },
+          text: `${context.name}: no help output (exit ${result.exitCode}, signal: ${result.signal})`
+        }
       ];
       const helpEmpty: CallToolResult = {
         content,
-        isError: true,
+        isError: true
       };
 
       return helpEmpty;

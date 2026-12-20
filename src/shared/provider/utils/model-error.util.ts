@@ -189,7 +189,7 @@ export const fetchAvailableModels = async (
       args,
       env,
       timeoutMs: MODELS_COMMAND_TIMEOUT_MS,
-      providerQueue,
+      providerQueue
     };
 
     const result = await executeCommandFn(options);

@@ -5,7 +5,7 @@ import { getProviderMetrics } from '../data-access/provider-metrics-store';
 
 vi.mock('../data-access/provider-metrics-store', () => {
   const mockedModule = {
-    getProviderMetrics: vi.fn(),
+    getProviderMetrics: vi.fn()
   };
 
   return mockedModule;
@@ -29,14 +29,14 @@ describe('handleProviderMetrics', () => {
         failureCount: 1,
         totalExecutionTimeMs: 600,
         avgExecutionTimeMs: 200,
-        lastCallAt: '2026-01-01T00:01:00.000Z',
-      },
+        lastCallAt: '2026-01-01T00:01:00.000Z'
+      }
     ];
     const fakeSummary = {
       collectedSince: '2026-01-01T00:00:00.000Z',
       metricsFilePath: '/tmp/provider-metrics.json',
       totalCalls: 3,
-      providers,
+      providers
     };
 
     vi.mocked(getProviderMetrics).mockResolvedValue(fakeSummary);
@@ -52,12 +52,12 @@ describe('handleProviderMetrics', () => {
       'Total calls: 3',
       'Providers:',
       '- claude: 3 calls, 2 succeeded, 1 failed, success 67%, avg 200ms, last 2026-01-01T00:01:00.000Z',
-      'Next: run ask_all --report <path> when you want a saved comparison artifact.',
+      'Next: run ask_all --report <path> when you want a saved comparison artifact.'
     ];
 
     expect(textContent).toStrictEqual({
       type: 'text',
-      text: expectedLines.join('\n'),
+      text: expectedLines.join('\n')
     });
   });
 
@@ -66,7 +66,7 @@ describe('handleProviderMetrics', () => {
       collectedSince: '2026-01-01T00:00:00.000Z',
       metricsFilePath: '/tmp/provider-metrics.json',
       totalCalls: 0,
-      providers: [],
+      providers: []
     });
 
     await handleProviderMetrics();
@@ -83,7 +83,7 @@ describe('handleProviderMetrics', () => {
 
     expect(result).toStrictEqual({
       isError: true,
-      content,
+      content
     });
   });
 });

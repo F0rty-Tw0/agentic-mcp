@@ -2,12 +2,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 
 import { loadConfig, warnDangerousFlags } from '../../config/loader';
 import { APP_VERSION, resolveCliBinary } from '../../shared';
-import type {
-  ConfigPathOptions,
-  ProviderConfig,
-  ResolvedProvider,
-  ResolvedProviderEntry,
-} from '../../shared/provider/common';
+import type { ConfigPathOptions, ProviderConfig, ResolvedProvider, ResolvedProviderEntry } from '../../shared/provider/common';
 import { registerAllTools } from '../../tool-registry';
 import { NO_PROVIDERS_WARNING, SERVER_NAME } from '../common';
 
@@ -42,7 +37,7 @@ const buildProviderMetadata = (providerConfig: ProviderConfig): ProviderMetadata
   const prerequisites = buildPrerequisitesMetadata(providerConfig);
   const providerMetadata: ProviderMetadata = {
     ...supportLevel,
-    ...prerequisites,
+    ...prerequisites
   };
 
   return providerMetadata;
@@ -86,7 +81,7 @@ export const createServer = async (options?: ConfigPathOptions): Promise<McpServ
       enabled: providerConfig.enabled,
       available: binaryPath !== undefined,
       binaryPath,
-      ...providerMetadata,
+      ...providerMetadata
     };
 
     allProviders.push(provider);
@@ -95,7 +90,7 @@ export const createServer = async (options?: ConfigPathOptions): Promise<McpServ
       const resolvedProvider: ResolvedProviderEntry = {
         name,
         binaryPath,
-        config: providerConfig,
+        config: providerConfig
       };
 
       resolvedProviders.push(resolvedProvider);
@@ -110,7 +105,7 @@ export const createServer = async (options?: ConfigPathOptions): Promise<McpServ
 
   const server = new McpServer({
     name: SERVER_NAME,
-    version: APP_VERSION,
+    version: APP_VERSION
   });
 
   registerAllTools(server, resolvedProviders, allProviders);

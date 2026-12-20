@@ -6,7 +6,7 @@ import {
   resetBackgroundJobStoreForTests,
   setBackgroundJobCompleted,
   setBackgroundJobFailed,
-  setBackgroundJobRunning,
+  setBackgroundJobRunning
 } from './job-store';
 import { BACKGROUND_JOB_TTL_MS, MAX_BACKGROUND_JOB_RECORDS } from '../common';
 

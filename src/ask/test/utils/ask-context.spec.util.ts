@@ -5,12 +5,12 @@ import { ASK_RESOLVED_PROVIDER_ENTRY_STUB } from '../stubs/ask-resolved-provider
 export const createAskContext = (overrides: Partial<ProviderConfig> = {}): ResolvedProviderEntry => {
   const config: ProviderConfig = {
     ...ASK_PROVIDER_CONFIG_STUB,
-    ...overrides,
+    ...overrides
   };
 
   const context: ResolvedProviderEntry = {
     ...ASK_RESOLVED_PROVIDER_ENTRY_STUB,
-    config,
+    config
   };
 
   return context;

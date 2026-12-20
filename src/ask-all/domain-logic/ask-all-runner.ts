@@ -1,11 +1,6 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 
-import {
-  buildErrorResult,
-  buildProviderFailure,
-  buildProviderSuccess,
-  buildProviderTimeoutMessage,
-} from './ask-all-result.builder';
+import { buildErrorResult, buildProviderFailure, buildProviderSuccess, buildProviderTimeoutMessage } from './ask-all-result.builder';
 import { handleAsk } from '../../ask';
 import type { AskToolArgs } from '../../ask/common';
 import { resolveAskTimeoutMs } from '../../ask/utils';
@@ -38,7 +33,7 @@ const buildAskArgs = (args: AskAllToolArgs, model?: string): AskToolArgs => {
     ...modelArgs,
     context: args.context,
     working_directory: args.working_directory,
-    system_prompt: args.system_prompt,
+    system_prompt: args.system_prompt
   };
 
   return result;
@@ -50,7 +45,7 @@ const createAskAllProgressContext = (signal: AbortSignal): ProgressContext => {
       await Promise.resolve();
     },
     ['_meta']: {},
-    signal,
+    signal
   };
 
   return result;

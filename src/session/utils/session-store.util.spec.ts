@@ -21,7 +21,7 @@ describe('cloneRecord', () => {
       turns,
       createdAt: '2026-01-01T00:00:00.000Z',
       lastAccessedAt: '2026-01-01T00:00:00.000Z',
-      nativeSessionId: 'native-1',
+      nativeSessionId: 'native-1'
     });
 
     turns.push({ role: 'assistant', text: 'reply', timestamp: '2026-01-01T00:01:00.000Z' });
@@ -35,7 +35,7 @@ describe('formatTurns', () => {
   it('GIVEN turns WHEN formatting THEN returns line-per-turn text', () => {
     const turns: SessionTurn[] = [
       { role: 'user', text: 'u1', timestamp: '2026-01-01T00:00:00.000Z' },
-      { role: 'assistant', text: 'a1', timestamp: '2026-01-01T00:01:00.000Z' },
+      { role: 'assistant', text: 'a1', timestamp: '2026-01-01T00:01:00.000Z' }
     ];
 
     const result = formatTurns(turns);

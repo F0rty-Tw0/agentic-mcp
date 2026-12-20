@@ -5,7 +5,7 @@ import {
   describeFinishedReason,
   extractFinalEnvelope,
   hasEnvelopeFailure,
-  unwrapResultEnvelope,
+  unwrapResultEnvelope
 } from './result-envelope.util';
 import type { ProviderJsonRecord } from '../common';
 

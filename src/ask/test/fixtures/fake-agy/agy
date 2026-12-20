@@ -7,15 +7,7 @@
 // A prompt of "print-timeout" prints a result with finished_reason "print_timeout" and exits 0, as agy 1.4.11+ does
 // when --print-timeout expires.
 
-const VALUE_FLAGS = new Set([
-  '-p',
-  '--output-format',
-  '--print-timeout',
-  '--model',
-  '--effort',
-  '--add-dir',
-  '--conversation',
-]);
+const VALUE_FLAGS = new Set(['-p', '--output-format', '--print-timeout', '--model', '--effort', '--add-dir', '--conversation']);
 const BOOLEAN_FLAGS = new Set(['--disable-slash-commands', '--dangerously-skip-permissions']);
 const NEW_CONVERSATION_ID = '11a21e91-0000-4000-8000-0000000000aa';
 
@@ -72,7 +64,7 @@ const result = {
   response,
   duration_seconds: 0.01,
   num_turns: 1,
-  ...finishedReason,
+  ...finishedReason
 };
 
 if (outputFormat === 'json') {

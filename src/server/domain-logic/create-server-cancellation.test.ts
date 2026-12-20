@@ -8,7 +8,7 @@ import {
   InMemoryTransport,
   isJSONRPCErrorResponse,
   isJSONRPCRequest,
-  isJSONRPCResultResponse,
+  isJSONRPCResultResponse
 } from '@modelcontextprotocol/client';
 import type { JSONRPCMessage, RequestId } from '@modelcontextprotocol/client';
 import type { McpServer } from '@modelcontextprotocol/server';
@@ -45,7 +45,7 @@ const buildFakeCliScript = (logPath: string): string => {
     "const fs = require('node:fs');",
     "const [name, delayMs] = process.argv[1].split(':');",
     `fs.appendFileSync(${logPathLiteral}, name + ' ' + process.pid + '\\n');`,
-    "setTimeout(() => process.stdout.write('done ' + name), Number(delayMs));",
+    "setTimeout(() => process.stdout.write('done ' + name), Number(delayMs));"
   ];
   const script = statements.join(' ');
 
@@ -67,7 +67,7 @@ const buildProviderConfig = (logPath: string): ProviderConfig => {
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
 
   return providerConfig;

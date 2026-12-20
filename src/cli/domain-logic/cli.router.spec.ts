@@ -16,7 +16,7 @@ type ContentPart = CallToolResult['content'][number];
 const mocks = vi.hoisted(() => {
   const routerMocks = {
     callCliTool: vi.fn<(input: CallCliToolInput) => Promise<CallToolResult>>(),
-    writeAskAllReport: vi.fn<(input: WriteAskAllReportInput) => Promise<void>>(),
+    writeAskAllReport: vi.fn<(input: WriteAskAllReportInput) => Promise<void>>()
   };
 
   return routerMocks;
@@ -58,7 +58,7 @@ const buildAskAllSuccessResult = (): CallToolResult => {
     succeeded: 2,
     failed: 0,
     totalExecutionTimeMs: 42,
-    results,
+    results
   };
   const result: CallToolResult = { content, structuredContent };
 
@@ -80,7 +80,7 @@ const buildLiveChunkMessage = (): string => {
     sequence: 1,
     timestamp: '2026-03-08T00:00:00.000Z',
     channel: 'stdout',
-    chunk: 'live',
+    chunk: 'live'
   });
 
   return result;
@@ -113,7 +113,7 @@ describe('runCli', () => {
     expect(mocks.callCliTool).toHaveBeenCalledWith({
       toolName: 'ask_claude',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
     expect(stdoutSpy).toHaveBeenCalledWith('ok\n');
   });
@@ -126,7 +126,7 @@ describe('runCli', () => {
     expect(mocks.callCliTool).toHaveBeenCalledWith({
       toolName: 'ask_all',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
     expect(stdoutSpy).toHaveBeenCalledWith('ok\n');
   });
@@ -139,7 +139,7 @@ describe('runCli', () => {
     expect(mocks.callCliTool).toHaveBeenCalledWith({
       toolName: 'ask_all',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
   });
 
@@ -165,11 +165,11 @@ describe('runCli', () => {
     expect(mocks.callCliTool).toHaveBeenCalledWith({
       toolName: 'ask_all',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
     expect(mocks.writeAskAllReport).toHaveBeenCalledWith({
       reportPath: '/tmp/report.json',
-      result,
+      result
     });
     expect(stdoutSpy).toHaveBeenNthCalledWith(1, 'Comparison complete for 2 providers\n');
     expect(stdoutSpy).toHaveBeenNthCalledWith(2, 'Report saved to /tmp/report.json\n');
@@ -190,7 +190,7 @@ describe('runCli', () => {
     expect(mocks.callCliTool).toHaveBeenCalledWith({
       toolName: 'ping_claude',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
     expect(stdoutSpy).toHaveBeenCalledWith('ok\n');
   });
@@ -203,7 +203,7 @@ describe('runCli', () => {
     expect(mocks.callCliTool).toHaveBeenCalledWith({
       toolName: 'sessions_claude',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
     expect(stdoutSpy).toHaveBeenCalledWith('ok\n');
   });
@@ -228,7 +228,7 @@ describe('runCli', () => {
     expect(callCliToolInput).toMatchObject({
       toolName: 'ask_claude',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
     expect(typeof callCliToolInput?.onProgress).toBe('function');
     expect(stdoutSpy).toHaveBeenNthCalledWith(1, 'live');
@@ -245,7 +245,7 @@ describe('runCli', () => {
     expect(callCliToolInput).toMatchObject({
       toolName: 'review_codex',
       args: expectedArgs,
-      configPath: undefined,
+      configPath: undefined
     });
     expect(typeof callCliToolInput?.onProgress).toBe('function');
     expect(stdoutSpy).toHaveBeenCalledWith('ok\n');

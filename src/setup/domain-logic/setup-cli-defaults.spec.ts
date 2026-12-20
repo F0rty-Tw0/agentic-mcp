@@ -25,7 +25,7 @@ const mocks = vi.hoisted(() => {
     close,
     question,
     once,
-    createInterface,
+    createInterface
   };
 
   return hoistedMocks;
@@ -33,7 +33,7 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('node:readline', () => {
   const nodeReadlineModule = {
-    createInterface: mocks.createInterface,
+    createInterface: mocks.createInterface
   };
 
   return nodeReadlineModule;
@@ -43,7 +43,7 @@ let runSetup: (args: string[], injectedDependencies?: Partial<SetupCliDependenci
 
 const TEST_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
@@ -58,7 +58,7 @@ const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
     configText: '{"mcpServers":{"agentic-mcp":{"command":"npx","args":["-y","agentic-mcp"]}}}\n',
     warnings: [],
     notes: [],
-    ...overrides,
+    ...overrides
   };
 
   return plan;
@@ -69,7 +69,7 @@ const createApplyResult = (overrides: Partial<SetupApplyResult> = {}): SetupAppl
     status: 'written',
     path: '/tmp/claude_desktop_config.json',
     backupPath: undefined,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -84,7 +84,7 @@ const createDependencies = (overrides: Partial<SetupCliDependencies> = {}): Part
     installSkill: async () => {
       return Promise.resolve({
         status: 'installed',
-        skillPath: '/home/dev/.claude/skills/using-agentic-mcp/SKILL.md',
+        skillPath: '/home/dev/.claude/skills/using-agentic-mcp/SKILL.md'
       });
     },
     homeDirectory: '/home/dev',
@@ -93,7 +93,7 @@ const createDependencies = (overrides: Partial<SetupCliDependencies> = {}): Part
     isInteractive: true,
     readConfigFile: async () => Promise.resolve('{"mcpServers":{}}'),
     setExitCode: vi.fn<(code: number) => void>(),
-    ...overrides,
+    ...overrides
   };
 
   return dependencies;
@@ -120,7 +120,7 @@ describe('runSetup default promptConfirm', () => {
   it('GIVEN default prompt receives yes WHEN running setup THEN it applies the plan', async () => {
     const applySetupPlan = vi.fn<SetupCliDependencies['applySetupPlan']>().mockResolvedValue(createApplyResult());
     const dependencies = createDependencies({
-      applySetupPlan,
+      applySetupPlan
     });
 
     mocks.question.mockImplementation((_question, callback) => {
@@ -130,10 +130,7 @@ describe('runSetup default promptConfirm', () => {
     await runSetup([], dependencies);
 
     expect(mocks.createInterface).toHaveBeenCalledTimes(1);
-    expect(mocks.question).toHaveBeenCalledWith(
-      'Write config to /tmp/claude_desktop_config.json? [y/N] ',
-      expect.any(Function)
-    );
+    expect(mocks.question).toHaveBeenCalledWith('Write config to /tmp/claude_desktop_config.json? [y/N] ', expect.any(Function));
     expect(mocks.close).toHaveBeenCalledTimes(1);
     expect(applySetupPlan).toHaveBeenCalledTimes(1);
   });
@@ -143,7 +140,7 @@ describe('runSetup default promptConfirm', () => {
     const applySetupPlan = vi.fn<SetupCliDependencies['applySetupPlan']>().mockResolvedValue(createApplyResult());
     const dependencies = createDependencies({
       stdoutWrite,
-      applySetupPlan,
+      applySetupPlan
     });
 
     mocks.question.mockImplementation((_question, callback) => {

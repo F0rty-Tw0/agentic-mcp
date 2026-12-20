@@ -23,10 +23,7 @@ const buildTempFilePath = (metricsFilePath: string): string => {
   return tempFilePath;
 };
 
-const writeProviderMetricsFile = async (
-  metricsFilePath: string,
-  providerMetricsFile: ProviderMetricsFile
-): Promise<void> => {
+const writeProviderMetricsFile = async (metricsFilePath: string, providerMetricsFile: ProviderMetricsFile): Promise<void> => {
   const tempFilePath = buildTempFilePath(metricsFilePath);
   const content = JSON.stringify(providerMetricsFile, null, 2);
 
@@ -41,14 +38,11 @@ const limitRecords = (records: ProviderCallRecord[]): ProviderCallRecord[] => {
   return limitedRecords;
 };
 
-const buildUpdatedMetricsFile = (
-  providerMetricsFile: ProviderMetricsFile,
-  record: ProviderCallRecord
-): ProviderMetricsFile => {
+const buildUpdatedMetricsFile = (providerMetricsFile: ProviderMetricsFile, record: ProviderCallRecord): ProviderMetricsFile => {
   const records = limitRecords([...providerMetricsFile.records, record]);
   const updatedProviderMetricsFile: ProviderMetricsFile = {
     collectedSince: providerMetricsFile.collectedSince,
-    records,
+    records
   };
 
   return updatedProviderMetricsFile;

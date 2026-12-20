@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => {
 
   const result = {
     execFile,
-    which,
+    which
   };
 
   return result;
@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('node:child_process', () => {
   const mockedModule = {
-    execFile: mocks.execFile,
+    execFile: mocks.execFile
   };
 
   return mockedModule;
@@ -31,7 +31,7 @@ vi.mock('node:child_process', () => {
 
 vi.mock('which', () => {
   const mockedModule = {
-    default: mocks.which,
+    default: mocks.which
   };
 
   return mockedModule;
@@ -239,7 +239,7 @@ describe('platform', () => {
       const env = buildMinimalEnv({
         PATH: '/custom/bin',
         feature_flag: 'on',
-        null_setting: null,
+        null_setting: null
       });
 
       expect(env.PATH).toBe('/custom/bin');

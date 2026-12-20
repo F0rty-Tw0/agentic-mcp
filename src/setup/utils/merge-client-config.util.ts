@@ -74,7 +74,7 @@ const findUnmergeableReason = (parsedConfig: unknown, serversKey: string): strin
 const createServersConfig = (parsedRoot: JsonRecord, serversKey: string, servers: JsonRecord): JsonRecord => {
   const result: JsonRecord = {
     ...parsedRoot,
-    [serversKey]: servers,
+    [serversKey]: servers
   };
 
   return result;
@@ -102,7 +102,7 @@ export const buildMergedClientConfig = (input: MergeClientConfigInput): MergeCli
     status: 'created',
     mergedConfig: createdConfig,
     notes: createdEntry.notes,
-    warnings: createdEntry.warnings,
+    warnings: createdEntry.warnings
   };
 
   if (existingConfigText == null) return createdResult;
@@ -137,7 +137,7 @@ export const buildMergedClientConfig = (input: MergeClientConfigInput): MergeCli
     status,
     mergedConfig,
     notes: mergedEntry.notes,
-    warnings: mergedEntry.warnings,
+    warnings: mergedEntry.warnings
   };
 
   return mergedResult;

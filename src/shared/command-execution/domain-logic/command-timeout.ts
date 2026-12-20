@@ -23,7 +23,7 @@ export const createAbortSubscription = (signal?: AbortSignal, stopChild?: StopCh
     abortHandler,
     detach: (): void => {
       signal.removeEventListener('abort', abortHandler);
-    },
+    }
   };
 
   return abortSubscription;
@@ -39,7 +39,7 @@ export const setupTimeout = (timeoutMs: number, stopChild?: StopChild): TimeoutH
 
   const timeoutHandle: TimeoutHandle = {
     timer,
-    markTimedOut: () => timedOut,
+    markTimedOut: () => timedOut
   };
 
   return timeoutHandle;

@@ -10,9 +10,7 @@ type ResolveRequestedModelInput = {
   readonly env: ExecutionEnv;
 };
 
-export const resolveRequestedModel = async (
-  resolveRequestedModelInput: ResolveRequestedModelInput
-): Promise<AskToolArgs> => {
+export const resolveRequestedModel = async (resolveRequestedModelInput: ResolveRequestedModelInput): Promise<AskToolArgs> => {
   const { context, args, env } = resolveRequestedModelInput;
   const requestedModel = args.model;
 
@@ -28,7 +26,7 @@ export const resolveRequestedModel = async (
 
   const resolvedArgs: AskToolArgs = {
     ...args,
-    model: closestModel,
+    model: closestModel
   };
 
   return resolvedArgs;

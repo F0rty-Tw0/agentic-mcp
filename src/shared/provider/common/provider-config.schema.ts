@@ -8,7 +8,7 @@ const RESERVED_PROVIDER_NAMES: string[] = ['providers'];
 const PROVIDER_NAME_FORMAT_MESSAGE =
   'provider name must be lowercase alphanumeric with hyphens (a-z, 0-9, -), start with a letter, max 32 chars';
 const reservedProviderNameIssue = {
-  message: `provider name must not be a reserved name: ${RESERVED_PROVIDER_NAMES.join(', ')}`,
+  message: `provider name must not be a reserved name: ${RESERVED_PROVIDER_NAMES.join(', ')}`
 };
 
 const providerNameFormatSchema = z.string().regex(PROVIDER_NAME_REGEX, PROVIDER_NAME_FORMAT_MESSAGE);
@@ -19,7 +19,7 @@ const providerNameSchema = providerNameFormatSchema.refine(
 
 const leveledFlagSchema = z.object({
   flag: z.string(),
-  values: z.array(z.string()).min(1),
+  values: z.array(z.string()).min(1)
 });
 
 const flagValueSchema = z.union([z.string(), z.array(z.string()).min(1), leveledFlagSchema, z.null(), z.undefined()]);
@@ -30,7 +30,7 @@ const outputFormatSchema: z.ZodType<OutputFormat> = z.enum(['json', 'stream-json
 
 const streamingCommandSchema = z.object({
   trailingArgs: z.array(z.string()).optional(),
-  outputFormat: outputFormatSchema.optional(),
+  outputFormat: outputFormatSchema.optional()
 });
 
 const START_WITH_ID_COMMAND = 'sessions';
@@ -42,7 +42,7 @@ const commandDefSchema = z.object({
   trailingArgs: z.array(z.string()).optional(),
   flags: commandFlagsSchema.optional(),
   streaming: streamingCommandSchema.optional(),
-  placement: z.enum(['end', 'beforePrompt']).optional(),
+  placement: z.enum(['end', 'beforePrompt']).optional()
 });
 
 type CommandDefMap = Record<string, z.infer<typeof commandDefSchema>>;
@@ -53,7 +53,7 @@ const checkStartWithIdScope = (commands: CommandDefMap, context: z.RefinementCtx
     const issue = {
       code: 'custom' as const,
       path: [name, 'flags', 'startWithId'],
-      message: START_WITH_ID_SCOPE_MESSAGE,
+      message: START_WITH_ID_SCOPE_MESSAGE
     };
 
     if (isMisplaced) context.addIssue(issue);
@@ -66,7 +66,7 @@ const askCommandsSchema = commandMapSchema.refine((commands) => 'ask' in command
 const commandsSchema = askCommandsSchema.superRefine(checkStartWithIdScope);
 
 const inputSchema = z.object({
-  method: z.enum(['flag', 'positional', 'stdin']),
+  method: z.enum(['flag', 'positional', 'stdin'])
 });
 
 const TIMER_DELAY_LIMIT_MESSAGE = `must be at most ${MAX_TIMER_DELAY_MS} ms (Node timer limit)`;
@@ -75,7 +75,7 @@ const timerDelayMsSchema = positiveNumberSchema.max(MAX_TIMER_DELAY_MS, TIMER_DE
 
 const versionCheckSchema = z.object({
   flag: z.string(),
-  pattern: z.string().optional(),
+  pattern: z.string().optional()
 });
 
 const providerConfigSchema = z.object({
@@ -95,13 +95,13 @@ const providerConfigSchema = z.object({
   versionCheck: versionCheckSchema.optional(),
   outputFormat: outputFormatSchema,
   commands: commandsSchema,
-  input: inputSchema,
+  input: inputSchema
 });
 
 export const providersFileSchema = z.object({
   $schema: z.string().optional(),
   configVersion: z.literal(1),
-  providers: z.record(providerNameSchema, providerConfigSchema),
+  providers: z.record(providerNameSchema, providerConfigSchema)
 });
 
 export type FlagValue = z.infer<typeof flagValueSchema>;

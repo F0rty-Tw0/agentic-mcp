@@ -61,7 +61,7 @@ type CliPids = {
 const startCliAndReadChildPid = async (childCode: string): Promise<CliPids> => {
   const cliScript = buildCliScript(childCode);
   const cli = spawn(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', cliScript], {
-    stdio: ['ignore', 'pipe', 'inherit'],
+    stdio: ['ignore', 'pipe', 'inherit']
   });
   const childPid = await new Promise<number>((resolve) => {
     cli.stdout.once('data', (data: Buffer) => resolve(Number(data.toString().trim())));

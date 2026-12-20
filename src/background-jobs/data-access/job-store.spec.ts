@@ -6,7 +6,7 @@ import {
   resetBackgroundJobStoreForTests,
   setBackgroundJobCompleted,
   setBackgroundJobFailed,
-  setBackgroundJobRunning,
+  setBackgroundJobRunning
 } from './job-store';
 import { MAX_RESULT_TEXT_LENGTH } from '../common';
 
@@ -146,14 +146,14 @@ describe('background-job-store', () => {
       const structuredContent = { response: 'the answer', attribution };
       const result = setBackgroundJobCompleted(job.id, {
         resultText: 'the answer',
-        structuredContent,
+        structuredContent
       });
 
       const expectedAttribution = { provider: 'test' };
 
       expect(result?.structuredContent).toStrictEqual({
         response: 'the answer',
-        attribution: expectedAttribution,
+        attribution: expectedAttribution
       });
     });
 
@@ -225,7 +225,7 @@ describe('background-job-store', () => {
 
       setBackgroundJobCompleted(job.id, {
         resultText: 'previous result',
-        structuredContent,
+        structuredContent
       });
 
       const result = setBackgroundJobFailed(job.id, 'now failed');
@@ -293,7 +293,7 @@ describe('background-job-store', () => {
 
       setBackgroundJobCompleted(job.id, {
         resultText: 'final output',
-        structuredContent,
+        structuredContent
       });
 
       const result = getBackgroundJob(job.id);
@@ -302,7 +302,7 @@ describe('background-job-store', () => {
 
       expect(result?.structuredContent).toStrictEqual({
         response: 'final output',
-        attribution: expectedAttribution,
+        attribution: expectedAttribution
       });
     });
 

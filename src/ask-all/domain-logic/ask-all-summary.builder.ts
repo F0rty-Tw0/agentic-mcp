@@ -14,7 +14,7 @@ export const buildAskAllSummary = (askAllResult: AskAllResult): string => {
     `Succeeded: ${askAllResult.succeeded}`,
     `Failed: ${askAllResult.failed}`,
     'Results:',
-    ...providerLines,
+    ...providerLines
   ];
   const summaryText = summaryLines.join('\n');
 

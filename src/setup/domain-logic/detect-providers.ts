@@ -10,7 +10,7 @@ export const detectInstalledProviders = async (): Promise<DetectedProvider[]> =>
       const provider: DetectedProvider = {
         name,
         available: resolvedBinaryPath !== undefined,
-        binaryPath: resolvedBinaryPath,
+        binaryPath: resolvedBinaryPath
       };
 
       return provider;

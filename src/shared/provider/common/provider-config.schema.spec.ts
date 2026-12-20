@@ -51,7 +51,7 @@ describe('FEATURE: provider config schema', () => {
       const valid = isValid({
         timeout: MAX_TIMER_DELAY_MS,
         idleTimeout: MAX_TIMER_DELAY_MS,
-        queueTimeoutMs: MAX_TIMER_DELAY_MS,
+        queueTimeoutMs: MAX_TIMER_DELAY_MS
       });
 
       expect(valid).toBe(true);

@@ -6,8 +6,7 @@ type AskArgsDraft = { -readonly [TKey in keyof AskToolArgs]: AskToolArgs[TKey] }
 
 type AskArgKey = keyof AskToolArgs;
 
-type ValueFlagKey =
-  'model' | 'working_directory' | 'auto_mode' | 'system_prompt' | 'effort' | 'max_budget' | 'context' | 'session_id';
+type ValueFlagKey = 'model' | 'working_directory' | 'auto_mode' | 'system_prompt' | 'effort' | 'max_budget' | 'context' | 'session_id';
 
 type ParseState = {
   readonly draft: AskArgsDraft;
@@ -22,7 +21,7 @@ const VALUE_FLAGS: Readonly<Record<string, ValueFlagKey>> = {
   '--effort': 'effort',
   '--max-budget': 'max_budget',
   '--context': 'context',
-  '--session-id': 'session_id',
+  '--session-id': 'session_id'
 };
 
 const ASK_ARG_KEYS: AskArgKey[] = [
@@ -39,7 +38,7 @@ const ASK_ARG_KEYS: AskArgKey[] = [
   'include_structured',
   'mode',
   'action',
-  'job_id',
+  'job_id'
 ];
 
 const parseValueFlag = (state: ParseState, flag: string, value: string | undefined): boolean => {

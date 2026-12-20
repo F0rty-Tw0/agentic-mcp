@@ -41,11 +41,7 @@ const isFailedExecution = (result: FinishedExecution, acceptedWarning?: string):
   return hasFailed;
 };
 
-const resolveWarnings = (
-  executeInput: ExecuteInput,
-  outputFormat: OutputFormat,
-  result: ExecutionResult
-): ResultWarnings => {
+const resolveWarnings = (executeInput: ExecuteInput, outputFormat: OutputFormat, result: ExecutionResult): ResultWarnings => {
   const { context, extra } = executeInput;
   const wasCancelled = extra?.signal?.aborted ?? false;
   const warnings = resolveResultWarnings({
@@ -53,7 +49,7 @@ const resolveWarnings = (
     config: context.config,
     result,
     outputFormat,
-    wasCancelled,
+    wasCancelled
   });
 
   return warnings;
@@ -74,7 +70,7 @@ const executeAndBuildResponse = async (executeInput: ExecuteInput, isRetry = fal
         args,
         stdout: result.stdout,
         stderr: result.stderr,
-        env,
+        env
       });
 
       if (fallbackModel) {
@@ -102,7 +98,7 @@ const executeAndBuildResponse = async (executeInput: ExecuteInput, isRetry = fal
     streamNotifier,
     summary,
     sessionMode: 'none' as const,
-    warning,
+    warning
   };
   const response = await buildSuccessfulResponse(successResponseInput);
 
