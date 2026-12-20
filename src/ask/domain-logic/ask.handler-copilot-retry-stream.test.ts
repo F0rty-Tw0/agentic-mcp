@@ -4,7 +4,6 @@ import type { ServerNotification } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { handleAsk } from './ask.handler';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import {
@@ -14,6 +13,7 @@ import {
   readStartedId,
   uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
+import { handleAsk } from './ask.handler';
 
 let runLogDir = '';
 let runLogPath = '';

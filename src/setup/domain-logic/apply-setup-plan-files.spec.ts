@@ -4,8 +4,8 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { applySetupPlan } from './apply-setup-plan';
 import type { SetupPlan } from '../common';
+import { applySetupPlan } from './apply-setup-plan';
 
 const CONFIG_TEXT = '{"mcpServers":{"agentic-mcp":{"command":"npx","args":["-y","agentic-mcp"]}}}\n';
 const PERMISSION_BITS = 0o777;

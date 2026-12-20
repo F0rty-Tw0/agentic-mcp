@@ -2,8 +2,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildSetupPlan } from './plan-setup.util';
 import type { McpServerEntry, SetupEnv, SetupPlan, SetupPlanInput } from '../common';
+import { buildSetupPlan } from './plan-setup.util';
 
 const ANTIGRAVITY_ENTRY: McpServerEntry = {
   command: 'npx',

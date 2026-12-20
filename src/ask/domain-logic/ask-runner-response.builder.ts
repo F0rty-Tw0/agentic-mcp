@@ -1,10 +1,10 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 
-import { resolveModelHint } from './ask-command';
-import { buildAttribution } from './attribution.builder';
 import type { SessionMode } from '../../session/common';
 import type { AskToolStructuredContent, ProviderAttribution, SuccessResponseInput } from '../common';
 import { buildCappedOutput, parseProviderOutput } from '../utils';
+import { resolveModelHint } from './ask-command';
+import { buildAttribution } from './attribution.builder';
 
 type BuildStructuredContentInput = {
   readonly responseText: string;

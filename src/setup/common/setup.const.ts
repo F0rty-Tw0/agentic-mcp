@@ -1,6 +1,6 @@
-import type { SetupAbortCause, SupportedClient } from './setup.type';
 import { DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS } from '../../shared/command-execution/common';
 import { DEFAULT_MCP_TOOL_TIMEOUT_MS } from '../../shared/provider/common';
+import type { SetupAbortCause, SupportedClient } from './setup.type';
 
 export const CLIENT_TIMEOUT_MARGIN_MS = 60_000;
 

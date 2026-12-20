@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildReviewToolDefinition } from './review-tool.builder';
 import type { ProviderConfig } from '../../shared';
+import { buildReviewToolDefinition } from './review-tool.builder';
 
 const createReviewFlags = (includeModel: boolean): NonNullable<ProviderConfig['commands']['review']>['flags'] => {
   const reviewFlags: NonNullable<ProviderConfig['commands']['review']>['flags'] = {

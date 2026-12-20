@@ -1,4 +1,3 @@
-import { buildCommandFailure, buildExecutionEnv } from './ask-command';
 import { recordCall } from '../../provider-metrics';
 import { CommandExecutionError, toMcpError } from '../../shared';
 import type { ExecutionResult } from '../../shared/command-execution/common';
@@ -7,6 +6,7 @@ import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskStreamExecutionSummary, StreamNotifier } from '../../streaming/common';
 import type { AskExecution, AskToolArgs } from '../common';
 import { buildFailureExecution } from '../utils';
+import { buildCommandFailure, buildExecutionEnv } from './ask-command';
 
 type FailedRunInput = {
   readonly context: ResolvedProviderEntry;

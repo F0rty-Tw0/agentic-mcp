@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { verifyWrittenConfig } from './verify-written-config.util';
 import { CLIENT_TARGETS } from '../common';
+import { verifyWrittenConfig } from './verify-written-config.util';
 
 describe('FEATURE: written config verification', () => {
   describe('GIVEN an OpenCode config', () => {

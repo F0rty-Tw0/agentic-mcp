@@ -1,5 +1,5 @@
-import { TEST_MINIMAL_ENV_STUB } from './env.stub';
 import type { ExecuteCommandOptions } from '../../common/command-executor.type';
+import { TEST_MINIMAL_ENV_STUB } from './env.stub';
 
 export const TEST_EXECUTE_COMMAND_OPTIONS_STUB: Pick<ExecuteCommandOptions, 'binaryPath' | 'args' | 'env' | 'timeoutMs'> = {
   binaryPath: '/usr/bin/test-cli',

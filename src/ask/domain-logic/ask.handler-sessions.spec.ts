@@ -1,7 +1,6 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import { resetBackgroundJobStoreForTests } from '../../background-jobs/data-access';
 import { buildArgArray } from '../../cli-args/domain-logic/arg.builder';
 import { SESSION_STORE } from '../../session';
@@ -16,6 +15,7 @@ import { ASK_DEFAULT_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
 import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB, ASK_SUCCESS_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
 import { readFirstText } from '../test/utils/text-content.spec.util';
+import { handleAsk } from './ask.handler';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {

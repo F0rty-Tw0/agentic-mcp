@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeSessionFlow } from './ask-session-flow';
 import type { AskExecution, AskToolArgs } from '../../ask/common';
 import { CommandExecutionError } from '../../shared';
 import type { ProgressContext } from '../../shared';
@@ -11,6 +10,7 @@ import {
   createResolvedProviderEntry,
   createSessionFlowState
 } from '../test/utils/ask-session-flow.spec.util';
+import { executeSessionFlow } from './ask-session-flow';
 
 const mockRunAskInvocation = vi.hoisted(() => vi.fn<() => Promise<AskExecution>>());
 const mockBuildSessionPrompt = vi.hoisted(() => vi.fn<() => string>());

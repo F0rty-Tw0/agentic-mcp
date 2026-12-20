@@ -1,12 +1,12 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeSessionFlow } from './ask-session-flow';
 import type { AskExecution, AskToolArgs } from '../../ask/common';
 import type { CommandDef, ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { StreamNotifier } from '../../streaming/common';
 import type { SessionFlowState } from '../common';
 import { createResolvedProviderEntry, createSessionFlowState } from '../test/utils/ask-session-flow.spec.util';
+import { executeSessionFlow } from './ask-session-flow';
 
 type StreamRun = (streamNotifier: StreamNotifier) => Promise<unknown>;
 

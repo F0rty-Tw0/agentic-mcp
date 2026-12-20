@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildPlanWarnings } from './plan-warnings.util';
 import type { SetupMergeStatus, TomlRewriteCause } from '../common';
 import { DEFAULT_CLAUDE_PATH } from '../test/common/setup.const';
 import { CODEX_CONFIG_PATH_STUB } from '../test/stubs/setup-plan.stub';
 import { createClientConfigMergeResult, createPlanWarningsInput, createSetupPlanInput } from '../test/utils/plan-warnings.spec.util';
+import { buildPlanWarnings } from './plan-warnings.util';
 
 const KEPT_NOTE = 'so its comments and formatting are not kept (the backup has the original unless --backup never).';
 

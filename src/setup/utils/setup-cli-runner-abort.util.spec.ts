@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { runConfiguredSetup } from './setup-cli-runner.util';
 import { SETUP_FAILED_EXIT_CODE } from '../common';
 import type { SetupApplyResult, SetupCliDependencies, SetupPlan } from '../common';
 import { TEST_PROVIDERS } from '../test/common/setup.const';
@@ -10,6 +9,7 @@ import {
   createSetupPlan,
   readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
+import { runConfiguredSetup } from './setup-cli-runner.util';
 
 type ExitCodeSetter = SetupCliDependencies['setExitCode'];
 

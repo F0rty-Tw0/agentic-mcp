@@ -1,10 +1,10 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildSessionFlowState, executeSessionFlow } from './ask-session-flow';
 import type { AskExecution, AskToolArgs } from '../../ask/common';
 import type { CommandDef, ProviderConfig, ResolvedProviderEntry } from '../../shared';
 import type { SessionFlowState } from '../common';
+import { buildSessionFlowState, executeSessionFlow } from './ask-session-flow';
 
 const GENERATED_ID = '6f1c2b3a-4d5e-4f60-8a7b-9c0d1e2f3a4b';
 const TIER1_PROMPT = 'tier1 prompt';

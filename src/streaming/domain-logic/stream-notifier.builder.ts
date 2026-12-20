@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto';
 import type { ProgressContext, ProgressToken } from '../../shared/mcp-protocol/common';
 import { HEARTBEAT_IDLE_INTERVAL_MS, HEARTBEAT_TICK_MS, STREAM_PROGRESS_START } from '../common';
 import type { AskStreamExecutionSummary, NotifierState, StreamNotifier } from '../common';
-import { emitDone, emitError, emitSystemEvent, flushPendingChunks, queueChunk } from './notifier-runtime';
 import { createNoopStreamNotifier, isStreamEnabled, resolveProgressToken } from '../utils/notifier.helpers';
+import { emitDone, emitError, emitSystemEvent, flushPendingChunks, queueChunk } from './notifier-runtime';
 
 type StreamLiveArgs = { readonly stream_live?: boolean };
 

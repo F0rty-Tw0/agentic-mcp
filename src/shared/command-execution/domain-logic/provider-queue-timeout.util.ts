@@ -1,8 +1,8 @@
 import type { ProviderQueueOptions } from '../common';
 import { GLOBAL_SLOT_MAX_EXTRA_WAIT_MS } from '../common';
-import { rejectQueuedRequest } from './provider-queue.util';
 import { QueueTimeoutError } from '../common/errors';
 import type { ProviderQueueState, QueuedRequestRef } from '../common/provider-queue.type';
+import { rejectQueuedRequest } from './provider-queue.util';
 
 type QueueWaitLimit = Pick<ProviderQueueOptions, 'providerName' | 'queueTimeoutMs'>;
 

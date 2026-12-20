@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildReviewArgArray } from './arg.builder';
 import type { CommandDef, ProviderConfig } from '../../shared';
 import { ValidationError } from '../../shared';
+import { buildReviewArgArray } from './arg.builder';
 
 const createConfig = (): ProviderConfig => {
   const ask: CommandDef = { args: ['exec'] };

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { startAskHeartbeat } from './ask-heartbeat';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { StreamNotifier } from '../../streaming/common';
+import { startAskHeartbeat } from './ask-heartbeat';
 
 type SendNotification = NonNullable<ProgressContext['sendNotification']>;
 

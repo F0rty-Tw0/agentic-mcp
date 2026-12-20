@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { runMinimalSetup } from './setup-cli-runner.util';
 import { SKILL_DRY_RUN_REASON } from '../common';
 import type { SetupCliDependencies, SkillInstallResult } from '../common';
 import { DEFAULT_SKILL_PATH, TEST_PROVIDERS } from '../test/common/setup.const';
@@ -11,6 +10,7 @@ import {
   readStdoutCallOutput,
   readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
+import { runMinimalSetup } from './setup-cli-runner.util';
 
 const FIRST_PROOF_COMMAND = 'npx agentic-mcp prove claude';
 

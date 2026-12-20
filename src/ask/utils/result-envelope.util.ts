@@ -1,3 +1,7 @@
+import { stripAnsi } from '../../shared';
+import type { OutputFormat } from '../../shared/mcp-protocol/common';
+import { FAILED_FINISHED_REASONS, PARTIAL_FINISHED_REASONS, SUCCESS_STATUS } from '../common';
+import type { ProviderJsonRecord } from '../common';
 import {
   extractParsedText,
   extractTerminalResultText,
@@ -5,10 +9,6 @@ import {
   parseStructuredLine,
   splitTrimmedLines
 } from './output-text.util';
-import { stripAnsi } from '../../shared';
-import type { OutputFormat } from '../../shared/mcp-protocol/common';
-import { FAILED_FINISHED_REASONS, PARTIAL_FINISHED_REASONS, SUCCESS_STATUS } from '../common';
-import type { ProviderJsonRecord } from '../common';
 
 const readEnvelopeString = (envelope: ProviderJsonRecord, key: string): string | undefined => {
   const value = envelope[key];

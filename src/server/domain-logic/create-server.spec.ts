@@ -1,9 +1,9 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createServer } from './create-server';
 import type { ProvidersFile, ResolvedProvider, ResolvedProviderEntry } from '../../shared';
 import type { AsyncViFn, SyncViFn } from '../../shared/command-execution/test/common/vi-fn.type';
+import { createServer } from './create-server';
 
 type LoadConfigOptions = { readonly configPath?: string };
 

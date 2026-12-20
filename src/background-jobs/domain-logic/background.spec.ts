@@ -1,8 +1,8 @@
 import type { CallToolResult, ContentBlock, TextContent } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildJobStatusResponse, startBackgroundInvocation } from './background';
 import type { BackgroundJobRecord } from '../common';
+import { buildJobStatusResponse, startBackgroundInvocation } from './background';
 
 type StatusPayload = Readonly<Record<string, unknown>>;
 

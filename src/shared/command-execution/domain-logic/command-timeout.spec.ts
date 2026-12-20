@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createAbortSubscription, setupTimeout } from './command-timeout';
 import type { StopChild } from '../common';
+import { createAbortSubscription, setupTimeout } from './command-timeout';
 
 const stopChildMock = vi.fn<StopChild>();
 

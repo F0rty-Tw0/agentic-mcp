@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildConsentPrompt, isConsentRequired, isNonInteractiveWriteBlocked } from './setup-consent.util';
 import { createParsedSetupArgs, createSetupPlan } from '../test/utils/setup-cli-runner.spec.util';
+import { buildConsentPrompt, isConsentRequired, isNonInteractiveWriteBlocked } from './setup-consent.util';
 
 describe('setup-consent utilities', () => {
   describe('isConsentRequired', () => {

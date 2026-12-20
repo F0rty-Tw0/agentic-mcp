@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { runConfiguredSetup } from './setup-cli-runner.util';
 import type { SetupApplyResult, SetupPlan, SetupWriteIntent } from '../common';
 import { DEFAULT_CLAUDE_PATH, DEFAULT_SKILL_PATH, TEST_PROVIDERS } from '../test/common/setup.const';
 import {
@@ -11,6 +10,7 @@ import {
   createSetupPlan,
   readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
+import { runConfiguredSetup } from './setup-cli-runner.util';
 
 const SKIPPED_SKILL_LINE = 'Skill not installed: rerun with --yes to install it\n';
 

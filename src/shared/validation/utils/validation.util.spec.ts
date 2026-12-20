@@ -2,8 +2,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { validateFiles, validateModel, validatePromptSize, validateSessionId, validateWorkingDirectory } from './validation.util';
 import { MAX_FILES, MAX_PROMPT_BYTES, ValidationError } from '../common';
+import { validateFiles, validateModel, validatePromptSize, validateSessionId, validateWorkingDirectory } from './validation.util';
 
 describe('validateModel', () => {
   it('GIVEN valid simple model WHEN validated THEN does not throw', () => {

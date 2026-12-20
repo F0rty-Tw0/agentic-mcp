@@ -1,5 +1,6 @@
 import { DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS, GLOBAL_MAX_CONCURRENT_SPAWNS } from '../common';
 import type { ProviderQueueOptions } from '../common';
+import type { ProviderQueueLease, ProviderQueueState, QueuedRequest, QueuedRequestRef } from '../common/provider-queue.type';
 import { createQueueTimeoutHandler } from './provider-queue-timeout.util';
 import {
   buildLease,
@@ -11,7 +12,6 @@ import {
   removeAbortListener,
   startQueuedRequest
 } from './provider-queue.util';
-import type { ProviderQueueLease, ProviderQueueState, QueuedRequest, QueuedRequestRef } from '../common/provider-queue.type';
 
 type ProviderQueueStore = {
   readonly acquireSlot: (options: ProviderQueueOptions) => Promise<ProviderQueueLease>;

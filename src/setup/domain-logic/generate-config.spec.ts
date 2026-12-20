@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { generateClientConfigEntry } from './generate-config';
 import { CLIENT_TOOL_TIMEOUT_MS } from '../common';
 import type { DetectedProvider, SupportedClient } from '../common';
 import { buildSetupPlan } from '../utils/plan-setup.util';
+import { generateClientConfigEntry } from './generate-config';
 
 const makeProvider = (name: string, available: boolean, binaryPath?: string): DetectedProvider => {
   const provider: DetectedProvider = {

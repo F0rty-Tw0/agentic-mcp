@@ -3,19 +3,19 @@ import process from 'node:process';
 
 import crossSpawn from 'cross-spawn';
 
-import { defaultProviderQueueStore } from './provider-queue';
 import type { ExecuteCommandOptions, ExecutionResult, ProviderQueueOptions, UntrackChildGroup } from '../common';
 import { DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS, GLOBAL_MAX_CONCURRENT_SPAWNS } from '../common';
-import { defaultChildGroupRegistry } from './child-group-registry';
-import { setupChildStop } from './command-child-stop';
-import { setupIdleTimeout } from './command-idle-timeout';
-import { setupResultExitWatch } from './command-result-exit';
-import { createAbortSubscription, setupTimeout } from './command-timeout';
 import { CommandExecutionError } from '../common/errors';
 import type { ProviderQueueLease } from '../common/provider-queue.type';
 import { wrapChunkCallback, wrapStdoutCallback } from '../utils/command-chunk-callback.util';
 import { attachStreamCollector } from '../utils/command-stream-collector.util';
 import { resolveExecutionResult, resolveTimeoutCause } from '../utils/execution-result.util';
+import { defaultChildGroupRegistry } from './child-group-registry';
+import { setupChildStop } from './command-child-stop';
+import { setupIdleTimeout } from './command-idle-timeout';
+import { setupResultExitWatch } from './command-result-exit';
+import { createAbortSubscription, setupTimeout } from './command-timeout';
+import { defaultProviderQueueStore } from './provider-queue';
 
 type QueueLease = ProviderQueueLease | undefined;
 

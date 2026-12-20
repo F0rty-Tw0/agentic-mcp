@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildMinimalEnv, killProcess, resolveCliBinary } from './platform';
 import type { AsyncViFn, SyncViFn } from '../test/common/vi-fn.type';
+import { buildMinimalEnv, killProcess, resolveCliBinary } from './platform';
 
 type ExecFileCallback = (error: NodeJS.ErrnoException | null) => void;
 

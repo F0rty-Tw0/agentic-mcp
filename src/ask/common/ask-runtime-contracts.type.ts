@@ -1,8 +1,8 @@
-import type { AskToolArgs } from './tool-args.type';
 import type { SessionMode } from '../../session/common';
 import type { OutputFormat } from '../../shared/mcp-protocol/common';
 import type { CommandDef, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskStreamExecutionSummary, StreamNotifier } from '../../streaming/common';
+import type { AskToolArgs } from './tool-args.type';
 
 export type ResolvedAskCommand = {
   readonly command: CommandDef;

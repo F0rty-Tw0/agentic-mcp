@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { retryWithExponentialBackoff } from './retry-with-backoff';
 import { ValidationError } from '../../validation/common';
+import { retryWithExponentialBackoff } from './retry-with-backoff';
 
 describe('retryWithExponentialBackoff', () => {
   afterEach(() => {

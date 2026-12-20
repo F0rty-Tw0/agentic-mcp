@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { ValidationError } from '../../shared';
 import { parseAskAllArgs, parseAskArgs } from './cli-arg-parser.util';
 import { parseReviewArgs } from './review-arg-parser.util';
-import { ValidationError } from '../../shared';
 
 describe('parseAskArgs', () => {
   it('GIVEN single positional arg WHEN parsed THEN returns prompt', () => {

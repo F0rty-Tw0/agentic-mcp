@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSetupPlan } from './plan-setup.util';
 import type { ClientToolTimeout, McpServerEntry, SetupPlan, SetupPlanInput } from '../common';
+import { buildSetupPlan } from './plan-setup.util';
 
 const AGENTIC_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',

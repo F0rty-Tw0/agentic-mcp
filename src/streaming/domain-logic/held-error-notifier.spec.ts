@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { holdStreamError } from './held-error-notifier';
 import type { AskStreamExecutionSummary, StreamNotifier } from '../common';
+import { holdStreamError } from './held-error-notifier';
 
 const SUMMARY: AskStreamExecutionSummary = {
   exitCode: 1,

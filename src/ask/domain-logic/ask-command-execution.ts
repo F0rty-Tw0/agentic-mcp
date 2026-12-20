@@ -1,4 +1,3 @@
-import { buildExecutionEnv } from './ask-command';
 import { buildArgArray } from '../../cli-args';
 import { executeCommand } from '../../shared';
 import type { ExecutionResult } from '../../shared/command-execution/common';
@@ -10,6 +9,7 @@ import { buildCommandOptions, validateAndResolveArgs } from '../utils/ask-comman
 import { createProviderLiveOutputAdapter } from '../utils/provider-live-output.util';
 import { resolveRequestedModel } from '../utils/resolve-requested-model.util';
 import { buildNativeSessionArgs, buildStartSessionArgs } from '../utils/session-flag-args.util';
+import { buildExecutionEnv } from './ask-command';
 
 type RunCommandExecutionInput = {
   readonly context: ResolvedProviderEntry;

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setupResultExitWatch } from './command-result-exit';
 import { RESULT_EXIT_GRACE_MS } from '../common';
 import type { StopChild } from '../common';
+import { setupResultExitWatch } from './command-result-exit';
 
 const stopChildMock = vi.fn<StopChild>();
 

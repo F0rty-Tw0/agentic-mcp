@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { cloneRecord, formatTurns, toSessionKey } from './session-store.util';
 import type { SessionTurn } from '../common/session-store.type';
+import { cloneRecord, formatTurns, toSessionKey } from './session-store.util';
 
 describe('toSessionKey', () => {
   it('GIVEN provider and id WHEN building key THEN returns colon separated key', () => {

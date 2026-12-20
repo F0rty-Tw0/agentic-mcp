@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { buildMergedClientConfig } from './merge-client-config.util';
 import type { ClientTarget, McpServerEntry, TimeoutKeyRule } from '../common';
+import { buildMergedClientConfig } from './merge-client-config.util';
 
 const AGENTIC_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',

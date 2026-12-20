@@ -2,7 +2,6 @@ import type { CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { registerAllTools } from './tool-registry';
 import { handleAsk } from '../../ask/domain-logic/ask.handler';
 import { handleAskAll } from '../../ask-all/domain-logic/ask-all.handler';
 import { buildProviderMetricsToolDefinition, handleProviderMetrics } from '../../provider-metrics';
@@ -21,6 +20,7 @@ import {
   makeResolvedProvider,
   makeToolRequestContext
 } from '../test/utils/tool-registry.spec.util';
+import { registerAllTools } from './tool-registry';
 
 vi.mock('../../provider-metrics');
 vi.mock('../../ask/domain-logic/ask.handler', () => {

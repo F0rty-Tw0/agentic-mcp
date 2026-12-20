@@ -1,6 +1,6 @@
-import { buildMovedConfigWarnings } from './moved-config-warnings.util';
 import { CLIENT_TARGETS } from '../common';
 import type { ClientConfigMergeResult, PlanWarningsInput, SetupPlanInput } from '../common';
+import { buildMovedConfigWarnings } from './moved-config-warnings.util';
 
 const buildInvalidMergeWarning = (targetPath: string | undefined, mergedConfig: ClientConfigMergeResult): string => {
   const reason = String(mergedConfig.reason);

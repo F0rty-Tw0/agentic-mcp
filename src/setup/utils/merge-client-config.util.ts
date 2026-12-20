@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import { buildRemoteTransportReason, findRemoteTransportKey, mergeAgenticServerEntry } from './merge-server-entry.util';
 import type { ClientTarget, McpServerEntry } from '../common';
+import { buildRemoteTransportReason, findRemoteTransportKey, mergeAgenticServerEntry } from './merge-server-entry.util';
 
 type MergeClientConfigInput = {
   readonly existingConfigText?: string;

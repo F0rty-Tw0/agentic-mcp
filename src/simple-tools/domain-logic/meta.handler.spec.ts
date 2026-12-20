@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { handleListProviders } from './meta.handler';
 import type { McpPlainTextContent, ResolvedProvider } from '../../shared';
+import { handleListProviders } from './meta.handler';
 
 const createProvider = (overrides: Partial<ResolvedProvider> = {}): ResolvedProvider => {
   const resolvedProvider: ResolvedProvider = {

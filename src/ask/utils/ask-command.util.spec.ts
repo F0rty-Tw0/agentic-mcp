@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildCommandOptions, validateAndResolveArgs } from './ask-command.util';
 import type { ExecuteCommandOptions, ProviderConfig, ResolvedProviderEntry } from '../../shared';
 import { ValidationError } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
 import type { AskToolArgs } from '../common';
+import { buildCommandOptions, validateAndResolveArgs } from './ask-command.util';
 
 const mocks = vi.hoisted(() => {
   const result = {

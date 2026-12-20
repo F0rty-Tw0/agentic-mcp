@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { startHeartbeat } from './heartbeat';
 import type { ProgressContext } from '../common';
+import { startHeartbeat } from './heartbeat';
 
 type ProgressNotificationPayload = Readonly<Record<string, unknown>>;
 

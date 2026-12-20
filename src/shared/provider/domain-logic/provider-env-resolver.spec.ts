@@ -1,8 +1,8 @@
-/* eslint-disable @typescript-eslint/naming-convention */
+ 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { resolveProviderEnv } from './provider-env-resolver';
 import type { ProviderConfig, ResolvedProviderEntry } from '../common';
+import { resolveProviderEnv } from './provider-env-resolver';
 
 const createContext = (overrides: Partial<ProviderConfig> = {}, providerName = 'test'): ResolvedProviderEntry => {
   const ask = { args: ['exec'], flags: {} };

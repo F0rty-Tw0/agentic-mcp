@@ -1,15 +1,15 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildCommandFailure, buildExecutionEnv } from './ask-command';
-import { buildSuccessfulResponse } from './ask-runner-response.builder';
-import { handleReview } from './review.handler';
 import { buildReviewArgArray } from '../../cli-args/domain-logic/arg.builder';
 import type { ProgressContext } from '../../shared';
 import { executeCommand } from '../../shared';
 import { ASK_DEFAULT_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
 import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
+import { buildCommandFailure, buildExecutionEnv } from './ask-command';
+import { buildSuccessfulResponse } from './ask-runner-response.builder';
+import { handleReview } from './review.handler';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {
@@ -86,7 +86,7 @@ type NotificationWithMessage = {
 type NotificationCall = readonly [NotificationWithMessage];
 
 const readSerializedMessages = (progressContext: ProgressContext): string => {
-  const sendNotification = vi.mocked(progressContext.sendNotification as NonNullable<ProgressContext['sendNotification']>);
+  const sendNotification = vi.mocked(progressContext.sendNotification);
   const calls = sendNotification.mock.calls as NotificationCall[];
   const messages = calls.map(([notification]) => notification.params?.message ?? '');
 

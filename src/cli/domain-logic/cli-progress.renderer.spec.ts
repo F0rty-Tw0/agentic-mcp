@@ -2,9 +2,9 @@ import type { Progress } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { renderCliProgress } from './cli-progress.renderer';
 import { ASK_STREAM_EVENT_SCHEMA } from '../../streaming/common';
 import type { AskStreamDiagnostics, AskStreamEvent, AskStreamExecutionSummary } from '../../streaming/common';
+import { renderCliProgress } from './cli-progress.renderer';
 
 const buildSummary = (): AskStreamExecutionSummary => {
   const summary: AskStreamExecutionSummary = {

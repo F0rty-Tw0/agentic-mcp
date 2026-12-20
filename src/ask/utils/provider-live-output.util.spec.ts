@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { createProviderLiveOutputAdapter } from './provider-live-output.util';
 import type { StreamNotifier } from '../../streaming';
+import { createProviderLiveOutputAdapter } from './provider-live-output.util';
 
 type StreamNotifierStub = {
   readonly notifier: StreamNotifier;

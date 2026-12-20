@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildAttribution } from './attribution.builder';
 import type { ProviderAttribution } from '../common';
+import { buildAttribution } from './attribution.builder';
 
 describe('buildAttribution', () => {
   const BASE_RESULT = {

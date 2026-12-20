@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { createResultEnvelopeDetector, resolveResultWarnings, resolveTimeoutResultWarning } from './complete-result.util';
 import { MAX_OUTPUT_BYTES } from '../../shared/command-execution/common';
 import type { ExecutionTimeoutCause } from '../../shared/command-execution/common';
 import type { OutputFormat } from '../../shared/mcp-protocol/common';
+import { createResultEnvelopeDetector, resolveResultWarnings, resolveTimeoutResultWarning } from './complete-result.util';
 
 const AGY_RESULT_EVENT = '{"event":"result","result":{"status":"SUCCESS","response":"agy answer"}}';
 const AGY_ERROR_RESULT_EVENT =

@@ -1,9 +1,9 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { canFallBackToTier1, canRetryWithoutStartFlag, canSessionFlowRetry } from './session-flow-retry.util';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { SessionFlowResult, SessionFlowState } from '../common';
+import { canFallBackToTier1, canRetryWithoutStartFlag, canSessionFlowRetry } from './session-flow-retry.util';
 
 const createExecution = (overrides: Partial<SessionFlowResult> = {}): SessionFlowResult => {
   const content: TextContent[] = [{ type: 'text', text: 'failed' }];

@@ -1,14 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import {
-  formatHumanMinimalSetupOutput,
-  formatHumanSetupOutput,
-  formatJsonMinimalSetupOutput,
-  formatJsonSetupOutput,
-  formatProviderSummary,
-  formatSkillOutput,
-  readExistingConfigText
-} from './setup-cli-output.util';
 import type {
   ConfiguredSetupOutputInput,
   DetectedProvider,
@@ -18,6 +9,15 @@ import type {
   SkillInstallResult
 } from '../common';
 import type { ConfiguredJsonOutput, MinimalJsonOutput } from '../test/common/setup.type';
+import {
+  formatHumanMinimalSetupOutput,
+  formatHumanSetupOutput,
+  formatJsonMinimalSetupOutput,
+  formatJsonSetupOutput,
+  formatProviderSummary,
+  formatSkillOutput,
+  readExistingConfigText
+} from './setup-cli-output.util';
 
 const FIRST_PROOF_COMMAND = 'npx agentic-mcp prove claude';
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { describeSessionSupport } from './session-support.util';
 import type { CommandDef, ProviderConfig } from '../../shared/provider/common';
 import { SIMPLE_TOOLS_PROVIDER_CONFIG_STUB } from '../test/stubs/simple-tools.stub';
+import { describeSessionSupport } from './session-support.util';
 
 const buildConfig = (flags?: CommandDef['flags']): ProviderConfig => {
   const sessions: CommandDef = { flags };

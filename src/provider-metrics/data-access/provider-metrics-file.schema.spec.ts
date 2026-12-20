@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { createEmptyProviderMetricsFile, parseProviderMetricsFile } from './provider-metrics-file.schema';
 import { ValidationError } from '../../shared';
+import { createEmptyProviderMetricsFile, parseProviderMetricsFile } from './provider-metrics-file.schema';
 
 afterEach(() => {
   vi.useRealTimers();

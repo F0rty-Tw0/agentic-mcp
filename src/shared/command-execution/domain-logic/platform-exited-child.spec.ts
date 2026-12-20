@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { killProcess } from './platform';
 import type { SyncViFn } from '../test/common/vi-fn.type';
+import { killProcess } from './platform';
 
 type ExecFileCallback = (error: NodeJS.ErrnoException | null) => void;
 

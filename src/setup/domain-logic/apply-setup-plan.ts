@@ -2,10 +2,10 @@ import { constants as fsConstants } from 'node:fs';
 import { copyFile, mkdir, readFile, realpath, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { resolveBackupPath, resolveFileMode, resolveWriteTarget } from './setup-write-target';
 import { CLIENT_TARGETS } from '../common';
 import type { SetupApplyResult, SetupFs, SetupPlan } from '../common';
 import { verifyWrittenConfig } from '../utils';
+import { resolveBackupPath, resolveFileMode, resolveWriteTarget } from './setup-write-target';
 
 const defaultFs: SetupFs = {
   mkdir: async (targetPath, options) => {

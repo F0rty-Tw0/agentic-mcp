@@ -1,11 +1,11 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { describe, expect, it } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import { handleHelp } from '../../simple-tools';
 import type { AskToolArgs } from '../common';
 import { createFakeCopilotContext, isStringArray, uniqueCopilotSessionId } from '../test/utils/fake-copilot.spec.util';
 import { readFirstText } from '../test/utils/text-content.spec.util';
+import { handleAsk } from './ask.handler';
 
 type SessionArgv = {
   readonly first: string[];

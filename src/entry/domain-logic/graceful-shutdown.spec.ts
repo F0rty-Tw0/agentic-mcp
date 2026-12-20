@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { registerGracefulShutdown } from './graceful-shutdown';
 import { defaultChildGroupRegistry } from '../../shared';
 import { SHUTDOWN_CLOSE_TIMEOUT_MS } from '../common';
+import { registerGracefulShutdown } from './graceful-shutdown';
 
 type SignalHandler = () => unknown | Promise<void>;
 
@@ -93,7 +93,7 @@ describe('registerGracefulShutdown', () => {
     let sigtermHandler: () => unknown | Promise<void> = () => undefined;
 
     vi.spyOn(process, 'on').mockImplementation((event: string | symbol, handler: (...args: unknown[]) => void) => {
-      if (event === 'SIGTERM') sigtermHandler = handler as () => void;
+      if (event === 'SIGTERM') sigtermHandler = handler;
 
       return process;
     });
@@ -113,7 +113,7 @@ describe('registerGracefulShutdown', () => {
     let sigintHandler: () => unknown | Promise<void> = () => undefined;
 
     vi.spyOn(process, 'on').mockImplementation((event: string | symbol, handler: (...args: unknown[]) => void) => {
-      if (event === 'SIGINT') sigintHandler = handler as () => void;
+      if (event === 'SIGINT') sigintHandler = handler;
 
       return process;
     });

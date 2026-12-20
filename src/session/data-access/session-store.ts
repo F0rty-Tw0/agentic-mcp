@@ -1,8 +1,8 @@
 import { DEFAULT_MAX_CONTEXT_BYTES, DEFAULT_MAX_CONTEXT_TURNS, MAX_SESSIONS, SESSION_TTL_MS } from '../common';
 import type { SessionRecord, SessionTurn } from '../common';
-import { recordNativeSessionId, turnOffNativeStart } from './session-native-start';
 import type { SessionStoreEntry } from '../common/session-store.type';
 import { capTurnsByBytes, cloneRecord, formatTurns, toSessionKey } from '../utils/session-store.util';
+import { recordNativeSessionId, turnOffNativeStart } from './session-native-start';
 
 type ContextBudget = {
   readonly maxContextTurns?: number;

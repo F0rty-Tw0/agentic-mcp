@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createStreamNotifier } from './stream-notifier.builder';
 import type { ProgressContext } from '../../shared';
 import { HEARTBEAT_IDLE_INTERVAL_MS } from '../common';
 import type { StreamNotifier } from '../common';
-import { emitDone, emitError, emitSystemEvent, flushPendingChunks, queueChunk } from './notifier-runtime';
 import { createNoopStreamNotifier, isStreamEnabled, resolveProgressToken } from '../utils/notifier.helpers';
+import { emitDone, emitError, emitSystemEvent, flushPendingChunks, queueChunk } from './notifier-runtime';
+import { createStreamNotifier } from './stream-notifier.builder';
 
 vi.mock('./notifier-runtime');
 vi.mock('../utils/notifier.helpers');

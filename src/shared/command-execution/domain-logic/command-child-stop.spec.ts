@@ -3,10 +3,10 @@ import { PassThrough } from 'node:stream';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setupChildStop } from './command-child-stop';
-import { killProcess } from './platform';
 import type { StoppableChild } from '../common';
 import { STDIO_RELEASE_GRACE_MS } from '../common';
+import { setupChildStop } from './command-child-stop';
+import { killProcess } from './platform';
 
 vi.mock('./platform', () => {
   const killProcessMock = vi.fn().mockResolvedValue(true);

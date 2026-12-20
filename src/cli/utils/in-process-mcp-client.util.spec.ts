@@ -2,8 +2,8 @@ import type { CallToolResult, Progress } from '@modelcontextprotocol/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { callCliTool } from './in-process-mcp-client.util';
 import type { ConfigPathOptions } from '../../shared';
+import { callCliTool } from './in-process-mcp-client.util';
 
 type MockInputSchema = {
   readonly properties?: Readonly<Record<string, unknown>>;

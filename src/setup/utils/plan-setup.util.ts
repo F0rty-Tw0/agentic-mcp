@@ -1,10 +1,10 @@
 import path from 'node:path';
 
+import { CLIENT_TARGETS } from '../common';
+import type { ClientTarget, SetupMergeStatus, SetupPlan, SetupPlanInput } from '../common';
 import { buildClientConfig } from './build-client-config.util';
 import { buildPlanWarnings } from './plan-warnings.util';
 import { describeClientToolTimeout } from './resolve-client-tool-timeout.util';
-import { CLIENT_TARGETS } from '../common';
-import type { ClientTarget, SetupMergeStatus, SetupPlan, SetupPlanInput } from '../common';
 
 const BLOCKING_MERGE_STATUSES: SetupMergeStatus[] = ['invalid-json', 'invalid-toml', 'rewrite-unsafe', 'unmergeable'];
 

@@ -2,8 +2,8 @@ import process from 'node:process';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getProviderMetrics, recordCall } from './provider-metrics-store';
 import type { ProviderCallRecord, ProviderMetricsFile, ProviderMetricsSummary } from '../common';
+import { getProviderMetrics, recordCall } from './provider-metrics-store';
 
 type AppendProviderCallRecord = (record: ProviderCallRecord) => Promise<void>;
 type LoadProviderMetricsFile = () => Promise<ProviderMetricsFile>;

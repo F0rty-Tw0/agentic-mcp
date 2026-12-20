@@ -3,11 +3,11 @@ import type { ChildProcess } from 'node:child_process';
 import crossSpawn from 'cross-spawn';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeCommand } from './command-executor';
-import { killProcess } from './platform';
 import type { ExecutionTimeoutCause } from '../common';
 import { TEST_EXECUTE_COMMAND_OPTIONS_STUB } from '../test/stubs/execute-command-options.stub';
 import { createControllableChild } from '../test/utils/controllable-child.spec.util';
+import { executeCommand } from './command-executor';
+import { killProcess } from './platform';
 
 vi.mock('cross-spawn', () => {
   const mockedModule = { default: vi.fn() };

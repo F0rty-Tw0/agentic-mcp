@@ -11,9 +11,9 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import { readFirstText } from '../test/utils/text-content.spec.util';
+import { handleAsk } from './ask.handler';
 
 const MODEL_FALLBACK_SCRIPT = `
   const args = process.argv.slice(2);

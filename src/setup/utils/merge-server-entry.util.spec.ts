@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { findRemoteTransportKey, mergeAgenticServerEntry } from './merge-server-entry.util';
 import type { ClientTarget, McpServerEntry, TimeoutKeyRule } from '../common';
+import { findRemoteTransportKey, mergeAgenticServerEntry } from './merge-server-entry.util';
 
 const TIMEOUT_RULE: TimeoutKeyRule = { key: 'timeout' };
 

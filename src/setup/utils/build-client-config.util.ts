@@ -1,6 +1,6 @@
+import type { ClientConfigMergeResult, ClientTarget, McpServerEntry } from '../common';
 import { buildMergedClientConfig } from './merge-client-config.util';
 import { buildMergedTomlClientConfig } from './merge-toml-client-config.util';
-import type { ClientConfigMergeResult, ClientTarget, McpServerEntry } from '../common';
 
 type BuildClientConfigInput = {
   readonly existingConfigText?: string;

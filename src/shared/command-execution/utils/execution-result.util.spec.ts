@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { resolveTimeoutCause } from './execution-result.util';
 import type { ExecutionTimeoutCause } from '../common';
+import { resolveTimeoutCause } from './execution-result.util';
 
 describe('FEATURE: resolveTimeoutCause', () => {
   describe('GIVEN the wall-clock and idle timers both fired', () => {

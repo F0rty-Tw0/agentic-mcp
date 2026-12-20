@@ -2,9 +2,9 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { stringify } from 'smol-toml';
 
+import type { ClientConfigMergeResult, ClientTarget, McpServerEntry, TomlRecord, TomlRewriteCause } from '../common';
 import { buildRemoteTransportReason, findRemoteTransportKey, mergeAgenticServerEntry } from './merge-server-entry.util';
 import { parsesTo, tryParseToml } from './parse-toml.util';
-import type { ClientConfigMergeResult, ClientTarget, McpServerEntry, TomlRecord, TomlRewriteCause } from '../common';
 
 type MergeTomlClientConfigInput = {
   readonly existingConfigText?: string;

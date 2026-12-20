@@ -1,7 +1,6 @@
 import type { CallToolResult, ServerNotification, TextContent } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleReview } from './review.handler';
 import type { ExecutionResult } from '../../shared';
 import { executeCommand } from '../../shared';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
@@ -9,6 +8,7 @@ import type { ReviewToolArgs } from '../common';
 import { ASK_DEFAULT_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
 import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
+import { handleReview } from './review.handler';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = { buildReviewArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB) };

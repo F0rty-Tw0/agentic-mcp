@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildCommandFailure, buildExecutionEnv, resolveModelFallback, resolveModelHint } from './ask-command';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared';
 import { CommandExecutionError } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
 import type { AskToolArgs } from '../common';
+import { buildCommandFailure, buildExecutionEnv, resolveModelFallback, resolveModelHint } from './ask-command';
 
 const mocks = vi.hoisted(() => {
   const result = {

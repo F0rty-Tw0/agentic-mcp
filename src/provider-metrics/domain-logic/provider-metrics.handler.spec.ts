@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildProviderMetricsToolDefinition, handleProviderMetrics } from './provider-metrics.handler';
 import { getProviderMetrics } from '../data-access/provider-metrics-store';
+import { buildProviderMetricsToolDefinition, handleProviderMetrics } from './provider-metrics.handler';
 
 vi.mock('../data-access/provider-metrics-store', () => {
   const mockedModule = {

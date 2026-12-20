@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { CommandExecutionError, QueueTimeoutError } from './command-execution.error';
 import type { ExecutionTimeoutCause } from '../command-executor.type';
 import { MAX_ERROR_STDERR_BYTES } from '../execution-limits.const';
+import { CommandExecutionError, QueueTimeoutError } from './command-execution.error';
 
 describe('CommandExecutionError.toMcpResponse', () => {
   it('GIVEN error with message only WHEN toMcpResponse called THEN returns isError response with message', () => {

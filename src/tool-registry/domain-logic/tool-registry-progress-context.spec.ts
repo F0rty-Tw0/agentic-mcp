@@ -2,11 +2,11 @@ import type { CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { registerAllTools } from './tool-registry';
 import { handleAsk } from '../../ask/domain-logic/ask.handler';
 import { handleAskAll } from '../../ask-all/domain-logic/ask-all.handler';
 import { TOOL_REGISTRY_SUCCESS_CALL_TOOL_RESULT_STUB } from '../test/stubs/tool-registry.stub';
 import { makeExpectedProgressContext, makeProvider, makeToolRequestContext } from '../test/utils/tool-registry.spec.util';
+import { registerAllTools } from './tool-registry';
 
 vi.mock('../../ask/domain-logic/ask.handler', () => {
   const mockedModule = { handleAsk: vi.fn() };

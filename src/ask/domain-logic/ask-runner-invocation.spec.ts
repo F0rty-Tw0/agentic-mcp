@@ -1,11 +1,11 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runAskInvocation } from './ask-runner';
 import type { ExecutionResult } from '../../shared/command-execution/common';
 import type { StreamNotifier } from '../../streaming/common';
 import type { AskExecution, AskToolArgs } from '../common';
 import { ASK_RESOLVED_PROVIDER_ENTRY_STUB } from '../test/stubs/ask-resolved-provider-entry.stub';
+import { runAskInvocation } from './ask-runner';
 
 type FailedRunInput = {
   readonly streamNotifier: StreamNotifier;

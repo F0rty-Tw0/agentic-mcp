@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSetupPlan } from './plan-setup.util';
 import type { McpServerEntry, SetupPlan, SetupPlanInput, SupportedClient } from '../common';
+import { buildSetupPlan } from './plan-setup.util';
 
 type AgenticEntry = Readonly<Record<string, unknown>>;
 

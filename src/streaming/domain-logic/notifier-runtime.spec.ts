@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { emitDone, emitError, emitSystemEvent, queueChunk } from './notifier-runtime';
 import type { ProgressContext, ProgressToken } from '../../shared';
 import type { AskStreamDiagnostics, NotifierState } from '../common';
 import { STREAM_COALESCE_WINDOW_MS } from '../common';
 import { ASK_STREAM_DIAGNOSTICS_STUB, NOTIFIER_STATE_STUB } from '../test/stubs/streaming.stub';
 import { buildStreamDiagnostics, splitChunkByBytes, withEventEnvelope } from '../utils/notifier.helpers';
+import { emitDone, emitError, emitSystemEvent, queueChunk } from './notifier-runtime';
 
 vi.mock('../utils/notifier.helpers');
 

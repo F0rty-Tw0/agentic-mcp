@@ -14,8 +14,8 @@ import type { JSONRPCMessage, RequestId } from '@modelcontextprotocol/client';
 import type { McpServer } from '@modelcontextprotocol/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { createServer } from './create-server';
 import type { ProviderConfig, ProvidersFile } from '../../shared/provider/common';
+import { createServer } from './create-server';
 
 type SpawnLogEntry = {
   readonly name: string;

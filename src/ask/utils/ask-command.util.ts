@@ -1,4 +1,3 @@
-import { createResultEnvelopeDetector } from './complete-result.util';
 import {
   DEFAULT_MCP_TOOL_TIMEOUT_MS,
   ValidationError,
@@ -13,6 +12,7 @@ import type { ExecuteCommandOptions, ResultCompleteDetector } from '../../shared
 import type { OutputFormat } from '../../shared/mcp-protocol/common';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskToolArgs } from '../common';
+import { createResultEnvelopeDetector } from './complete-result.util';
 
 type BuildCommandOptionsInput = {
   readonly context: ResolvedProviderEntry;

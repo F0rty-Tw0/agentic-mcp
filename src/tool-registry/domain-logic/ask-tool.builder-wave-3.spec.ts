@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildAskToolDefinition } from './ask-tool.builder';
 import type { ProviderConfig } from '../../shared';
+import { buildAskToolDefinition } from './ask-tool.builder';
 
 type AskToolFlags = Readonly<Record<string, unknown>>;
 

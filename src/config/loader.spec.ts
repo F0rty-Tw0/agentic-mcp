@@ -5,8 +5,8 @@ import process from 'node:process';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { loadConfig, warnDangerousFlags } from './loader';
 import type { CommandDef, FlagValue, ProviderConfig, ProvidersFile } from '../shared';
+import { loadConfig, warnDangerousFlags } from './loader';
 
 const tempDirs: string[] = [];
 

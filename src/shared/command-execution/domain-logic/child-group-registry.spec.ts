@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createChildGroupRegistry } from './child-group-registry';
 import { CHILD_GROUP_KILL_GRACE_MS } from '../common';
+import { createChildGroupRegistry } from './child-group-registry';
 
 const throwEsrch = (): never => {
   throw new Error('ESRCH');

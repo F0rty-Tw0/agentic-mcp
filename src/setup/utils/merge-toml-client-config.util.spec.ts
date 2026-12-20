@@ -1,9 +1,9 @@
 import { parse } from 'smol-toml';
 import { describe, expect, it } from 'vitest';
 
-import { buildMergedTomlClientConfig } from './merge-toml-client-config.util';
 import { CLIENT_TARGETS } from '../common';
 import type { ClientConfigMergeResult, CodexServerEntry } from '../common';
+import { buildMergedTomlClientConfig } from './merge-toml-client-config.util';
 
 const CODEX_ENTRY: CodexServerEntry = {
   command: 'npx',

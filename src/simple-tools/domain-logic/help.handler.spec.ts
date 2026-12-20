@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleHelp } from './help.handler';
 import type { McpPlainTextContent, ResolvedProviderEntry } from '../../shared';
 import { DEFAULT_MCP_TOOL_TIMEOUT_MS, buildMinimalEnv, executeCommand, stripAnsi } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
@@ -10,6 +9,7 @@ import {
   SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB
 } from '../test/stubs/simple-tools.stub';
 import { createSimpleToolsContext } from '../test/utils/simple-tools-context.spec.util';
+import { handleHelp } from './help.handler';
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const mockedModule = {
@@ -84,7 +84,7 @@ describe('handleHelp', () => {
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
-        // eslint-disable-next-line @typescript-eslint/naming-convention
+         
         MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });
@@ -101,7 +101,7 @@ describe('handleHelp', () => {
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
-        // eslint-disable-next-line @typescript-eslint/naming-convention
+         
         MCP_TOOL_TIMEOUT: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });

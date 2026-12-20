@@ -2,7 +2,6 @@ import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { runConfiguredSetup } from './setup-cli-runner.util';
 import type { SetupPlan, SkillInstallResult } from '../common';
 import { DEFAULT_CLAUDE_PATH, DEFAULT_SKILL_PATH, TEST_PROVIDERS } from '../test/common/setup.const';
 import type { ConfiguredJsonOutput } from '../test/common/setup.type';
@@ -13,6 +12,7 @@ import {
   createSetupPlan,
   readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
+import { runConfiguredSetup } from './setup-cli-runner.util';
 
 const FIRST_PROOF_COMMAND = 'npx agentic-mcp prove claude';
 

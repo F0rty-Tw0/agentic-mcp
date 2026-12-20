@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createServer } from './create-server';
 import type { ProvidersFile } from '../../shared';
 import type { AsyncViFn, SyncViFn } from '../../shared/command-execution/test/common/vi-fn.type';
 import { NO_PROVIDERS_WARNING } from '../common';
+import { createServer } from './create-server';
 
 type LoadConfigOptions = { readonly configPath?: string };
 

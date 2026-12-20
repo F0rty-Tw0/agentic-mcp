@@ -1,7 +1,7 @@
-import { buildAskInputSchema } from './ask-tool-input.builder';
 import { getAskCommand } from '../../ask/utils';
 import type { ToolDefinition } from '../../shared/mcp-protocol/common';
 import type { ProviderConfig } from '../../shared/provider/common';
+import { buildAskInputSchema } from './ask-tool-input.builder';
 
 export const buildAskToolDefinition = (providerName: string, config: ProviderConfig): ToolDefinition => {
   const askCmd = getAskCommand(config);

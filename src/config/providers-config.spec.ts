@@ -72,7 +72,7 @@ const getRequiredAskFlags = (provider: Providers[string]): NonNullable<Providers
 
   if (flags == null) throw new Error(`Expected provider "${provider.command}" to declare ask flags`);
 
-  const askFlags = flags as NonNullable<Providers[string]['commands']['ask']['flags']>;
+  const askFlags = flags;
 
   return askFlags;
 };

@@ -2,9 +2,9 @@ import process from 'node:process';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { entry } from './entry';
 import type { ProveCliInput } from '../../prove/common';
 import type { ConfigPathOptions } from '../../shared';
+import { entry } from './entry';
 
 type MockServer = {
   readonly name: string;

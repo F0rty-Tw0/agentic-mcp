@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildMovedConfigWarnings } from './moved-config-warnings.util';
 import type { McpServerEntry, SetupEnv, SetupPlanInput } from '../common';
+import { buildMovedConfigWarnings } from './moved-config-warnings.util';
 
 const OPENCODE_PATH = '/home/dev/.config/opencode/opencode.json';
 

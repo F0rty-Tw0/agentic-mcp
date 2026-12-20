@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildArgArray } from './arg.builder';
 import type { ProviderConfig } from '../../shared';
 import { createCliArgsConfig as createConfig } from '../test/utils/cli-args-config.spec.util';
+import { buildArgArray } from './arg.builder';
 
 describe('buildArgArray wave 3 provider patterns', () => {
   describe('wave 3a', () => {

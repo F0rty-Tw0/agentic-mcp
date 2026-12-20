@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { ProgressNotification } from '../common';
+import { handleAsk } from './ask.handler';
 
 type StreamEvent = Readonly<Record<string, unknown>>;
 

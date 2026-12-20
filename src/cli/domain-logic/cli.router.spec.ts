@@ -2,9 +2,9 @@ import type { CallToolResult } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { runCli } from './cli.router';
 import { ASK_STREAM_EVENT_SCHEMA } from '../../streaming/common';
 import type { CallCliToolInput, CliSubcommand } from '../common';
+import { runCli } from './cli.router';
 
 type WriteAskAllReportInput = {
   readonly reportPath: string;
@@ -252,7 +252,7 @@ describe('runCli', () => {
   });
 
   it('GIVEN an unknown command WHEN run THEN it writes an error to stderr and sets exitCode to 1', async () => {
-    await runCli('unknown_cmd' as CliSubcommand, []);
+    await runCli('unknown_cmd', []);
 
     expect(mocks.callCliTool).not.toHaveBeenCalled();
     expect(stderrSpy).toHaveBeenCalledWith('Unknown command: unknown_cmd\n');

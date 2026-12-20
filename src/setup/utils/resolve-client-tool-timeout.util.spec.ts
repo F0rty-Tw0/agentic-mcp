@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ClientToolTimeout } from '../common';
 import {
   buildDefaultClientToolTimeout,
   describeClientToolTimeout,
   resolveClientToolTimeout
 } from './resolve-client-tool-timeout.util';
-import type { ClientToolTimeout } from '../common';
 
 const PROVIDER_TIMEOUTS = { enabled: true, timeout: 3_600_000, queueTimeoutMs: 600_000 };
 

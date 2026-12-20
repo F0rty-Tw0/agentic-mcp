@@ -2,8 +2,8 @@ import process from 'node:process';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { runProve } from './prove-cli';
 import type { DetectedProvider } from '../../setup/common';
+import { runProve } from './prove-cli';
 
 const DEFAULT_PROVE_PROMPT = 'Reply with OK and your provider name.';
 

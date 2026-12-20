@@ -2,11 +2,11 @@ import type { CallToolResult } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { registerAllTools } from './tool-registry';
 import { handleReview } from '../../ask/domain-logic/review.handler';
 import type { ProviderConfig, ResolvedProvider, ResolvedProviderEntry } from '../../shared';
 import { ValidationError } from '../../shared';
 import { makeExpectedProgressContext, makeToolRequestContext } from '../test/utils/tool-registry.spec.util';
+import { registerAllTools } from './tool-registry';
 
 vi.mock('../../ask/domain-logic/review.handler', () => {
   const mockedModule = { handleReview: vi.fn() };

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildClientConfig } from './build-client-config.util';
 import { CLIENT_TARGETS } from '../common';
 import type { CodexServerEntry, StdioServerEntry } from '../common';
+import { buildClientConfig } from './build-client-config.util';
 
 const GEMINI_ENTRY: StdioServerEntry = { command: 'npx', args: ['-y', 'agentic-mcp'], timeout: 4_260_000 };
 

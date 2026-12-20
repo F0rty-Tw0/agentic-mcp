@@ -3,7 +3,6 @@ import fs from 'node:fs/promises';
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskedTurn } from '../test/common/fake-copilot.type';
 import {
@@ -14,6 +13,7 @@ import {
   readPromptArg,
   uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
+import { handleAsk } from './ask.handler';
 
 type StartTurns = {
   readonly firstTurn: AskedTurn;

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MAX_RESULT_TEXT_LENGTH } from '../common';
 import {
   createBackgroundJob,
   getBackgroundJob,
@@ -8,7 +9,6 @@ import {
   setBackgroundJobFailed,
   setBackgroundJobRunning
 } from './job-store';
-import { MAX_RESULT_TEXT_LENGTH } from '../common';
 
 describe('background-job-store', () => {
   beforeEach(() => {

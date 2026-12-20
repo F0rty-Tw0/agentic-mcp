@@ -1,12 +1,12 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleAskAll } from './ask-all.handler';
 import { handleAsk } from '../../ask/domain-logic/ask.handler';
 import type { ResolvedProviderEntry } from '../../shared';
 import { createSemaphore } from '../../shared';
 import type { AskAllToolArgs } from '../common';
 import { makeProvider, makeSuccessResult, parseResult } from '../test/utils/ask-all-handler.spec.util';
+import { handleAskAll } from './ask-all.handler';
 
 vi.mock('../../ask/domain-logic/ask.handler', () => {
   const result = { handleAsk: vi.fn() };

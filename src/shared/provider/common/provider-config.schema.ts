@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { MAX_TIMER_DELAY_MS } from './provider-timeout.const';
 import type { OutputFormat } from '../../mcp-protocol/common';
+import { MAX_TIMER_DELAY_MS } from './provider-timeout.const';
 
 const PROVIDER_NAME_REGEX = /^[a-z][a-z0-9-]{0,31}$/;
 const RESERVED_PROVIDER_NAMES: string[] = ['providers'];

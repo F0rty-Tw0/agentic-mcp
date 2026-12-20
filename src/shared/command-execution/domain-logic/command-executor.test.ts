@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { executeCommand } from './command-executor';
 import type { ExecuteCommandOptions, ExecutionResult, ExecutionTimeoutCause } from '../common';
+import { executeCommand } from './command-executor';
 
 const LARGE_STDIN_BYTES = 4 * 1024 * 1024;
 
