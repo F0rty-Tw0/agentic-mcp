@@ -11,7 +11,7 @@
 - **No `import type * as` namespace imports** — import the specific types directly. If a type is reused across files in one top-level module, move it into that module's `common/` folder and import it from there. Do not reach for `typeof import('./foo')` or module-wide type namespaces when a direct type import would tell the truth.
 - **`catch (error: unknown)`** — never `any`, never bare `Error`.
 - **`toStrictEqual` over `toEqual`** — always. Use `toBe` for primitives.
-- **No `eslint-disable` comments** — fix the code instead. Refactor to reduce complexity, extract helpers, restructure loops.
+- **No `eslint-disable` comments** — fix the code instead. Refactor to reduce complexity, extract helpers, restructure loops. If the code cannot meet a rule, disable that one line and give the reason after `--` (lint-suite rejects a disable comment without one).
 - **No JSDoc, no block comments (`/* */`), no commented-out code.**
 - **camelCase for local variables** — never `snake_case`. Map to snake_case keys only at the object-literal boundary: `{ working_directory: workingDirectory }`.
 
@@ -49,6 +49,7 @@
 - Factory functions for test data: `create*`/`build*`/`make*` with `overrides: Partial<T> = {}`.
 - **Complete stubs** — test stubs must include ALL required properties of the type they represent. Never pass partial objects where full types are expected; use factory functions with defaults for every field.
 - **No `expect` inside conditionals** — never put `expect()` inside `if`, `try/catch`, or ternary. Use `.catch()` chains or restructure assertions to be unconditional.
+- **No `if` in tests** — replace a guard such as `if (!x) return;` with `assert(x, 'reason')` from `vitest`, which also narrows the type. Use `assert(x, 'reason')` before `expect(x.y)` instead of `expect(x?.y)`.
 - **Use `vi.restoreAllMocks()`** — in `afterEach`, prefer `vi.restoreAllMocks()` over calling `.mockRestore()` on individual spies (avoids unsafe `any` access).
 - **Complexity max 3 in tests** — the linter enforces a lower complexity threshold in test files. Extract helper functions (`pollOnce`, `isAvailable`, etc.) to keep each test callback under the limit.
 

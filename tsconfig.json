@@ -25,6 +25,6 @@
     "skipLibCheck": true,
     "libReplacement": false
   },
-  "include": ["src"],
+  "include": ["src", "*.config.ts"],
   "exclude": ["node_modules", "dist"]
 }

@@ -13,12 +13,11 @@ catalogs:
     '@vitest/coverage-v8': ^5.0.5
     tsx: ^4.23.15
     typescript: ^7.0.2
-    eslint: 10.13.0
-    eslint-config-prettier: 10.1.8
-    lint-suite: 3.0.2
+    eslint: 10.17.0
+    lint-suite: 4.0.0
     vitest: ^5.0.5
     esbuild: ^0.28.2
-    prettier: ^3.9.10
+    prettier: ^3.10.3
     release-it: ^21.1.1
   runtime:
     '@modelcontextprotocol/client': ^2.4.0
@@ -27,3 +26,32 @@ catalogs:
     smol-toml: ^1.9.1
     which: ^7.0.0
     zod: ^4.3.6
+
+minimumReleaseAgeExclude:
+  - '@lint-suite/eslint-arrow-fits-line@2.0.0'
+  - '@lint-suite/eslint-bem-class-pattern@1.0.0'
+  - '@lint-suite/eslint-chain-fits-line@2.0.0'
+  - '@lint-suite/eslint-chain-receiver-name@2.0.0'
+  - '@lint-suite/eslint-explicit-accessibility@2.0.0'
+  - '@lint-suite/eslint-max-condition-operands@2.0.0'
+  - '@lint-suite/eslint-modular-boundaries@2.0.0'
+  - '@lint-suite/eslint-no-call-in-condition@2.0.0'
+  - '@lint-suite/eslint-no-grouped-condition@2.0.0'
+  - '@lint-suite/eslint-no-inline-object-types@2.0.0'
+  - '@lint-suite/eslint-no-inline-return-object@2.0.0'
+  - '@lint-suite/eslint-no-modifier-without-base@1.0.0'
+  - '@lint-suite/eslint-no-nested-object-value@2.0.0'
+  - '@lint-suite/eslint-no-spread-expression@2.0.0'
+  - '@lint-suite/eslint-no-unstyled-classes@2.0.0'
+  - '@lint-suite/eslint-no-unused-angular-fields@2.0.0'
+  - '@lint-suite/eslint-no-unused-exports@2.0.0'
+  - '@lint-suite/eslint-no-weak-optional-expect@1.0.0'
+  - '@lint-suite/eslint-one-line-guard@2.0.0'
+  - '@lint-suite/eslint-readonly-type-properties@2.0.0'
+  - '@lint-suite/eslint-ternary-branch-shape@2.0.0'
+  - '@lint-suite/eslint-test-file-shape@2.0.0'
+  - '@lint-suite/eslint-type-placement@2.0.0'
+  - '@lint-suite/eslint-util-purity@2.0.0'
+  - '@lint-suite/stylelint-bem-pattern@1.0.0'
+  - '@lint-suite/stylelint-no-unused-classes@3.0.0'
+  - lint-suite@4.0.0
