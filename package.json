@@ -53,7 +53,6 @@
   },
   "devDependencies": {
     "@release-it/keep-a-changelog": "catalog:dev",
-    "@types/cross-spawn": "catalog:dev",
     "@types/node": "catalog:dev",
     "@vitest/coverage-v8": "catalog:dev",
     "esbuild": "catalog:dev",
