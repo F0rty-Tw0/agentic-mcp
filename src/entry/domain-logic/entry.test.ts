@@ -18,6 +18,7 @@ const execFileAsync = promisify(execFile);
 
 const BINARY_PATH = 'dist/index.js';
 const TIMEOUT_MS = 10_000;
+const BINARY_MISSING_NOTE = `${BINARY_PATH} is missing, run "pnpm run build" first`;
 
 let binaryExists = false;
 
@@ -31,8 +32,8 @@ beforeAll(async () => {
 });
 
 describe('integration: CLI entry point binary', () => {
-  it('GIVEN the binary is not built WHEN tests run THEN skip gracefully', () => {
-    if (binaryExists) return;
+  it('GIVEN the binary is not built WHEN tests run THEN skip gracefully', ({ skip }) => {
+    skip(binaryExists, 'the binary is built');
 
     console.warn(`Binary not found at ${BINARY_PATH}. Run "pnpm run build" first.`);
     expect(binaryExists).toBe(false);
@@ -40,8 +41,8 @@ describe('integration: CLI entry point binary', () => {
 
   it(
     'GIVEN the --version flag WHEN the binary is spawned THEN stdout contains a semver-like version and exit code is 0',
-    async () => {
-      if (!binaryExists) return;
+    async ({ skip }) => {
+      skip(!binaryExists, BINARY_MISSING_NOTE);
 
       const result = await execFileAsync(process.execPath, [BINARY_PATH, '--version']);
       const stdout = result.stdout.trim();
@@ -53,8 +54,8 @@ describe('integration: CLI entry point binary', () => {
 
   it(
     'GIVEN the --help flag WHEN the binary is spawned THEN stdout contains usage information and exit code is 0',
-    async () => {
-      if (!binaryExists) return;
+    async ({ skip }) => {
+      skip(!binaryExists, BINARY_MISSING_NOTE);
 
       const result = await execFileAsync(process.execPath, [BINARY_PATH, '--help']);
       const stdout = result.stdout;
@@ -67,8 +68,8 @@ describe('integration: CLI entry point binary', () => {
 
   it(
     'GIVEN an invalid --config path WHEN the binary is spawned THEN it exits with non-zero code and stderr has an error',
-    async () => {
-      if (!binaryExists) return;
+    async ({ skip }) => {
+      skip(!binaryExists, BINARY_MISSING_NOTE);
 
       const execution = execFileAsync(process.execPath, [BINARY_PATH, '--config', '/nonexistent/path.json']);
       const error: unknown = await execution.catch((err: unknown) => err);

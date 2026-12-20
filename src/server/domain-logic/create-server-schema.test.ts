@@ -15,6 +15,8 @@ import { createServer } from './create-server';
 
 type InputSchemaWithProperties = { readonly properties?: Record<string, unknown> };
 
+const NO_PROVIDER_NOTE = 'no provider CLI is installed (e.g. CI)';
+
 let server: McpServer;
 let client: Client;
 
@@ -49,12 +51,14 @@ describe('integration: ask tool input schema', () => {
     }
   });
 
-  it('GIVEN registered tools WHEN filtering to ask_* (excluding ask_all) THEN every ask tool has standard optional fields', async () => {
+  it('GIVEN registered tools WHEN filtering to ask_* (excluding ask_all) THEN every ask tool has standard optional fields', async ({
+    skip
+  }) => {
     const { tools } = await client.listTools();
 
     const askTools = tools.filter((tool) => tool.name.startsWith('ask_') && tool.name !== 'ask_all');
 
-    if (!askTools.length) return; // No provider CLIs available (e.g. CI)
+    skip(askTools.length === 0, NO_PROVIDER_NOTE);
 
     const alwaysPresentFields = ['stream_live', 'mode', 'action', 'job_id'] as const;
 
@@ -82,13 +86,13 @@ describe('integration: tool descriptions', () => {
 });
 
 describe('integration: provider tool completeness', () => {
-  it('GIVEN registered tools WHEN checking per-provider ask tools THEN ping and help also exist', async () => {
+  it('GIVEN registered tools WHEN checking per-provider ask tools THEN ping and help also exist', async ({ skip }) => {
     const { tools } = await client.listTools();
 
     const toolNames = new Set(tools.map((tool) => tool.name));
     const providerAskTools = tools.filter((tool) => tool.name.startsWith('ask_') && tool.name !== 'ask_all');
 
-    if (!providerAskTools.length) return; // No provider CLIs available (e.g. CI)
+    skip(providerAskTools.length === 0, NO_PROVIDER_NOTE);
 
     for (const tool of providerAskTools) {
       const providerName = tool.name.replace('ask_', '');
