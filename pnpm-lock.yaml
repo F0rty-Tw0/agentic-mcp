@@ -199,8 +199,8 @@ catalogs:
       specifier: 10.17.0
       version: 10.17.0
     lint-suite:
-      specifier: 4.0.0
-      version: 4.0.0
+      specifier: 4.0.1
+      version: 4.0.1
     prettier:
       specifier: ^3.10.3
       version: 3.10.3
@@ -278,7 +278,7 @@ importers:
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       lint-suite:
         specifier: catalog:dev
-        version: 4.0.0(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(jiti@2.7.0)(prettier@3.10.3)(stylelint-order@9.0.0(stylelint@18.2.0))(supports-color@7.2.0)(vitest@5.1.2)
+        version: 4.0.1(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(jiti@2.7.0)(prettier@3.10.3)(supports-color@7.2.0)(vitest@5.1.2)
       prettier:
         specifier: catalog:dev
         version: 3.10.3
@@ -823,133 +823,133 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@lint-suite/eslint-arrow-fits-line@2.0.0':
-    resolution: {integrity: sha512-JhpTv6wuS3YSGQJPf1noQzeEX+TZhqNwkvt+z9SI8CIH4vLZp5RbxCkFmBmeAK8bZjWlSR80b/CnPHNQFmrL1A==}
+  '@lint-suite/eslint-arrow-fits-line@2.0.1':
+    resolution: {integrity: sha512-qef/uQYN23ovwJO7JJwayI13hGYXJdPZwmGiKI9Jp+1gV7ISivYjBUDl6erbSS6gwxyXDQ763CCxQjQnt8jZEA==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-bem-class-pattern@1.0.0':
-    resolution: {integrity: sha512-2FpcFo5+iwEbAU3KE/vHzua6HrKsigCnAyxgK447j8mi+2ye5md4yYzzXZP16zw03OtDvqDUuoAyso11Aa+6eg==}
+  '@lint-suite/eslint-bem-class-pattern@1.0.1':
+    resolution: {integrity: sha512-TBrGzQSIBvR7ST3TXfXBCsCMVK60KqSwGkJi3LDt714fj83UcvGugNb7mRxBiZtzJtxgt0B+y07kwmmteU+Fgw==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-chain-fits-line@2.0.0':
-    resolution: {integrity: sha512-lmR3XNB4ETdhC4Y3y470hGvn4qUOv4LlQikjF69vL+nPHaC2PUPxVGxnD9bXOZIP9iRyxLZNHzk2b2lZgdeC2g==}
+  '@lint-suite/eslint-chain-fits-line@2.0.1':
+    resolution: {integrity: sha512-3xiQi3pQLbBV3KAm20O6rU7PKtweLEbOKHXPUwTmWBlWohLKzQDKnSgBrXbSW3TQUnx+evNN2DlCaXIjOWx3hA==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-chain-receiver-name@2.0.0':
-    resolution: {integrity: sha512-e/PCKwKl8AW15oi7F+DseUWEhi7MZyg0m3hwMjKhEwFMg5i+tCqNy4e2cGg15ktYS3KJurY9lOOF3wQ9VZIqxA==}
+  '@lint-suite/eslint-chain-receiver-name@2.0.1':
+    resolution: {integrity: sha512-qWqbKoGLCMHzrTPkzUWl27tmrYfShjHiC4YH4PaGuSXbH67Sec9iE6fnABAnzJ8N7vftx6ftfuRMaC2NwVXHVA==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-explicit-accessibility@2.0.0':
-    resolution: {integrity: sha512-TKYUmy45yUBXnShR0x4zjrcjq7rj7iKneCP/PMjdlq1TE+pT+uCke3LFsHA4kpEvq5S0D3pJmrF9t5JouY2brw==}
+  '@lint-suite/eslint-explicit-accessibility@2.0.1':
+    resolution: {integrity: sha512-Y6Dzt1K1TumQccK0E+NirhBtawSTf+T50NtN5TsjRlxfUlxbkjsI1JYkAySzBL6O90j8K6ar1yDwxIISAssW3w==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-max-condition-operands@2.0.0':
-    resolution: {integrity: sha512-czk2zqRs+VlNFKh5cXehar4P+wXCbL1PiNHlItcslTNhpaloO5KT9wI4pdr4VRUEwgjVXjjLo676aXux+q/6tg==}
+  '@lint-suite/eslint-max-condition-operands@2.0.1':
+    resolution: {integrity: sha512-ARPH3agYfH/1WwXcrdvB6z+Zq9vx5/80yZ5DeATefUnZXM+cHLjxskzgcuYhTPB7gIHkKqCUgB1YsSbCv+1g0g==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-modular-boundaries@2.0.0':
-    resolution: {integrity: sha512-N0obEKH85VpU0OD6yjr3/uiXmYj2qcA9AnBgQKwOEiQp8J6Uta0SwmmOY2WWbuYmneWh/M0pj39xkYr3j4en+g==}
+  '@lint-suite/eslint-modular-boundaries@2.0.1':
+    resolution: {integrity: sha512-Mg3w4sCFbJiDg7KWhTPc47kS+iiNyTtHpwSXdzGu4N1ugZdRq5kukrQPCFTI+h+/yiAFePCTDOJOkLPFrT8oDg==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-call-in-condition@2.0.0':
-    resolution: {integrity: sha512-vF9V8vzgoG8HU9dWIyY7sFnedsFOQ2Lb74OS+oH3LHa34V6USwPA1bfWqIOtE1X9RTMj8pdy7rOdSJ9hluaLlw==}
+  '@lint-suite/eslint-no-call-in-condition@2.0.1':
+    resolution: {integrity: sha512-Zhdnq4uvYocY36YTZk9/VvPM+zIiCtQpt017FxY5OAHDATSyRUvxQyFwH862h8oukCoJmqyyX8nSC2svIffwWg==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-grouped-condition@2.0.0':
-    resolution: {integrity: sha512-suxTLCVvy+QcQG2CvYYod6L/yNq6Bkyo5nTnUQvsGuNXvU8B8PEDhYY0cA6d4mppb0PluTVxsYk/kUzRhmgWTA==}
+  '@lint-suite/eslint-no-grouped-condition@2.0.1':
+    resolution: {integrity: sha512-lcwgEee7H2oTOiTwCv+00eiYnrxqX6ME0KFHkwE5s5YnaKzk6i+iv2ZSbyiZH063fcp8F1wpou1i0DMEcRQBOQ==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-inline-object-types@2.0.0':
-    resolution: {integrity: sha512-QuePh0bp01gZR8oOfSzA871bBeqUGIBeowGo+YVfuarEsA5zG9A4WIRWwVZidQPHDOAg89BHxX2KqnZLi+sQMw==}
+  '@lint-suite/eslint-no-inline-object-types@2.0.1':
+    resolution: {integrity: sha512-+ONH+3o4OStjYVdukJ7W27mp92F+rXNKDnxSZfejRgfX4nDQzk7Tp+jqi8Oe1CbO9IRAKqxP0nRryt196zr1/g==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-inline-return-object@2.0.0':
-    resolution: {integrity: sha512-tfxL6FGBY2wFqoM5O4Q7ixk16Z6bHQCtT6qXxJeMWxpYBI8Jpg2Ml9GDOBn0UjWZtz1NaWDMz+QHGTX9/gBMVQ==}
+  '@lint-suite/eslint-no-inline-return-object@2.0.1':
+    resolution: {integrity: sha512-VD5xcGuL+WXxUI+oUV0O/iuUGwmCvVlB+dVuU6zGOSxMOvFN05EXOe+y2DWA2FZE+lfGjRDTR1VFjN++XKsygw==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-modifier-without-base@1.0.0':
-    resolution: {integrity: sha512-bBc6SRro3aRAIcahlMQnZyGU6RK5PSvgpNFr4NA52KQV/qiu874LYbnGXV7BTsnp59pFtRih5kSWdWpiEiEJUQ==}
+  '@lint-suite/eslint-no-modifier-without-base@1.0.1':
+    resolution: {integrity: sha512-78WxDXFBHiRNyI75TQMuBJcYnWkDcdOCQKH5wCzzOEDyR2YuOCdURjoj21Txgk5JROIoIRSgLPZjKN54pzwgag==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-nested-object-value@2.0.0':
-    resolution: {integrity: sha512-GEWNQc49SVyyJexDa1CEh2AcTN86lc6bpaWX4hxAc7XtfOugzeZ6sRM/K51J1dWyzD82fjCCOq3pZpckqrPuHg==}
+  '@lint-suite/eslint-no-nested-object-value@2.0.1':
+    resolution: {integrity: sha512-lxn7rlI4Xr3kbMO/3GhqEuWfmZNNcUdjlES9/Khw+AjqfyygA9oA1Uir9ZZG3lch3V3vMJkaEbks6DAF1xm1LA==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-spread-expression@2.0.0':
-    resolution: {integrity: sha512-jMXpxFCKOfITUoieUtkFxG0kHFPrYrL8JE3GEbMhDc/N9olD20/QKjgvLC8XpwUvsqWxGkIWbHt9cDbpxmb6Cw==}
+  '@lint-suite/eslint-no-spread-expression@2.0.1':
+    resolution: {integrity: sha512-B7b0cyaUWE++AWp3nrlvSSu7PPen699zf4i6XzApBUMfWBdeG4/eIlcoLXaFtbNkfZoY1A+HSZ265C909mjX8g==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-unstyled-classes@2.0.0':
-    resolution: {integrity: sha512-FQn1wq3WayMV8H1L8IhNy0WLppZ8ypzOxYIEPEaULPIObRc4IsalrLPYRG1YODalgECmKxtFKxd+qx/wDfn5Ew==}
+  '@lint-suite/eslint-no-unstyled-classes@2.0.1':
+    resolution: {integrity: sha512-ftafwFzGLdrtFZlUhcc5/QjtirTsxZ3HFjjf0MVMtddONq+vdfHlwinaJue0yXg6jIHTD1zxhih6efUiwh87sw==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-unused-angular-fields@2.0.0':
-    resolution: {integrity: sha512-8Tu7Aauv/ccESPiLdun7xczMjUemHQPdw9/WdYxziqeAK04xd3y7vFHDQBkJl0lJ2MHJ0/X1W/w+hvmonVKLsw==}
+  '@lint-suite/eslint-no-unused-angular-fields@2.0.1':
+    resolution: {integrity: sha512-3PF8c0Z+j4XBdf/8PtQt7CZDNwxNWEM3CVeWLxTuA2y0BZuI5zJ+vqcu7vIrHAMBN8UB1T0ZGyE0ozXDYpaLdA==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-unused-exports@2.0.0':
-    resolution: {integrity: sha512-F82WFyt262tSaEoad+SswxzK5vD5OlBFmCNyEvKYKXlGQPZ82+ZjvmnjQcLHvDjvwrKxUfiA2bhXpmnJfIxyqw==}
+  '@lint-suite/eslint-no-unused-exports@2.0.1':
+    resolution: {integrity: sha512-NA5RNJ/ELquz0b/JkIAe03JoSa0IxQdcZ397yA+ECsoo35uc9FlbLYDt+07UMTzdtQKdzgnu+fw6WEWkriu/oQ==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-no-weak-optional-expect@1.0.0':
-    resolution: {integrity: sha512-nBooqmiHwK3HDXeQ3M1f+mSXu/ZAnj8xCBDOOWtQxR2hI0ZPJjXY0cL7RIVb6EjytQGC+KZtk7b5egPWNhTUGg==}
+  '@lint-suite/eslint-no-weak-optional-expect@1.0.1':
+    resolution: {integrity: sha512-L6oLsYqqcdhupQ8MiCP9IjfB9pM3Sk6FDPvVFKHDIrr4x2LJzi5qM9TnCI25B+lT6tJ9K2xojpjIrJSunMpwPg==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-one-line-guard@2.0.0':
-    resolution: {integrity: sha512-RKpL0uz1hOMEL4T9MEROR10KzjbicVfl+jvjjrR4NtS1b6RxADAH0i+1VM0pxFLG/RTQQQ2i/ndEQpyqqke2cg==}
+  '@lint-suite/eslint-one-line-guard@2.0.1':
+    resolution: {integrity: sha512-TO0XvdBqNYTdu7WRlWD4AjqnxxUH/v/SIPIX0NlZdOQwqCFGYS1Tm44+uNHKxx+W40lXoWuY0h476/GWyFlv+w==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-readonly-type-properties@2.0.0':
-    resolution: {integrity: sha512-ccybmuTzsH1dudxsgvbVnHpdeYE8200J/zQh9J7iVPp2yacVqW842LLik8StHVLbxH9zsskr+ZiAcFhBf1/pUQ==}
+  '@lint-suite/eslint-readonly-type-properties@2.0.1':
+    resolution: {integrity: sha512-TjKiz5oi19GMrWuScNFbTZJ8to+N4etU5/IYRNIa7TEEgOQCWXQD8/8KmKw3MiGqQsIWD5F3Ecx8xHXqndiD5A==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-ternary-branch-shape@2.0.0':
-    resolution: {integrity: sha512-LXzwmZOmSTI9SxP7AerBrRA3OWKuAjxNk+wLf0ahEVYdplS+qVsOjyRrMkFD+6QJgSZCUAE7ATLTzKGTwIWPAQ==}
+  '@lint-suite/eslint-ternary-branch-shape@2.0.1':
+    resolution: {integrity: sha512-nsVpbLJzO4LH0GRC+c4uM/Oaqxx9oPbUA3nDNjbWrLfmr6DVWdDqAq60Oz+5+HgtC3uScwMHjfgP4yFXpKlpwA==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-test-file-shape@2.0.0':
-    resolution: {integrity: sha512-seG+zz1J6okIYz6lN5TeQh/ShQEwzr36TZFDwP7vxjiZ/CC2BlQ3OQ/0T6cW5Cuu2PXKKT+PW8a3soJ7CcBRUg==}
+  '@lint-suite/eslint-test-file-shape@2.0.1':
+    resolution: {integrity: sha512-WCT6wjXLP8Js4FOqk6eFnrn9l40/khLTe2yTo2lEXcNBQNXG8hbvY1OGafK33buQWe1bDaIh/7tzB6avwrdSHQ==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-type-placement@2.0.0':
-    resolution: {integrity: sha512-twyJPX5cfBWPlBQPnSN4sR0Ll3ekjD1w5LIEf2QGsf6xHtZkkF2uPzeCTLUWFyZt9FJK2bYSb0Ky5VQuRI3IYQ==}
+  '@lint-suite/eslint-type-placement@2.0.1':
+    resolution: {integrity: sha512-E7mgdbqS+eboGKXOx97cOiLNTSPXFjCPjDKSIcGk4kdUxZ4NsniAWtN+59RjKQ6Vid5OTSs74O+CyIRHjfHBaA==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/eslint-util-purity@2.0.0':
-    resolution: {integrity: sha512-Xfd1Kpp0OPCkeyrcj+9NZCAi2bH9m5VojSKu0bv0D4YQs0RLTL6tOV0IzmdKj4Lb0fL8KYAHWzyu20XPvrRRYQ==}
+  '@lint-suite/eslint-util-purity@2.0.1':
+    resolution: {integrity: sha512-khIA+DKuZ/jIijbDuU1qmTNmnV0h6Bj5wgvpDcIkIj/d2jjptZ0EpixkLQI2vSCJHgGeIZJQcKh6pYrn0aHqYg==}
     peerDependencies:
       eslint: ^10.17.0
 
-  '@lint-suite/stylelint-bem-pattern@1.0.0':
-    resolution: {integrity: sha512-tTYQoTGSYJ0NGg2ux2ajmtmz7HCghgQE4wrUGaomt62u3EVwth0xOr/AqY6sTmBvx0+cMaCwr2nMKBdnET3pIQ==}
+  '@lint-suite/stylelint-bem-pattern@1.0.1':
+    resolution: {integrity: sha512-qZYmw0JVNHAOMmZdp+swN8/kvVPVkMU6vvRxW84My/j4m0wBcdEr2FOufIBOjxoUpNbktiLxzi9tSflcrE1Elg==}
     peerDependencies:
       stylelint: ^18.0.0
 
-  '@lint-suite/stylelint-no-unused-classes@3.0.0':
-    resolution: {integrity: sha512-6kpHX/E0PxffMCsmV7gECM4G1fV2IsyDsfzdoof709mP///qoMaQRA0EUSfcH24Xlb8PkCJcyxS8odaoy+vh1A==}
+  '@lint-suite/stylelint-no-unused-classes@3.0.1':
+    resolution: {integrity: sha512-Re73KrFb/TDNmTBGnoIWHllBB/npdNN7IHVKuhvXPBASXUIfYU16gAQMSIspKsr+lIWrA6ESDEI+PTN9FHbBrQ==}
     peerDependencies:
       stylelint: 18.2.0
 
@@ -2272,8 +2272,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  lint-suite@4.0.0:
-    resolution: {integrity: sha512-jdGK9DPuyUKTCVrjz00W4jq0n+jfgLas+HWOPVJMty3WSldEY2N5EhFMpcazEZo10oCsVjLmt/MmRt68q1Hspg==}
+  lint-suite@4.0.1:
+    resolution: {integrity: sha512-/sEkszWT94GcYLIYR4yAGfON029lzdgBK7HB9+ZBcRheoCgGpH2cJGwpxHvTqFb3V5ETcWItpdgaAFtPVX/qvg==}
     peerDependencies:
       prettier: ^3.10.3
 
@@ -3399,7 +3399,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lint-suite/eslint-arrow-fits-line@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-arrow-fits-line@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3409,7 +3409,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-bem-class-pattern@1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-bem-class-pattern@1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@angular/compiler': 22.3.4
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -3421,7 +3421,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-chain-fits-line@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-chain-fits-line@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3431,7 +3431,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-chain-receiver-name@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-chain-receiver-name@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3441,7 +3441,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-explicit-accessibility@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-explicit-accessibility@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3451,7 +3451,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-max-condition-operands@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-max-condition-operands@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3461,7 +3461,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-modular-boundaries@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-modular-boundaries@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3473,7 +3473,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-call-in-condition@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-call-in-condition@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3483,7 +3483,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-grouped-condition@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-grouped-condition@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3493,7 +3493,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-inline-object-types@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-inline-object-types@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3503,7 +3503,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-inline-return-object@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-inline-return-object@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3513,7 +3513,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-modifier-without-base@1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-modifier-without-base@1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@angular/compiler': 22.3.4
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -3525,7 +3525,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-nested-object-value@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-nested-object-value@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3535,7 +3535,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-spread-expression@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-spread-expression@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3545,7 +3545,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-unstyled-classes@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-unstyled-classes@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@angular/compiler': 22.3.4
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -3559,7 +3559,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-unused-angular-fields@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-unused-angular-fields@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@angular/compiler': 22.3.4
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -3570,7 +3570,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-unused-exports@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-unused-exports@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3580,7 +3580,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-no-weak-optional-expect@1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-no-weak-optional-expect@1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3590,7 +3590,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-one-line-guard@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-one-line-guard@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3600,7 +3600,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-readonly-type-properties@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-readonly-type-properties@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3610,7 +3610,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-ternary-branch-shape@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-ternary-branch-shape@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3620,7 +3620,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-test-file-shape@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-test-file-shape@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3630,7 +3630,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-type-placement@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-type-placement@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3640,7 +3640,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/eslint-util-purity@2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@lint-suite/eslint-util-purity@2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -3650,13 +3650,13 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@lint-suite/stylelint-bem-pattern@1.0.0(stylelint@18.2.0)':
+  '@lint-suite/stylelint-bem-pattern@1.0.1(stylelint@18.2.0)':
     dependencies:
       postcss: 8.5.35
       postcss-selector-parser: 7.2.1
       stylelint: 18.2.0
 
-  '@lint-suite/stylelint-no-unused-classes@3.0.0(stylelint@18.2.0)':
+  '@lint-suite/stylelint-no-unused-classes@3.0.1(stylelint@18.2.0)':
     dependencies:
       '@angular/compiler': 22.3.4
       postcss: 8.5.35
@@ -4849,37 +4849,37 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  lint-suite@4.0.0(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(jiti@2.7.0)(prettier@3.10.3)(stylelint-order@9.0.0(stylelint@18.2.0))(supports-color@7.2.0)(vitest@5.1.2):
+  lint-suite@4.0.1(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint-import-resolver-node@0.3.9(supports-color@7.2.0))(jiti@2.7.0)(prettier@3.10.3)(supports-color@7.2.0)(vitest@5.1.2):
     dependencies:
       '@eslint-community/eslint-plugin-eslint-comments': 4.8.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint/json': 2.1.2
-      '@lint-suite/eslint-arrow-fits-line': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-bem-class-pattern': 1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-chain-fits-line': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-chain-receiver-name': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-explicit-accessibility': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-max-condition-operands': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-modular-boundaries': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-call-in-condition': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-grouped-condition': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-inline-object-types': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-inline-return-object': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-modifier-without-base': 1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-nested-object-value': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-spread-expression': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-unstyled-classes': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-unused-angular-fields': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-unused-exports': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-no-weak-optional-expect': 1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-one-line-guard': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-readonly-type-properties': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-ternary-branch-shape': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-test-file-shape': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-type-placement': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/eslint-util-purity': 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
-      '@lint-suite/stylelint-bem-pattern': 1.0.0(stylelint@18.2.0)
-      '@lint-suite/stylelint-no-unused-classes': 3.0.0(stylelint@18.2.0)
+      '@lint-suite/eslint-arrow-fits-line': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-bem-class-pattern': 1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-chain-fits-line': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-chain-receiver-name': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-explicit-accessibility': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-max-condition-operands': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-modular-boundaries': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-call-in-condition': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-grouped-condition': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-inline-object-types': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-inline-return-object': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-modifier-without-base': 1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-nested-object-value': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-spread-expression': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-unstyled-classes': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-unused-angular-fields': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-unused-exports': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-no-weak-optional-expect': 1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-one-line-guard': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-readonly-type-properties': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-ternary-branch-shape': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-test-file-shape': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-type-placement': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/eslint-util-purity': 2.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@lint-suite/stylelint-bem-pattern': 1.0.1(stylelint@18.2.0)
+      '@lint-suite/stylelint-no-unused-classes': 3.0.1(stylelint@18.2.0)
       '@smarttools/eslint-plugin-rxjs': 1.0.22(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       '@stylistic/eslint-plugin': 6.1.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(vitest@5.1.2)
@@ -4899,6 +4899,7 @@ snapshots:
       stylelint-config-recess-order: 7.10.2(stylelint-order@9.0.0(stylelint@18.2.0))(stylelint@18.2.0)
       stylelint-config-standard: 41.1.0(stylelint@18.2.0)
       stylelint-config-standard-scss: 18.0.0(postcss@8.5.35)(stylelint@18.2.0)
+      stylelint-order: 9.0.0(stylelint@18.2.0)
       stylelint-scss: 7.5.0(stylelint@18.2.0)
       typescript: 6.0.3
       typescript-eslint: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -4913,7 +4914,6 @@ snapshots:
       - eslint-plugin-import
       - jiti
       - oxlint
-      - stylelint-order
       - supports-color
       - tsrs
       - vitest
