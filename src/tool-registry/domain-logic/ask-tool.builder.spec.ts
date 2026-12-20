@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildAskToolDefinition, buildSessionsToolDefinition } from './ask-tool.builder';
 import type { ProviderConfig } from '../../shared';
+import { buildAskToolDefinition, buildSessionsToolDefinition } from './ask-tool.builder';
 
 type AskToolFlags = Readonly<Record<string, unknown>>;
 
@@ -10,7 +10,7 @@ type DescribedSchema = { readonly description: string };
 const createConfig = (flags: AskToolFlags): ProviderConfig => {
   const ask = { args: ['-p'], flags: flags as ProviderConfig['commands']['ask']['flags'] };
   const commands = {
-    ask,
+    ask
   };
   const input: ProviderConfig['input'] = { method: 'flag' };
   const providerConfig: ProviderConfig = {
@@ -21,7 +21,7 @@ const createConfig = (flags: AskToolFlags): ProviderConfig => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   return providerConfig;
@@ -33,7 +33,7 @@ const withSessions = (config: ProviderConfig): ProviderConfig => {
   const commands = { ...config.commands, sessions };
   const providerConfig: ProviderConfig = {
     ...config,
-    commands,
+    commands
   };
 
   return providerConfig;
@@ -232,7 +232,7 @@ describe('buildAskToolDefinition', () => {
 
       const effortSchema = result.inputSchema?.effort;
 
-      expect(() => effortSchema?.parse('invalid')).toThrow();
+      expect(() => effortSchema?.parse('invalid')).toThrow('Invalid option');
     });
   });
 
@@ -240,13 +240,13 @@ describe('buildAskToolDefinition', () => {
     it('GIVEN provider with leveled autoMode flag WHEN building tool definition THEN auto_mode is a z.enum', () => {
       const autoMode = { flag: '--permission-mode', values: ['acceptEdits', 'dontAsk'] };
       const config = createConfig({
-        autoMode,
+        autoMode
       });
       const result = buildAskToolDefinition('test', config);
 
       expect(result.inputSchema).toHaveProperty('auto_mode');
       expect(result.inputSchema?.auto_mode?.parse('acceptEdits')).toBe('acceptEdits');
-      expect(() => result.inputSchema?.auto_mode?.parse('invalid')).toThrow();
+      expect(() => result.inputSchema?.auto_mode?.parse('invalid')).toThrow('Invalid option');
     });
 
     it('GIVEN provider with array autoMode flag WHEN building tool definition THEN auto_mode is a z.boolean', () => {
@@ -299,7 +299,7 @@ describe('buildAskToolDefinition', () => {
         systemPrompt: '--system-prompt',
         workingDir: '--add-dir',
         autoMode,
-        file: null,
+        file: null
       });
       const result = buildAskToolDefinition('claude', config);
 

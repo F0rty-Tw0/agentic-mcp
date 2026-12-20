@@ -5,7 +5,7 @@ import type {
   AskStreamEvent,
   AskStreamEventPayload,
   AskStreamExecutionSummary,
-  StreamNotifier,
+  StreamNotifier
 } from '../common';
 
 type StreamLiveArgs = { readonly stream_live?: boolean };
@@ -41,8 +41,7 @@ const noop = (): void => undefined;
 const toMeta = (extra?: ProgressContext): ProgressMeta | undefined => {
   if (!extra) return;
 
-  // eslint-disable-next-line no-underscore-dangle
-  const meta = extra._meta;
+  const { _meta: meta } = extra;
 
   return meta;
 };
@@ -96,7 +95,7 @@ export const buildStreamDiagnostics = (input: BuildStreamDiagnosticsInput): AskS
     emittedChunks: input.emittedChunks,
     droppedChunks: input.droppedChunks,
     coalescedChunks: input.coalescedChunks,
-    terminalEventGraceTimeoutMs: TERMINAL_EVENT_GRACE_TIMEOUT_MS,
+    terminalEventGraceTimeoutMs: TERMINAL_EVENT_GRACE_TIMEOUT_MS
   };
 
   return askStreamDiagnostics;
@@ -108,7 +107,7 @@ export const withEventEnvelope = (event: AskStreamEventPayload, streamId: string
     sequence,
     streamId,
     timestamp: new Date().toISOString(),
-    ...event,
+    ...event
   };
 
   return askStreamEvent;
@@ -123,7 +122,7 @@ export const createNoopStreamNotifier = (): StreamNotifier => {
     emitError: noop,
     flush: noop,
     stop: noop,
-    enabled: false,
+    enabled: false
   };
 
   return streamNotifier;
@@ -137,7 +136,7 @@ export const buildExecutionSummary = (result: BuildExecutionSummaryInput): AskSt
     truncated: result.truncated,
     stdoutBytes: result.stdoutBytes,
     stderrBytes: result.stderrBytes,
-    executionTimeMs: result.executionTimeMs,
+    executionTimeMs: result.executionTimeMs
   };
 
   return askStreamExecutionSummary;

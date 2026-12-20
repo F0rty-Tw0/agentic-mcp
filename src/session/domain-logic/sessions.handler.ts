@@ -12,9 +12,7 @@ const buildLastTurnPreview = (session: SessionRecord): string => {
 
   const normalizedText = lastTurn.text.replace(/\s+/g, ' ').trim().replaceAll('"', "'");
   const previewText =
-    normalizedText.length <= MAX_PREVIEW_LENGTH
-      ? normalizedText
-      : `${normalizedText.slice(0, MAX_PREVIEW_LENGTH - 3)}...`;
+    normalizedText.length <= MAX_PREVIEW_LENGTH ? normalizedText : `${normalizedText.slice(0, MAX_PREVIEW_LENGTH - 3)}...`;
   const preview = `last_turn="${lastTurn.role}: ${previewText}"`;
 
   return preview;
@@ -38,7 +36,7 @@ export const handleSessions = (providerName: string): CallToolResult => {
   const text = lines.length > 0 ? joinedLines : '(no sessions)';
   const content: TextContent[] = [{ type: 'text', text }];
   const callToolResult: CallToolResult = {
-    content,
+    content
   };
 
   return callToolResult;

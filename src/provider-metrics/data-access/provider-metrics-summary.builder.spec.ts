@@ -15,7 +15,7 @@ const createRecord = (input: CreateRecordInput): ProviderCallRecord => {
     provider: input.provider,
     executionTimeMs: input.executionTimeMs,
     success: input.success,
-    calledAt: input.calledAt,
+    calledAt: input.calledAt
   };
 
   return record;
@@ -24,7 +24,7 @@ const createRecord = (input: CreateRecordInput): ProviderCallRecord => {
 const createMetricsFile = (records: ProviderCallRecord[]): ProviderMetricsFile => {
   const providerMetricsFile: ProviderMetricsFile = {
     collectedSince: '2026-01-01T00:00:00.000Z',
-    records,
+    records
   };
 
   return providerMetricsFile;
@@ -42,7 +42,7 @@ describe('buildProviderMetricsSummary', () => {
       collectedSince: '2026-01-01T00:00:00.000Z',
       metricsFilePath: METRICS_FILE_PATH,
       totalCalls: 0,
-      providers: [],
+      providers: []
     });
   });
 
@@ -52,20 +52,20 @@ describe('buildProviderMetricsSummary', () => {
         provider: 'claude',
         executionTimeMs: 101,
         success: true,
-        calledAt: '2026-01-01T00:01:00.000Z',
+        calledAt: '2026-01-01T00:01:00.000Z'
       }),
       createRecord({
         provider: 'codex',
         executionTimeMs: 40,
         success: false,
-        calledAt: '2026-01-01T00:02:00.000Z',
+        calledAt: '2026-01-01T00:02:00.000Z'
       }),
       createRecord({
         provider: 'claude',
         executionTimeMs: 200,
         success: false,
-        calledAt: '2026-01-01T00:03:00.000Z',
-      }),
+        calledAt: '2026-01-01T00:03:00.000Z'
+      })
     ]);
 
     const result = buildProviderMetricsSummary(providerMetricsFile, METRICS_FILE_PATH);
@@ -78,7 +78,7 @@ describe('buildProviderMetricsSummary', () => {
         failureCount: 1,
         totalExecutionTimeMs: 301,
         avgExecutionTimeMs: 151,
-        lastCallAt: '2026-01-01T00:03:00.000Z',
+        lastCallAt: '2026-01-01T00:03:00.000Z'
       },
       {
         provider: 'codex',
@@ -87,15 +87,15 @@ describe('buildProviderMetricsSummary', () => {
         failureCount: 1,
         totalExecutionTimeMs: 40,
         avgExecutionTimeMs: 40,
-        lastCallAt: '2026-01-01T00:02:00.000Z',
-      },
+        lastCallAt: '2026-01-01T00:02:00.000Z'
+      }
     ];
 
     expect(result).toStrictEqual({
       collectedSince: '2026-01-01T00:00:00.000Z',
       metricsFilePath: METRICS_FILE_PATH,
       totalCalls: 3,
-      providers,
+      providers
     });
   });
 
@@ -105,14 +105,14 @@ describe('buildProviderMetricsSummary', () => {
         provider: 'gemini',
         executionTimeMs: 100,
         success: true,
-        calledAt: '2026-01-01T00:01:00.000Z',
+        calledAt: '2026-01-01T00:01:00.000Z'
       }),
       createRecord({
         provider: 'gemini',
         executionTimeMs: 101,
         success: true,
-        calledAt: '2026-01-01T00:02:00.000Z',
-      }),
+        calledAt: '2026-01-01T00:02:00.000Z'
+      })
     ]);
 
     const result = buildProviderMetricsSummary(providerMetricsFile, METRICS_FILE_PATH);
@@ -124,7 +124,7 @@ describe('buildProviderMetricsSummary', () => {
       failureCount: 0,
       totalExecutionTimeMs: 201,
       avgExecutionTimeMs: 101,
-      lastCallAt: '2026-01-01T00:02:00.000Z',
+      lastCallAt: '2026-01-01T00:02:00.000Z'
     });
   });
 });

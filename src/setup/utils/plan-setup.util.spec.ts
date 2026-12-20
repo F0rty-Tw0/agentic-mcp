@@ -2,12 +2,12 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildSetupPlan } from './plan-setup.util';
 import type { ClientToolTimeout, McpServerEntry } from '../common';
+import { buildSetupPlan } from './plan-setup.util';
 
 const AGENTIC_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 const TIMED_SERVER_ENTRY: McpServerEntry = { ...AGENTIC_SERVER_ENTRY, timeout: 4_260_000 };
@@ -25,7 +25,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.targetPath).toBe(path.join('/home/dev', '.claude.json'));
@@ -41,7 +41,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.targetPath).toBe(path.join('/home/dev', '.cursor/mcp.json'));
@@ -56,7 +56,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.targetPath).toBeUndefined();
@@ -73,7 +73,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.targetPath).toBe('/tmp/mcp.json');
@@ -89,7 +89,7 @@ describe('buildSetupPlan', () => {
       dryRun: true,
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.writeIntent).toBe('skip');
@@ -106,7 +106,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: '{"mcpServers": {"old": {"command":"node","args":["old.js"]}}}',
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.mode).toBe('overwrite');
@@ -122,7 +122,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: '{ "mcpServers": { "github": {} }, // comment\n}',
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.writeIntent).toBe('manual');
@@ -137,7 +137,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: '{"oauthAccount":{},"mcpServers":{}}',
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.writeIntent).toBe('manual');
@@ -152,7 +152,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: '{"mcpServers":{}}',
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.writeIntent).toBe('write');
@@ -167,7 +167,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.configText).not.toContain('timeout');
@@ -179,7 +179,7 @@ describe('buildSetupPlan', () => {
       ms: 4_260_000,
       runMs: 3_600_000,
       queueMs: 600_000,
-      source: 'providers-config',
+      source: 'providers-config'
     };
 
     const result = buildSetupPlan({
@@ -191,7 +191,7 @@ describe('buildSetupPlan', () => {
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
       backup: 'if-exists',
-      toolTimeout,
+      toolTimeout
     });
 
     expect(result.notes).toStrictEqual([]);
@@ -210,7 +210,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.mergeStatusPreview).toBe('unchanged');
@@ -229,7 +229,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: TIMED_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.notes).toStrictEqual(['agentic-mcp timeout: raised from 600000 to 4260000.']);
@@ -249,7 +249,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: TIMED_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.configText).not.toContain('7200000');
@@ -268,7 +268,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: TIMED_SERVER_ENTRY,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
     const writtenServers = { other, 'agentic-mcp': TIMED_SERVER_ENTRY };
     const writtenConfig = { theme: 'dark', mcpServers: writtenServers };
@@ -284,7 +284,7 @@ describe('buildSetupPlan', () => {
       command: 'npx',
       args: ['-y', 'agentic-mcp'],
       tools: ['ask_codex'],
-      timeout: 600_000,
+      timeout: 600_000
     };
     const existingServers = { 'agentic-mcp': userEntry };
     const existingConfig = { mcpServers: existingServers };
@@ -298,7 +298,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: copilotEntry,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
     const writtenEntry = { ...userEntry, timeout: 4_260_000 };
     const writtenServers = { 'agentic-mcp': writtenEntry };
@@ -321,7 +321,7 @@ describe('buildSetupPlan', () => {
       dryRun: false,
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: opencodeEntry,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
     const writtenEntry = { ...userEntry, timeout: 4_260_000 };
     const writtenServers = { 'agentic-mcp': writtenEntry };

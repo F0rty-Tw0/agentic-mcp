@@ -1,9 +1,9 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { canFallBackToTier1, canRetryWithoutStartFlag, canSessionFlowRetry } from './session-flow-retry.util';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { SessionFlowResult, SessionFlowState } from '../common';
+import { canFallBackToTier1, canRetryWithoutStartFlag, canSessionFlowRetry } from './session-flow-retry.util';
 
 const createExecution = (overrides: Partial<SessionFlowResult> = {}): SessionFlowResult => {
   const content: TextContent[] = [{ type: 'text', text: 'failed' }];
@@ -13,7 +13,7 @@ const createExecution = (overrides: Partial<SessionFlowResult> = {}): SessionFlo
     responseText: '',
     sessionMode: 'tier2-native',
     wasCancelled: false,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -97,9 +97,7 @@ describe('FEATURE: canRetryWithoutStartFlag', () => {
   });
 
   it('GIVEN a coloured rejection naming the flag WHEN checked THEN it retries', () => {
-    const execution = createFailedExecution(
-      "\u001B[31merror:\u001B[0m unknown option '\u001B[33m--session-id=start-a\u001B[0m'"
-    );
+    const execution = createFailedExecution("\u001B[31merror:\u001B[0m unknown option '\u001B[33m--session-id=start-a\u001B[0m'");
 
     expect(canRetryWithoutStartFlag(execution, START_STATE, START_FLAG)).toBe(true);
   });

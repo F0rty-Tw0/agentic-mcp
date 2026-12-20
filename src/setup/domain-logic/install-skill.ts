@@ -12,12 +12,10 @@ const defaultDependencies: SkillInstallDependencies = {
     await mkdir(dirPath, options);
   },
   writeFile: async (filePath, content, encoding) => writeFile(filePath, content, encoding),
-  readFile: async (filePath, encoding) => readFile(filePath, encoding),
+  readFile: async (filePath, encoding) => readFile(filePath, encoding)
 };
 
-export const installSkill = async (
-  injectedDependencies?: Partial<SkillInstallDependencies>
-): Promise<SkillInstallResult> => {
+export const installSkill = async (injectedDependencies?: Partial<SkillInstallDependencies>): Promise<SkillInstallResult> => {
   const dependencies: SkillInstallDependencies = { ...defaultDependencies, ...injectedDependencies };
   const skillPath = resolveSkillPath(dependencies.homeDirectory);
 

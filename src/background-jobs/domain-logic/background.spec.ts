@@ -1,8 +1,8 @@
 import type { CallToolResult, ContentBlock, TextContent } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildJobStatusResponse, startBackgroundInvocation } from './background';
 import type { BackgroundJobRecord } from '../common';
+import { buildJobStatusResponse, startBackgroundInvocation } from './background';
 
 type StatusPayload = Readonly<Record<string, unknown>>;
 
@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => {
     getBackgroundJob: vi.fn(),
     setBackgroundJobCompleted: vi.fn(),
     setBackgroundJobFailed: vi.fn(),
-    setBackgroundJobRunning: vi.fn(),
+    setBackgroundJobRunning: vi.fn()
   };
 
   return result;
@@ -22,7 +22,7 @@ vi.mock('../data-access/job-store', () => {
     getBackgroundJob: mocks.getBackgroundJob,
     setBackgroundJobCompleted: mocks.setBackgroundJobCompleted,
     setBackgroundJobFailed: mocks.setBackgroundJobFailed,
-    setBackgroundJobRunning: mocks.setBackgroundJobRunning,
+    setBackgroundJobRunning: mocks.setBackgroundJobRunning
   };
 
   return result;
@@ -32,7 +32,7 @@ const buildCallToolResult = (overrides: Partial<CallToolResult> = {}): CallToolR
   const content: TextContent[] = [{ type: 'text', text: 'default response' }];
   const result: CallToolResult = {
     content,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -45,7 +45,7 @@ const buildBackgroundJobRecord = (overrides: Partial<BackgroundJobRecord> = {}):
     state: 'pending',
     createdAt: '2024-01-01T00:00:00.000Z',
     updatedAt: '2024-01-01T00:00:00.000Z',
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -80,7 +80,7 @@ describe('buildJobStatusResponse', () => {
       id: 'job-abc',
       state: 'completed',
       updatedAt: '2024-01-02T00:00:00.000Z',
-      resultText: 'the final answer',
+      resultText: 'the final answer'
     });
 
     mocks.getBackgroundJob.mockReturnValue(record);
@@ -105,7 +105,7 @@ describe('buildJobStatusResponse', () => {
       state: 'completed',
       updatedAt: '2024-01-02T00:00:00.000Z',
       resultText: 'the final answer',
-      structuredContent,
+      structuredContent
     });
 
     mocks.getBackgroundJob.mockReturnValue(record);
@@ -117,7 +117,7 @@ describe('buildJobStatusResponse', () => {
 
     expect(payload.structuredContent).toStrictEqual({
       response: 'the final answer',
-      attribution: expectedAttribution,
+      attribution: expectedAttribution
     });
   });
 
@@ -126,7 +126,7 @@ describe('buildJobStatusResponse', () => {
       id: 'job-def',
       state: 'failed',
       updatedAt: '2024-01-03T00:00:00.000Z',
-      error: 'something went wrong',
+      error: 'something went wrong'
     });
 
     mocks.getBackgroundJob.mockReturnValue(record);
@@ -146,7 +146,7 @@ describe('buildJobStatusResponse', () => {
     const record = buildBackgroundJobRecord({
       id: 'job-ghi',
       state: 'pending',
-      updatedAt: '2024-01-04T00:00:00.000Z',
+      updatedAt: '2024-01-04T00:00:00.000Z'
     });
 
     mocks.getBackgroundJob.mockReturnValue(record);
@@ -188,7 +188,7 @@ describe('startBackgroundInvocation', () => {
     const structuredContent = { response: 'success output', attribution };
     const successResult = buildCallToolResult({
       content,
-      structuredContent,
+      structuredContent
     });
     const run = vi.fn().mockResolvedValue(successResult);
 
@@ -201,7 +201,7 @@ describe('startBackgroundInvocation', () => {
 
     expect(mocks.setBackgroundJobCompleted).toHaveBeenCalledWith('job-structured', {
       resultText: 'success output',
-      structuredContent: expectedStructuredContent,
+      structuredContent: expectedStructuredContent
     });
   });
 
@@ -209,7 +209,7 @@ describe('startBackgroundInvocation', () => {
     const content: TextContent[] = [{ type: 'text', text: 'invocation error message' }];
     const errorResult = buildCallToolResult({
       isError: true,
-      content,
+      content
     });
     const run = vi.fn().mockResolvedValue(errorResult);
 
@@ -226,7 +226,7 @@ describe('startBackgroundInvocation', () => {
     const content: ContentBlock[] = [{ type: 'image', data: 'base64data', mimeType: 'image/png' }];
     const errorResult = buildCallToolResult({
       isError: true,
-      content,
+      content
     });
     const run = vi.fn().mockResolvedValue(errorResult);
 

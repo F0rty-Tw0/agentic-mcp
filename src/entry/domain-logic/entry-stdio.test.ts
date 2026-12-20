@@ -64,7 +64,7 @@ const buildFakeProviderConfig = (pidFile: string): string => {
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
   const providers = { fake };
   const config = { configVersion: 1, providers };
@@ -98,7 +98,7 @@ const openSession = async (directory: string, era: Era): Promise<StdioSession> =
     command: process.execPath,
     args: ['--import', 'tsx', ENTRY_PATH, '--config', configPath],
     env: SERVER_ENV,
-    stderr: 'pipe',
+    stderr: 'pipe'
   });
 
   await client.connect(transport);

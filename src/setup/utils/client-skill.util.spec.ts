@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSkippedSkillResult, hasClientSkill, resolveSkillPath } from './client-skill.util';
 import { DEFAULT_SKILL_PATH } from '../test/common/setup.const';
+import { buildSkippedSkillResult, hasClientSkill, resolveSkillPath } from './client-skill.util';
 
 describe('client-skill utilities', () => {
   it('GIVEN claude-code WHEN checking for a client skill THEN it has one', () => {
@@ -34,7 +34,7 @@ describe('client-skill utilities', () => {
     expect(skippedResult).toStrictEqual({
       status: 'skipped',
       skillPath: DEFAULT_SKILL_PATH,
-      reason: 'rerun with --yes to install it',
+      reason: 'rerun with --yes to install it'
     });
   });
 });

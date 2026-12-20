@@ -8,20 +8,20 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import { readFirstText } from '../test/utils/text-content.spec.util';
+import { handleAsk } from './ask.handler';
 
 const createLongRunningContext = (timeoutMs = 10_000): ResolvedProviderEntry => {
   const script = "setTimeout(() => { process.stdout.write('done'); process.exit(0); }, 5000);";
 
   const ask = {
     args: ['-e', script],
-    flags: {},
+    flags: {}
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -32,13 +32,13 @@ const createLongRunningContext = (timeoutMs = 10_000): ResolvedProviderEntry => 
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-long',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;

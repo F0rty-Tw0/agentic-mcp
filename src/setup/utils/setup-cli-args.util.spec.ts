@@ -16,7 +16,7 @@ describe('parseSetupArgs', () => {
       mode: 'merge',
       pathOverride: undefined,
       backup: 'if-exists',
-      minimal: false,
+      minimal: false
     });
     expect(stderrWrite).not.toHaveBeenCalled();
   });
@@ -38,9 +38,9 @@ describe('parseSetupArgs', () => {
         'always',
         '--dry-run',
         '--yes',
-        '--minimal',
+        '--minimal'
       ],
-      stderrWrite,
+      stderrWrite
     });
 
     expect(result).toStrictEqual({
@@ -51,7 +51,7 @@ describe('parseSetupArgs', () => {
       mode: 'overwrite',
       pathOverride: '/tmp/custom.json',
       backup: 'always',
-      minimal: true,
+      minimal: true
     });
     expect(stderrWrite).not.toHaveBeenCalled();
   });
@@ -61,7 +61,7 @@ describe('parseSetupArgs', () => {
 
     const result = parseSetupArgs({
       args: ['--client', 'unknown-client', '--output', 'xml', '--mode', 'replace', '--backup', 'sometimes'],
-      stderrWrite,
+      stderrWrite
     });
 
     expect(result).toStrictEqual({
@@ -72,7 +72,7 @@ describe('parseSetupArgs', () => {
       mode: 'merge',
       pathOverride: undefined,
       backup: 'if-exists',
-      minimal: false,
+      minimal: false
     });
     expect(stderrWrite).toHaveBeenCalledWith('Warning: unknown client "unknown-client", using "generic"\n');
     expect(stderrWrite).toHaveBeenCalledWith('Warning: unknown output mode "xml", using "human"\n');
@@ -85,7 +85,7 @@ describe('parseSetupArgs', () => {
 
     const result = parseSetupArgs({
       args: ['--client', '--yes'],
-      stderrWrite,
+      stderrWrite
     });
 
     expect(result).toStrictEqual({
@@ -96,7 +96,7 @@ describe('parseSetupArgs', () => {
       mode: 'merge',
       pathOverride: undefined,
       backup: 'if-exists',
-      minimal: false,
+      minimal: false
     });
     expect(stderrWrite).toHaveBeenCalledWith('Warning: unknown client "--yes", using "generic"\n');
   });

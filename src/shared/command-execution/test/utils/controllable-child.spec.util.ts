@@ -18,7 +18,7 @@ const createEventEmitter = (): EventEmitter => {
     on: (event: string, fn: EventHandler): void => {
       handlers[event] ??= [];
       handlers[event].push(fn);
-    },
+    }
   };
 
   return eventEmitter;
@@ -47,7 +47,7 @@ export const createControllableChild = (pid?: number): ControllableChild => {
     stdout,
     stderr,
     stdin: stdinMock,
-    on: main.on,
+    on: main.on
   };
 
   const controllableChild: ControllableChild = {
@@ -56,7 +56,7 @@ export const createControllableChild = (pid?: number): ControllableChild => {
     emitClose: (exitCode, signal) => emit(main, 'close', exitCode, signal),
     emitError: (error) => emit(main, 'error', error),
     emitStdout: (data) => emit(stdoutEmitter, 'data', data),
-    emitStderr: (data) => emit(stderrEmitter, 'data', data),
+    emitStderr: (data) => emit(stderrEmitter, 'data', data)
   };
 
   return controllableChild;

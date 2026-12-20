@@ -1,13 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
-import { buildReviewToolDefinition } from './review-tool.builder';
 import type { ProviderConfig } from '../../shared';
+import { buildReviewToolDefinition } from './review-tool.builder';
 
 const createReviewFlags = (includeModel: boolean): NonNullable<ProviderConfig['commands']['review']>['flags'] => {
   const reviewFlags: NonNullable<ProviderConfig['commands']['review']>['flags'] = {
     uncommitted: ['--uncommitted'],
     base: '--base',
-    commit: '--commit',
+    commit: '--commit'
   };
 
   if (includeModel) {
@@ -21,11 +21,11 @@ const createConfig = (includeModel = true): ProviderConfig => {
   const ask = { args: ['exec'] };
   const review = {
     args: ['review'],
-    flags: createReviewFlags(includeModel),
+    flags: createReviewFlags(includeModel)
   };
   const commands = {
     ask,
-    review,
+    review
   };
   const input: ProviderConfig['input'] = { method: 'positional' };
   const providerConfig: ProviderConfig = {
@@ -36,7 +36,7 @@ const createConfig = (includeModel = true): ProviderConfig => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   return providerConfig;
@@ -59,7 +59,7 @@ describe('buildReviewToolDefinition', () => {
 
     expect(scopeSchema).toBeDefined();
 
-    if (!scopeSchema) throw new Error('Expected review scope schema to exist');
+    assert(scopeSchema, 'Expected review scope schema to exist');
 
     expect(scopeSchema.parse('uncommitted')).toBe('uncommitted');
     expect(scopeSchema.parse('commit')).toBe('commit');
@@ -75,23 +75,23 @@ describe('buildReviewToolDefinition', () => {
     const baseConfig = createConfig();
     const baseReview = baseConfig.commands.review;
 
-    if (!baseReview?.flags) throw new Error('Expected review flags to exist');
+    assert(baseReview?.flags, 'Expected review flags to exist');
 
     const flags = {
       ...baseReview.flags,
-      workingDir: '-C',
+      workingDir: '-C'
     };
     const review = {
       ...baseReview,
-      flags,
+      flags
     };
     const commands = {
       ...baseConfig.commands,
-      review,
+      review
     };
     const config: ProviderConfig = {
       ...baseConfig,
-      commands,
+      commands
     };
 
     const result = buildReviewToolDefinition('codex', config);

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setupIdleTimeout } from './command-idle-timeout';
 import type { StopChild } from '../common';
+import { setupIdleTimeout } from './command-idle-timeout';
 
 const stopChildMock = vi.fn<StopChild>();
 

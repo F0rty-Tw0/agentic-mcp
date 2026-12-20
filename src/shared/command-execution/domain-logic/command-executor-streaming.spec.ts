@@ -3,9 +3,9 @@ import type { ChildProcess } from 'node:child_process';
 import crossSpawn from 'cross-spawn';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeCommand } from './command-executor';
 import { TEST_EXECUTE_COMMAND_OPTIONS_STUB } from '../test/stubs/execute-command-options.stub';
 import { createControllableChild } from '../test/utils/controllable-child.spec.util';
+import { executeCommand } from './command-executor';
 
 vi.mock('cross-spawn', () => {
   const mockedModule = { default: vi.fn() };
@@ -32,7 +32,7 @@ describe('executeCommand streaming callbacks', () => {
       ...baseOptions,
       onStdoutChunk: (chunk: string): void => {
         chunks.push(chunk);
-      },
+      }
     });
 
     controllable.emitStdout(Buffer.from('first'));
@@ -53,7 +53,7 @@ describe('executeCommand streaming callbacks', () => {
       ...baseOptions,
       onStderrChunk: (chunk: string): void => {
         chunks.push(chunk);
-      },
+      }
     });
 
     controllable.emitStderr(Buffer.from('err1'));
@@ -73,7 +73,7 @@ describe('executeCommand streaming callbacks', () => {
       ...baseOptions,
       onStdoutChunk: (): void => {
         throw new Error('boom');
-      },
+      }
     });
 
     controllable.emitStdout(Buffer.from('safe-output'));

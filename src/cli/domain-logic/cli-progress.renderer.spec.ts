@@ -2,9 +2,9 @@ import type { Progress } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { renderCliProgress } from './cli-progress.renderer';
 import { ASK_STREAM_EVENT_SCHEMA } from '../../streaming/common';
 import type { AskStreamDiagnostics, AskStreamEvent, AskStreamExecutionSummary } from '../../streaming/common';
+import { renderCliProgress } from './cli-progress.renderer';
 
 const buildSummary = (): AskStreamExecutionSummary => {
   const summary: AskStreamExecutionSummary = {
@@ -14,7 +14,7 @@ const buildSummary = (): AskStreamExecutionSummary => {
     truncated: false,
     stdoutBytes: 1,
     stderrBytes: 0,
-    executionTimeMs: 1,
+    executionTimeMs: 1
   };
 
   return summary;
@@ -27,7 +27,7 @@ const buildDiagnostics = (): AskStreamDiagnostics => {
     emittedChunks: 1,
     droppedChunks: 0,
     coalescedChunks: 0,
-    terminalEventGraceTimeoutMs: 1000,
+    terminalEventGraceTimeoutMs: 1000
   };
 
   return diagnostics;
@@ -36,7 +36,7 @@ const buildDiagnostics = (): AskStreamDiagnostics => {
 const buildProgress = (message: string): Progress => {
   const progress: Progress = {
     progress: 1,
-    message,
+    message
   };
 
   return progress;
@@ -51,7 +51,7 @@ const buildEvent = (overrides: Partial<AskStreamEvent>): AskStreamEvent => {
     timestamp: '2026-03-08T00:00:00.000Z',
     channel: 'stdout',
     chunk: 'hello',
-    ...overrides,
+    ...overrides
   } as AskStreamEvent;
 };
 
@@ -103,7 +103,7 @@ describe('renderCliProgress', () => {
       channel: 'system',
       error: 'stream failed',
       diagnostics: buildDiagnostics(),
-      summary: buildSummary(),
+      summary: buildSummary()
     });
 
     renderCliProgress(buildProgress(JSON.stringify(event)));
@@ -124,7 +124,7 @@ describe('renderCliProgress', () => {
       type: 'done',
       channel: 'system',
       diagnostics: buildDiagnostics(),
-      summary: buildSummary(),
+      summary: buildSummary()
     });
 
     renderCliProgress(buildProgress(JSON.stringify(event)));

@@ -4,5 +4,5 @@ export {
   setBackgroundJobRunning,
   setBackgroundJobCompleted,
   setBackgroundJobFailed,
-  resetBackgroundJobStoreForTests,
+  resetBackgroundJobStoreForTests
 } from './job-store';

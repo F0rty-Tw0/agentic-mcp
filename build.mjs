@@ -15,8 +15,8 @@ await esbuild.build({
   target: 'node26',
   packages: 'external',
   define: {
-    __APP_VERSION__: JSON.stringify(pkg.version),
-  },
+    __APP_VERSION__: JSON.stringify(pkg.version)
+  }
 });
 
 const providers = JSON.parse(readFileSync('src/config/providers.json', 'utf-8'));

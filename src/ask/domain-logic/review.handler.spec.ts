@@ -1,19 +1,19 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildCommandFailure, buildExecutionEnv } from './ask-command';
-import { buildSuccessfulResponse } from './ask-runner-response.builder';
-import { handleReview } from './review.handler';
 import { buildReviewArgArray } from '../../cli-args/domain-logic/arg.builder';
 import type { ProgressContext } from '../../shared';
 import { executeCommand } from '../../shared';
 import { ASK_DEFAULT_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
 import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
+import { buildCommandFailure, buildExecutionEnv } from './ask-command';
+import { buildSuccessfulResponse } from './ask-runner-response.builder';
+import { handleReview } from './review.handler';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = {
-    buildReviewArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB),
+    buildReviewArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB)
   };
 
   return result;
@@ -21,7 +21,7 @@ vi.mock('../../cli-args/domain-logic/arg.builder', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const result = {
-    executeCommand: vi.fn(async () => Promise.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB)),
+    executeCommand: vi.fn(async () => Promise.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB))
   };
 
   return result;
@@ -44,7 +44,7 @@ vi.mock('./ask-command', () => {
       const response = await Promise.resolve({ toMcpResponse });
 
       return response;
-    }),
+    })
   };
 
   return result;
@@ -57,7 +57,7 @@ vi.mock('./ask-runner-response.builder', () => {
       const successResponse: CallToolResult = { content: successContent };
 
       return Promise.resolve(successResponse);
-    }),
+    })
   };
 
   return result;
@@ -67,7 +67,7 @@ const createProgressContext = (): ProgressContext => {
   const progressContext: ProgressContext = {
     sendNotification: vi.fn(async () => {
       await Promise.resolve();
-    }),
+    })
   };
 
   Reflect.set(progressContext, '_meta', { progressToken: 'token-1' });
@@ -86,9 +86,7 @@ type NotificationWithMessage = {
 type NotificationCall = readonly [NotificationWithMessage];
 
 const readSerializedMessages = (progressContext: ProgressContext): string => {
-  const sendNotification = vi.mocked(
-    progressContext.sendNotification as NonNullable<ProgressContext['sendNotification']>
-  );
+  const sendNotification = vi.mocked(progressContext.sendNotification);
   const calls = sendNotification.mock.calls as NotificationCall[];
   const messages = calls.map(([notification]) => notification.params?.message ?? '');
 
@@ -115,18 +113,18 @@ describe('handleReview', () => {
     const flags = {
       uncommitted: ['--uncommitted'],
       base: '--base',
-      commit: '--commit',
+      commit: '--commit'
     };
     const review = {
       args: ['review'],
-      flags,
+      flags
     };
     const commands = {
       ask,
-      review,
+      review
     };
     const context = createAskContext({
-      commands,
+      commands
     });
 
     await handleReview(context, { scope: 'uncommitted' });
@@ -139,7 +137,7 @@ describe('handleReview', () => {
         binaryPath: '/usr/bin/test-cli',
         args: ASK_DEFAULT_ARG_ARRAY_STUB.args,
         env,
-        timeoutMs: 120_000,
+        timeoutMs: 120_000
       })
     );
   });
@@ -150,18 +148,18 @@ describe('handleReview', () => {
       uncommitted: ['--uncommitted'],
       base: '--base',
       commit: '--commit',
-      workingDir: '-C',
+      workingDir: '-C'
     };
     const review = {
       args: ['review'],
-      flags,
+      flags
     };
     const commands = {
       ask,
-      review,
+      review
     };
     const context = createAskContext({
-      commands,
+      commands
     });
 
     await handleReview(context, { scope: 'uncommitted', working_directory: '/repo' });
@@ -174,18 +172,18 @@ describe('handleReview', () => {
     const flags = {
       uncommitted: ['--uncommitted'],
       base: '--base',
-      commit: '--commit',
+      commit: '--commit'
     };
     const review = {
       args: ['review'],
-      flags,
+      flags
     };
     const commands = {
       ask,
-      review,
+      review
     };
     const context = createAskContext({
-      commands,
+      commands
     });
     const extra = createProgressContext();
 
@@ -196,7 +194,7 @@ describe('handleReview', () => {
       const result = {
         ...ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB,
         stdout: 'chunk-data',
-        stdoutBytes: 10,
+        stdoutBytes: 10
       };
 
       return result;
@@ -212,24 +210,24 @@ describe('handleReview', () => {
     const flags = {
       uncommitted: ['--uncommitted'],
       base: '--base',
-      commit: '--commit',
+      commit: '--commit'
     };
     const review = {
       args: ['review'],
-      flags,
+      flags
     };
     const commands = {
       ask,
-      review,
+      review
     };
     const context = createAskContext({
-      commands,
+      commands
     });
     const extra = createProgressContext();
 
     vi.mocked(executeCommand).mockResolvedValue({
       ...ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB,
-      exitCode: 1,
+      exitCode: 1
     });
 
     await handleReview(context, { scope: 'uncommitted', stream_live: true }, extra);
@@ -246,18 +244,18 @@ describe('handleReview', () => {
     const flags = {
       uncommitted: ['--uncommitted'],
       base: '--base',
-      commit: '--commit',
+      commit: '--commit'
     };
     const review = {
       args: ['review'],
-      flags,
+      flags
     };
     const commands = {
       ask,
-      review,
+      review
     };
     const context = createAskContext({
-      commands,
+      commands
     });
     const content: TextContent[] = [{ type: 'text', text: 'review output' }];
     const successResult: CallToolResult = { content };
@@ -272,7 +270,7 @@ describe('handleReview', () => {
       expect.objectContaining({
         context,
         args,
-        stdout: 'command output',
+        stdout: 'command output'
       })
     );
     expect(result).toBe(successResult);
@@ -283,23 +281,23 @@ describe('handleReview', () => {
     const flags = {
       uncommitted: ['--uncommitted'],
       base: '--base',
-      commit: '--commit',
+      commit: '--commit'
     };
     const review = {
       args: ['review'],
-      flags,
+      flags
     };
     const commands = {
       ask,
-      review,
+      review
     };
     const context = createAskContext({
-      commands,
+      commands
     });
 
     vi.mocked(executeCommand).mockResolvedValue({
       ...ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB,
-      exitCode: 1,
+      exitCode: 1
     });
 
     const result = await handleReview(context, { scope: 'uncommitted' });

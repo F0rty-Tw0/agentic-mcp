@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
-import { buildReviewArgArray } from './arg.builder';
 import type { CommandDef, ProviderConfig } from '../../shared';
 import { ValidationError } from '../../shared';
+import { buildReviewArgArray } from './arg.builder';
 
 const createConfig = (): ProviderConfig => {
   const ask: CommandDef = { args: ['exec'] };
@@ -10,7 +10,7 @@ const createConfig = (): ProviderConfig => {
     uncommitted: ['--uncommitted'],
     base: '--base',
     commit: '--commit',
-    model: '-m',
+    model: '-m'
   };
   const review: CommandDef = { args: ['review'], flags: reviewFlags };
   const commands: ProviderConfig['commands'] = { ask, review };
@@ -23,7 +23,7 @@ const createConfig = (): ProviderConfig => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   return config;
@@ -60,7 +60,7 @@ describe('buildReviewArgArray', () => {
     const baseConfig = createConfig();
     const baseReview = baseConfig.commands.review;
 
-    if (!baseReview?.flags) throw new Error('Expected review flags to exist');
+    assert(baseReview?.flags, 'Expected review flags to exist');
 
     const flags: CommandDef['flags'] = { ...baseReview.flags, workingDir: '-C' };
     const review: CommandDef = { ...baseReview, flags };

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { TEST_PROVIDER_CONFIG_STUB } from '../test/stubs/provider-config.stub';
 import type { ProviderConfig, ProvidersFile } from './provider-config.schema';
 import { providersFileSchema } from './provider-config.schema';
 import { MAX_TIMER_DELAY_MS } from './provider-timeout.const';
-import { TEST_PROVIDER_CONFIG_STUB } from '../test/stubs/provider-config.stub';
 
 const buildProvidersFile = (overrides: Partial<ProviderConfig>): ProvidersFile => {
   const provider: ProviderConfig = { ...TEST_PROVIDER_CONFIG_STUB, ...overrides };
@@ -51,7 +51,7 @@ describe('FEATURE: provider config schema', () => {
       const valid = isValid({
         timeout: MAX_TIMER_DELAY_MS,
         idleTimeout: MAX_TIMER_DELAY_MS,
-        queueTimeoutMs: MAX_TIMER_DELAY_MS,
+        queueTimeoutMs: MAX_TIMER_DELAY_MS
       });
 
       expect(valid).toBe(true);

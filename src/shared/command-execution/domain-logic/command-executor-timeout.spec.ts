@@ -3,11 +3,11 @@ import type { ChildProcess } from 'node:child_process';
 import crossSpawn from 'cross-spawn';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeCommand } from './command-executor';
-import { killProcess } from './platform';
 import type { ExecutionTimeoutCause } from '../common';
 import { TEST_EXECUTE_COMMAND_OPTIONS_STUB } from '../test/stubs/execute-command-options.stub';
 import { createControllableChild } from '../test/utils/controllable-child.spec.util';
+import { executeCommand } from './command-executor';
+import { killProcess } from './platform';
 
 vi.mock('cross-spawn', () => {
   const mockedModule = { default: vi.fn() };
@@ -18,7 +18,7 @@ vi.mock('cross-spawn', () => {
 vi.mock('./platform', () => {
   const killProcessMock = vi.fn().mockResolvedValue(true);
   const mockedModule = {
-    killProcess: killProcessMock,
+    killProcess: killProcessMock
   };
 
   return mockedModule;
@@ -61,7 +61,7 @@ describe('executeCommand timeouts', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         timeoutMs: 5_000,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       vi.advanceTimersByTime(5_001);
@@ -85,7 +85,7 @@ describe('executeCommand timeouts', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         timeoutMs: 5_000,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       vi.advanceTimersByTime(5_001);
@@ -109,7 +109,7 @@ describe('executeCommand timeouts', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         timeoutMs: 5_000,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       vi.advanceTimersByTime(5_001);
@@ -135,7 +135,7 @@ describe('executeCommand timeouts', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         idleTimeoutMs: 1_000,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       emitStdout(Buffer.from('partial'));
@@ -159,7 +159,7 @@ describe('executeCommand timeouts', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         idleTimeoutMs: 1_000,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       emitStdout(Buffer.from('partial'));

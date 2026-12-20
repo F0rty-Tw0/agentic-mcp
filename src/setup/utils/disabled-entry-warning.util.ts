@@ -8,7 +8,7 @@ type DisabledFlag = {
 // Clients spell a turned-off server "disabled": true (agy, Windsurf) or enabled = false (OpenCode, Codex).
 const DISABLED_FLAGS: DisabledFlag[] = [
   { key: 'disabled', disabledValue: true },
-  { key: 'enabled', disabledValue: false },
+  { key: 'enabled', disabledValue: false }
 ];
 
 // The merge keeps the user's flag, since re-enabling a server they turned off would be a silent surprise.

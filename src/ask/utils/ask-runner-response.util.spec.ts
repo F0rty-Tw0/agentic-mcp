@@ -1,10 +1,10 @@
 import type { CallToolResult, ContentBlock, TextContent } from '@modelcontextprotocol/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { buildExecution, buildFailureExecution } from './ask-runner-response.util';
 import type { ResolvedProviderEntry } from '../../shared';
 import { TEST_PROVIDER_CONFIG_STUB } from '../../shared/provider/test/stubs/provider-config.stub';
 import type { AskExecution } from '../common';
+import { buildExecution, buildFailureExecution } from './ask-runner-response.util';
 
 vi.mock('../../session', () => {
   const result = {
@@ -12,7 +12,7 @@ vi.mock('../../session', () => {
       const match = /session-(.+)/.exec(stdout);
 
       return match?.[1];
-    }),
+    })
   };
 
   return result;
@@ -20,7 +20,7 @@ vi.mock('../../session', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const result = {
-    stripAnsi: vi.fn((s: string) => s),
+    stripAnsi: vi.fn((s: string) => s)
   };
 
   return result;
@@ -29,7 +29,7 @@ vi.mock('../../shared/command-execution/utils/platform.util', () => {
 const textResponse = (text: string): CallToolResult => {
   const content: TextContent[] = [{ type: 'text', text }];
   const result: CallToolResult = {
-    content,
+    content
   };
 
   return result;
@@ -38,7 +38,7 @@ const textResponse = (text: string): CallToolResult => {
 const imageResponse = (): CallToolResult => {
   const content: ContentBlock[] = [{ type: 'image', data: 'abc', mimeType: 'image/png' }];
   const result: CallToolResult = {
-    content,
+    content
   };
 
   return result;
@@ -46,7 +46,7 @@ const imageResponse = (): CallToolResult => {
 
 const emptyResponse = (): CallToolResult => {
   const result: CallToolResult = {
-    content: [],
+    content: []
   };
 
   return result;
@@ -57,7 +57,7 @@ const stubContext = (overrides?: Partial<ResolvedProviderEntry>): ResolvedProvid
     name: 'test-provider',
     binaryPath: '/usr/bin/test',
     config: TEST_PROVIDER_CONFIG_STUB,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -84,7 +84,7 @@ describe('buildFailureExecution', () => {
       sessionMode: 'none',
       responseText: '',
       wasCancelled: false,
-      wasStopped: false,
+      wasStopped: false
     });
   });
 

@@ -2,14 +2,14 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildSetupPlan } from './plan-setup.util';
 import type { ClientToolTimeout, CodexServerEntry, SetupMode, SetupPlan, SetupPlanInput } from '../common';
+import { buildSetupPlan } from './plan-setup.util';
 
 const CODEX_ENTRY: CodexServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
   tool_timeout_sec: 4260,
-  startup_timeout_sec: 60,
+  startup_timeout_sec: 60
 };
 
 const CODEX_TABLE_LINES = [
@@ -18,7 +18,7 @@ const CODEX_TABLE_LINES = [
   'args = [ "-y", "agentic-mcp" ]',
   'tool_timeout_sec = 4260',
   'startup_timeout_sec = 60',
-  '',
+  ''
 ];
 
 const CODEX_TABLE = CODEX_TABLE_LINES.join('\n');
@@ -33,7 +33,7 @@ const CODEX_PLAN_INPUT: SetupPlanInput = {
   dryRun: false,
   existingConfigText: undefined,
   agenticServerEntry: CODEX_ENTRY,
-  backup: 'if-exists',
+  backup: 'if-exists'
 };
 
 const planCodex = (existingConfigText: string | undefined, mode: SetupMode = 'merge'): SetupPlan => {
@@ -82,7 +82,7 @@ describe('FEATURE: codex setup plan', () => {
 
       expect(result.writeIntent).toBe('manual');
       expect(result.warnings).toStrictEqual([
-        'Existing config at /home/dev/.codex/config.toml was left unchanged: mcp_servers is not a table, and setup will not replace it; make it a table or remove it, then run setup again.',
+        'Existing config at /home/dev/.codex/config.toml was left unchanged: mcp_servers is not a table, and setup will not replace it; make it a table or remove it, then run setup again.'
       ]);
     });
   });
@@ -92,7 +92,7 @@ describe('FEATURE: codex setup plan', () => {
       const result = planCodex('[mcp_servers.agentic-mcp]\nurl = "https://example.com/mcp"\n');
 
       expect(result.warnings).toStrictEqual([
-        'Existing config at /home/dev/.codex/config.toml was left unchanged: the agentic-mcp entry uses url (a remote server) and setup writes a local command; it will not mix the two, so remove url or replace the entry by hand.',
+        'Existing config at /home/dev/.codex/config.toml was left unchanged: the agentic-mcp entry uses url (a remote server) and setup writes a local command; it will not mix the two, so remove url or replace the entry by hand.'
       ]);
     });
   });
@@ -111,7 +111,7 @@ describe('FEATURE: codex setup plan', () => {
       const result = planCodex('mcp_servers = { docs = { command = "docs-mcp" } }\n');
 
       expect(result.warnings).toStrictEqual([
-        'Adding the agentic-mcp entry rewrites /home/dev/.codex/config.toml with a TOML serializer, because a new [mcp_servers.agentic-mcp] table cannot be appended to it (for example, mcp_servers is an inline table), so its comments and formatting are not kept (the backup has the original unless --backup never).',
+        'Adding the agentic-mcp entry rewrites /home/dev/.codex/config.toml with a TOML serializer, because a new [mcp_servers.agentic-mcp] table cannot be appended to it (for example, mcp_servers is an inline table), so its comments and formatting are not kept (the backup has the original unless --backup never).'
       ]);
     });
   });
@@ -122,7 +122,7 @@ describe('FEATURE: codex setup plan', () => {
         ms: 4_260_000,
         runMs: 3_600_000,
         queueMs: 600_000,
-        source: 'providers-config',
+        source: 'providers-config'
       };
 
       const result = buildSetupPlan({ ...CODEX_PLAN_INPUT, toolTimeout });

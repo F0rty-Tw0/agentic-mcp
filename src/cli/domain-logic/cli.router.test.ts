@@ -20,7 +20,10 @@ const execFileAsync = promisify(execFile);
 
 const BINARY_PATH = 'dist/index.js';
 const TIMEOUT_MS = 10_000;
+const BINARY_MISSING_NOTE = `${BINARY_PATH} is missing, run "pnpm run build" first`;
 const ASK_TIMEOUT_MS = 30_000;
+
+const NO_PROVIDER_NOTE = 'no provider CLI is installed';
 
 const KNOWN_PROVIDERS = ['claude', 'codex', 'copilot', 'gemini', 'opencode'];
 
@@ -77,10 +80,7 @@ const createStreamingFixture = async (): Promise<StreamingFixture> => {
   const tempDir = await mkdtemp(path.join(os.tmpdir(), 'cli-stream-fixture-'));
   const scriptPath = path.join(tempDir, 'stream-provider.js');
   const configPath = path.join(tempDir, 'providers.json');
-  const scriptLines = [
-    `process.stderr.write('${STREAMED_STDERR_MARKER}');`,
-    `process.stdout.write('${FINAL_STDOUT_MARKER}');`,
-  ];
+  const scriptLines = [`process.stderr.write('${STREAMED_STDERR_MARKER}');`, `process.stdout.write('${FINAL_STDOUT_MARKER}');`];
   const script = scriptLines.join('\n');
   const ask = { args: [scriptPath] };
   const commands = { ask };
@@ -93,12 +93,12 @@ const createStreamingFixture = async (): Promise<StreamingFixture> => {
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
   const providers = { fixture };
   const config = {
     configVersion: 1,
-    providers,
+    providers
   };
 
   await writeFile(scriptPath, script, 'utf8');
@@ -114,8 +114,8 @@ const removeTempDir = async (tempDir: string): Promise<void> => {
 };
 
 describe('integration: CLI router', () => {
-  it('GIVEN the binary is not built WHEN tests run THEN skip gracefully', () => {
-    if (binaryExists) return;
+  it('GIVEN the binary is not built WHEN tests run THEN skip gracefully', ({ skip }) => {
+    skip(binaryExists, 'the binary is built');
 
     console.warn(`Binary not found at ${BINARY_PATH}. Run "pnpm run build" first.`);
     expect(binaryExists).toBe(false);
@@ -124,8 +124,8 @@ describe('integration: CLI router', () => {
   describe('global commands', () => {
     it(
       'GIVEN the list_providers command WHEN the binary is spawned THEN stdout contains provider names and exit code is 0',
-      async () => {
-        if (!binaryExists) return;
+      async ({ skip }) => {
+        skip(!binaryExists, BINARY_MISSING_NOTE);
 
         const result = await execFileAsync(process.execPath, [BINARY_PATH, 'list_providers']);
         const stdout = result.stdout;
@@ -137,8 +137,8 @@ describe('integration: CLI router', () => {
 
     it(
       'GIVEN the provider_metrics command WHEN the binary is spawned THEN stdout contains metrics output and exit code is 0',
-      async () => {
-        if (!binaryExists) return;
+      async ({ skip }) => {
+        skip(!binaryExists, BINARY_MISSING_NOTE);
 
         const result = await execFileAsync(process.execPath, [BINARY_PATH, 'provider_metrics']);
         const stdout = result.stdout;
@@ -152,12 +152,12 @@ describe('integration: CLI router', () => {
   describe('provider commands', () => {
     it(
       'GIVEN an available provider WHEN calling ping via CLI THEN stdout contains limited-proof wording and exit code is 0',
-      async () => {
-        if (!binaryExists) return;
+      async ({ skip }) => {
+        skip(!binaryExists, BINARY_MISSING_NOTE);
 
         const provider = await findAvailableProvider();
 
-        if (!provider) return;
+        skip(!provider, NO_PROVIDER_NOTE);
 
         const result = await execFileAsync(process.execPath, [BINARY_PATH, `ping_${provider}`]);
         const stdout = result.stdout;
@@ -170,12 +170,12 @@ describe('integration: CLI router', () => {
 
     it(
       'GIVEN an available provider WHEN calling help via CLI THEN stdout is non-empty and exit code is 0',
-      async () => {
-        if (!binaryExists) return;
+      async ({ skip }) => {
+        skip(!binaryExists, BINARY_MISSING_NOTE);
 
         const provider = await findAvailableProvider();
 
-        if (!provider) return;
+        skip(!provider, NO_PROVIDER_NOTE);
 
         const result = await execFileAsync(process.execPath, [BINARY_PATH, `help_${provider}`]);
         const stdout = result.stdout;
@@ -187,19 +187,13 @@ describe('integration: CLI router', () => {
 
     it(
       'GIVEN a controlled provider WHEN calling ask via CLI THEN stdout contains the provider response and exit code is 0',
-      async () => {
-        if (!binaryExists) return;
+      async ({ skip }) => {
+        skip(!binaryExists, BINARY_MISSING_NOTE);
 
         const { configPath, tempDir } = await createStreamingFixture();
 
         try {
-          const result = await execFileAsync(process.execPath, [
-            BINARY_PATH,
-            'ask_fixture',
-            'ignored prompt',
-            '--config',
-            configPath,
-          ]);
+          const result = await execFileAsync(process.execPath, [BINARY_PATH, 'ask_fixture', 'ignored prompt', '--config', configPath]);
           const stdout = result.stdout;
 
           expect(stdout).toContain(FINAL_STDOUT_MARKER);
@@ -213,8 +207,8 @@ describe('integration: CLI router', () => {
 
   it(
     'GIVEN a controlled streaming provider WHEN calling ask with --stream-live via CLI THEN streamed stderr is observable separately from the final result',
-    async () => {
-      if (!binaryExists) return;
+    async ({ skip }) => {
+      skip(!binaryExists, BINARY_MISSING_NOTE);
 
       const { configPath, tempDir } = await createStreamingFixture();
 
@@ -225,7 +219,7 @@ describe('integration: CLI router', () => {
           'ignored prompt',
           '--stream-live',
           '--config',
-          configPath,
+          configPath
         ]);
 
         expect(result.stderr).toContain(STREAMED_STDERR_MARKER);
@@ -240,8 +234,8 @@ describe('integration: CLI router', () => {
   describe('error handling', () => {
     it(
       'GIVEN a non-existent provider WHEN calling ask via CLI THEN it exits with non-zero code and stderr contains "not found"',
-      async () => {
-        if (!binaryExists) return;
+      async ({ skip }) => {
+        skip(!binaryExists, BINARY_MISSING_NOTE);
 
         const error = (await execFileAsync(process.execPath, [BINARY_PATH, 'ask_nonexistent', 'test']).catch(
           (err: unknown) => err
@@ -255,14 +249,14 @@ describe('integration: CLI router', () => {
 
     it(
       'GIVEN an invalid --config path WHEN calling list_providers via CLI THEN it exits with non-zero code and stderr has an error',
-      async () => {
-        if (!binaryExists) return;
+      async ({ skip }) => {
+        skip(!binaryExists, BINARY_MISSING_NOTE);
 
         const error = (await execFileAsync(process.execPath, [
           BINARY_PATH,
           'list_providers',
           '--config',
-          '/nonexistent/path.json',
+          '/nonexistent/path.json'
         ]).catch((err: unknown) => err)) as ExecFailure;
 
         expect(error.code).not.toBe(0);

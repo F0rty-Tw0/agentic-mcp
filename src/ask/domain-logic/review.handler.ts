@@ -1,8 +1,5 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 
-import { buildCommandFailure, buildExecutionEnv } from './ask-command';
-import { startAskHeartbeat } from './ask-heartbeat';
-import { buildSuccessfulResponse } from './ask-runner-response.builder';
 import { buildReviewArgArray } from '../../cli-args';
 import { executeCommand } from '../../shared';
 import type { ExecuteCommandOptions, ExecutionResult } from '../../shared/command-execution/common';
@@ -12,6 +9,9 @@ import { createStreamNotifier } from '../../streaming';
 import type { AskStreamExecutionSummary, StreamNotifier } from '../../streaming/common';
 import type { AskToolArgs, BuiltArgs, ReviewToolArgs } from '../common';
 import { buildCommandOptions } from '../utils/ask-command.util';
+import { buildCommandFailure, buildExecutionEnv } from './ask-command';
+import { startAskHeartbeat } from './ask-heartbeat';
+import { buildSuccessfulResponse } from './ask-runner-response.builder';
 
 const buildExecutionSummary = (result: ExecutionResult): AskStreamExecutionSummary => {
   const summary: AskStreamExecutionSummary = {
@@ -21,7 +21,7 @@ const buildExecutionSummary = (result: ExecutionResult): AskStreamExecutionSumma
     truncated: result.truncated,
     stdoutBytes: result.stdoutBytes,
     stderrBytes: result.stderrBytes,
-    executionTimeMs: result.executionTimeMs,
+    executionTimeMs: result.executionTimeMs
   };
 
   return summary;
@@ -39,7 +39,7 @@ const buildResponseArgs = (args: ReviewToolArgs): AskToolArgs => {
     include_structured: args.include_structured,
     ...modelPatch,
     ...workingDirectoryPatch,
-    ...streamLivePatch,
+    ...streamLivePatch
   };
 
   return responseArgs;
@@ -73,7 +73,7 @@ const buildReviewCommandOptions = (input: BuildReviewCommandOptionsInput): Execu
     env,
     onStdoutChunk: streamNotifier.onStdoutChunk,
     onStderrChunk: streamNotifier.onStderrChunk,
-    signal: extra?.signal,
+    signal: extra?.signal
   });
 
   return commandOptions;
@@ -106,7 +106,7 @@ export const handleReview = async (
     builtArgs,
     env,
     extra,
-    streamNotifier,
+    streamNotifier
   });
 
   const stopHeartbeat = startAskHeartbeat(streamNotifier, extra);
@@ -133,7 +133,7 @@ export const handleReview = async (
       outputFormat: builtArgs.outputFormat,
       streamNotifier,
       summary,
-      sessionMode: 'none',
+      sessionMode: 'none'
     });
   } finally {
     stopHeartbeat();

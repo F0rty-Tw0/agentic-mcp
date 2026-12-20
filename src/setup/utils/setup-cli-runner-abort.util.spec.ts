@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { runConfiguredSetup } from './setup-cli-runner.util';
 import { SETUP_FAILED_EXIT_CODE } from '../common';
 import type { SetupApplyResult, SetupCliDependencies, SetupPlan } from '../common';
 import { TEST_PROVIDERS } from '../test/common/setup.const';
@@ -8,21 +7,22 @@ import {
   createParsedSetupArgs,
   createSetupCliDependencies,
   createSetupPlan,
-  readStdoutOutput,
+  readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
+import { runConfiguredSetup } from './setup-cli-runner.util';
 
 type ExitCodeSetter = SetupCliDependencies['setExitCode'];
 
 const DECLINED_RESULT: SetupApplyResult = {
   status: 'aborted',
   path: '/tmp/custom.json',
-  reason: 'the confirmation prompt was declined, so no files were written',
+  reason: 'the confirmation prompt was declined, so no files were written'
 };
 
 const NEEDS_YES_RESULT: SetupApplyResult = {
   status: 'aborted',
   path: '/tmp/custom.json',
-  reason: 'a non-interactive write needs --yes, so no files were written',
+  reason: 'a non-interactive write needs --yes, so no files were written'
 };
 
 const buildCustomPlan = (): SetupPlan => createSetupPlan({ targetPath: '/tmp/custom.json' });
@@ -41,7 +41,7 @@ describe('runConfiguredSetup abort', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ yes: false }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(setExitCode).toHaveBeenCalledWith(SETUP_FAILED_EXIT_CODE);
@@ -54,13 +54,13 @@ describe('runConfiguredSetup abort', () => {
         stdoutWrite,
         promptConfirm,
         isInteractive: true,
-        buildSetupPlan: buildCustomPlan,
+        buildSetupPlan: buildCustomPlan
       });
 
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ yes: false, output: 'json' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       const parsed: unknown = JSON.parse(readStdoutOutput(stdoutWrite));
@@ -77,7 +77,7 @@ describe('runConfiguredSetup abort', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ yes: false }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(setExitCode).toHaveBeenCalledWith(SETUP_FAILED_EXIT_CODE);
@@ -90,7 +90,7 @@ describe('runConfiguredSetup abort', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ yes: false, output: 'json' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       const parsed: unknown = JSON.parse(readStdoutOutput(stdoutWrite));
@@ -108,7 +108,7 @@ describe('runConfiguredSetup abort', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ yes: false, dryRun: true }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(setExitCode).not.toHaveBeenCalled();
@@ -122,7 +122,7 @@ describe('runConfiguredSetup abort', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'cursor', yes: false }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(setExitCode).not.toHaveBeenCalled();

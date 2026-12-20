@@ -15,7 +15,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
     ...actual,
     mkdir: vi.fn(actual.mkdir),
     rm: vi.fn(actual.rm),
-    stat: vi.fn(actual.stat),
+    stat: vi.fn(actual.stat)
   };
 
   return mockedModule;
@@ -142,7 +142,7 @@ describe('acquireProviderMetricsFileLock', () => {
 
     await expect(acquireProviderMetricsFileLock(metricsFilePath)).rejects.toMatchObject({
       name: 'ValidationError',
-      message: 'Timed out waiting for provider metrics lock.',
+      message: 'Timed out waiting for provider metrics lock.'
     });
   }, 7_000);
 
@@ -160,7 +160,7 @@ describe('acquireProviderMetricsFileLock', () => {
 
     await expect(acquireProviderMetricsFileLock('/tmp/provider-metrics.json')).rejects.toMatchObject({
       name: 'ValidationError',
-      message: 'Unable to acquire provider metrics lock: permission denied',
+      message: 'Unable to acquire provider metrics lock: permission denied'
     });
   });
 
@@ -179,7 +179,7 @@ describe('acquireProviderMetricsFileLock', () => {
 
     await expect(acquireProviderMetricsFileLock('/tmp/provider-metrics.json')).rejects.toMatchObject({
       name: 'ValidationError',
-      message: 'Unable to inspect provider metrics lock: permission denied',
+      message: 'Unable to inspect provider metrics lock: permission denied'
     });
   });
 });

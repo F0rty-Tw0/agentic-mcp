@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildArgArray } from './arg.builder';
 import type { CommandDef, ProviderConfig } from '../../shared';
 import { ValidationError } from '../../shared';
 import { createCliArgsConfig as createConfig } from '../test/utils/cli-args-config.spec.util';
+import { buildArgArray } from './arg.builder';
 
 describe('buildArgArray', () => {
   describe('prompt delivery', () => {
@@ -203,7 +203,7 @@ describe('buildArgArray', () => {
       const flags = { model: '--model' };
       const config = createConfig({
         flags,
-        trailingArgs: ['--output-format', 'json'],
+        trailingArgs: ['--output-format', 'json']
       });
 
       const result = buildArgArray(config, { prompt: 'test', model: 'gpt-4' });
@@ -216,18 +216,18 @@ describe('buildArgArray', () => {
 
     it('GIVEN streaming command overrides WHEN stream_live is true THEN it uses the streaming trailing args and output format', () => {
       const config = createConfig({
-        trailingArgs: ['--output-format', 'json'],
+        trailingArgs: ['--output-format', 'json']
       });
 
       const streaming: CommandDef['streaming'] = {
         trailingArgs: ['--verbose', '--output-format', 'stream-json'],
-        outputFormat: 'stream-json',
+        outputFormat: 'stream-json'
       };
       const ask: CommandDef = { ...config.commands.ask, streaming };
       const commands: ProviderConfig['commands'] = { ask };
       const streamingConfig: ProviderConfig = {
         ...config,
-        commands,
+        commands
       };
 
       const result = buildArgArray(streamingConfig, { prompt: 'test', stream_live: true });
@@ -259,7 +259,7 @@ describe('buildArgArray', () => {
       const config = createConfig({
         args: ['exec'],
         flags,
-        trailingArgs: ['--json'],
+        trailingArgs: ['--json']
       });
 
       const result = buildArgArray(config, { prompt: 'test', model: 'gpt-4' });

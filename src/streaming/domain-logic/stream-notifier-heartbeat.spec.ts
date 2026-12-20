@@ -1,9 +1,9 @@
 import type { ServerNotification } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createStreamNotifier } from './stream-notifier.builder';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { StreamNotifier } from '../common';
+import { createStreamNotifier } from './stream-notifier.builder';
 
 const MAX_PROGRESS_GAP_MS = 20_000;
 const MIN_HEARTBEAT_SPACING_MS = 15_000;
@@ -52,7 +52,7 @@ const runStreamWithEarlyChunk = async (progressLog: ProgressLog): Promise<void> 
   const notifier: StreamNotifier = createStreamNotifier({
     providerName: 'test',
     args,
-    extra: buildRecordingContext(progressLog),
+    extra: buildRecordingContext(progressLog)
   });
 
   notifier.emitStart();

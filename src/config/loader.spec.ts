@@ -5,8 +5,8 @@ import process from 'node:process';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { loadConfig, warnDangerousFlags } from './loader';
 import type { CommandDef, FlagValue, ProviderConfig, ProvidersFile } from '../shared';
+import { loadConfig, warnDangerousFlags } from './loader';
 
 const tempDirs: string[] = [];
 
@@ -31,7 +31,7 @@ const buildProvider = (overrides: Partial<ProviderConfig> = {}): ProviderConfig 
     outputFormat: 'json',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return provider;
@@ -41,7 +41,7 @@ const buildConfig = (providerName: string, providerOverrides: Partial<ProviderCo
   const providers: ProvidersFile['providers'] = { [providerName]: buildProvider(providerOverrides) };
   const config: ProvidersFile = {
     configVersion: 1,
-    providers,
+    providers
   };
 
   return config;
@@ -63,6 +63,18 @@ const writeConfig = async (dir: string, fileName: string, config: ProvidersFile)
   await fs.writeFile(filePath, content, 'utf8');
 
   return filePath;
+};
+
+const stubUserLocalDir = (homeDir: string): string => {
+  if (process.platform === 'win32') {
+    vi.stubEnv('APPDATA', homeDir);
+
+    return path.join(homeDir, 'agentic-mcp');
+  }
+
+  vi.spyOn(os, 'homedir').mockReturnValue(homeDir);
+
+  return path.join(homeDir, '.config', 'agentic-mcp');
 };
 
 afterEach(async () => {
@@ -110,16 +122,7 @@ describe('loadConfig', () => {
 
   it('GIVEN user-local config WHEN explicit and env paths are absent THEN user-local config is loaded', async () => {
     const appDataDir = await createTempDir();
-
-    let userLocalDir: string;
-
-    if (process.platform === 'win32') {
-      userLocalDir = path.join(appDataDir, 'agentic-mcp');
-      vi.stubEnv('APPDATA', appDataDir);
-    } else {
-      userLocalDir = path.join(appDataDir, '.config', 'agentic-mcp');
-      vi.spyOn(os, 'homedir').mockReturnValue(appDataDir);
-    }
+    const userLocalDir = stubUserLocalDir(appDataDir);
 
     await fs.mkdir(userLocalDir, { recursive: true });
     await writeConfig(userLocalDir, 'providers.json', buildConfig('user-local'));
@@ -144,11 +147,7 @@ describe('loadConfig', () => {
 
   it('GIVEN dangerous auto-mode flags WHEN calling warnDangerousFlags THEN a warning is written to stderr', async () => {
     const tempDir = await createTempDir();
-    const configPath = await writeConfig(
-      tempDir,
-      'dangerous.json',
-      buildConfig('unsafe', buildAutoModeOverrides(['--full-auto']))
-    );
+    const configPath = await writeConfig(tempDir, 'dangerous.json', buildConfig('unsafe', buildAutoModeOverrides(['--full-auto'])));
 
     const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 
@@ -163,26 +162,21 @@ describe('loadConfig', () => {
 
   it.each([
     [['--auto'], '--auto'],
-    [['--approval-mode', 'yolo'], 'yolo'],
-  ])(
-    'GIVEN auto-mode flags %j WHEN calling warnDangerousFlags THEN it warns about %s',
-    async (autoModeFlags, dangerousFlag) => {
-      const tempDir = await createTempDir();
-      const configPath = await writeConfig(
-        tempDir,
-        'dangerous-current.json',
-        buildConfig('unsafe', buildAutoModeOverrides(autoModeFlags))
-      );
-      const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
-      const config = await loadConfig({ configPath });
+    [['--approval-mode', 'yolo'], 'yolo']
+  ])('GIVEN auto-mode flags %j WHEN calling warnDangerousFlags THEN it warns about %s', async (autoModeFlags, dangerousFlag) => {
+    const tempDir = await createTempDir();
+    const configPath = await writeConfig(
+      tempDir,
+      'dangerous-current.json',
+      buildConfig('unsafe', buildAutoModeOverrides(autoModeFlags))
+    );
+    const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    const config = await loadConfig({ configPath });
 
-      warnDangerousFlags(config);
+    warnDangerousFlags(config);
 
-      expect(stderrSpy).toHaveBeenCalledWith(
-        expect.stringContaining(`uses dangerous auto-mode flag "${dangerousFlag}"`)
-      );
-    }
-  );
+    expect(stderrSpy).toHaveBeenCalledWith(expect.stringContaining(`uses dangerous auto-mode flag "${dangerousFlag}"`));
+  });
 
   it('GIVEN dangerous flags WHEN filtering by provider name THEN only warns for matching providers', async () => {
     const tempDir = await createTempDir();
@@ -239,7 +233,7 @@ describe('loadConfig', () => {
     const providers: ProvidersFile['providers'] = { missingAsk, safeArray };
     const config: ProvidersFile = {
       configVersion: 1,
-      providers,
+      providers
     };
     const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 

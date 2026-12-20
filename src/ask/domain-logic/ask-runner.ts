@@ -1,7 +1,3 @@
-import { buildExecutionEnv, resolveModelFallback } from './ask-command';
-import { runCommandExecution } from './ask-command-execution';
-import { buildFailedRunExecution, buildThrownRunExecution } from './ask-runner-failure';
-import { buildSuccessfulResponse } from './ask-runner-response.builder';
 import { recordCall } from '../../provider-metrics';
 import type { ExecutionResult } from '../../shared/command-execution/common';
 import type { OutputFormat, ProgressContext } from '../../shared/mcp-protocol/common';
@@ -11,6 +7,10 @@ import type { StreamNotifier } from '../../streaming/common';
 import type { AskExecution, AskToolArgs, ResultWarnings } from '../common';
 import { buildExecution } from '../utils';
 import { resolveResultWarnings } from '../utils/complete-result.util';
+import { buildExecutionEnv, resolveModelFallback } from './ask-command';
+import { runCommandExecution } from './ask-command-execution';
+import { buildFailedRunExecution, buildThrownRunExecution } from './ask-runner-failure';
+import { buildSuccessfulResponse } from './ask-runner-response.builder';
 
 type RunInvocationInput = {
   readonly context: ResolvedProviderEntry;
@@ -41,11 +41,7 @@ const isFailedExecution = (result: FinishedExecution, acceptedWarning?: string):
   return hasFailed;
 };
 
-const resolveWarnings = (
-  executeInput: ExecuteInput,
-  outputFormat: OutputFormat,
-  result: ExecutionResult
-): ResultWarnings => {
+const resolveWarnings = (executeInput: ExecuteInput, outputFormat: OutputFormat, result: ExecutionResult): ResultWarnings => {
   const { context, extra } = executeInput;
   const wasCancelled = extra?.signal?.aborted ?? false;
   const warnings = resolveResultWarnings({
@@ -53,7 +49,7 @@ const resolveWarnings = (
     config: context.config,
     result,
     outputFormat,
-    wasCancelled,
+    wasCancelled
   });
 
   return warnings;
@@ -74,7 +70,7 @@ const executeAndBuildResponse = async (executeInput: ExecuteInput, isRetry = fal
         args,
         stdout: result.stdout,
         stderr: result.stderr,
-        env,
+        env
       });
 
       if (fallbackModel) {
@@ -102,7 +98,7 @@ const executeAndBuildResponse = async (executeInput: ExecuteInput, isRetry = fal
     streamNotifier,
     summary,
     sessionMode: 'none' as const,
-    warning,
+    warning
   };
   const response = await buildSuccessfulResponse(successResponseInput);
 

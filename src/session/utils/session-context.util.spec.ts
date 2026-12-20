@@ -25,12 +25,10 @@ describe('buildSessionPrompt', () => {
     const result = buildSessionPrompt({
       sessionTurnsText: 'Prior turns',
       userContext: 'Extra info',
-      prompt: 'New question',
+      prompt: 'New question'
     });
 
-    expect(result).toBe(
-      'Previous context:\nPrior turns\n\nAdditional context:\nExtra info\n\nCurrent request:\nNew question'
-    );
+    expect(result).toBe('Previous context:\nPrior turns\n\nAdditional context:\nExtra info\n\nCurrent request:\nNew question');
   });
 
   it('GIVEN empty string userContext WHEN buildSessionPrompt called THEN omits additional context section', () => {
@@ -43,7 +41,7 @@ describe('buildSessionPrompt', () => {
     const result = buildSessionPrompt({
       sessionTurnsText: 'turn A',
       userContext: 'ctx B',
-      prompt: 'req C',
+      prompt: 'req C'
     });
     const previousIndex = result.indexOf('Previous context:');
     const additionalIndex = result.indexOf('Additional context:');

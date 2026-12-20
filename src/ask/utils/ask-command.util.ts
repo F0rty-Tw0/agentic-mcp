@@ -1,4 +1,3 @@
-import { createResultEnvelopeDetector } from './complete-result.util';
 import {
   DEFAULT_MCP_TOOL_TIMEOUT_MS,
   ValidationError,
@@ -7,12 +6,13 @@ import {
   validateModel,
   validatePromptSize,
   validateSessionId,
-  validateWorkingDirectory,
+  validateWorkingDirectory
 } from '../../shared';
 import type { ExecuteCommandOptions, ResultCompleteDetector } from '../../shared/command-execution/common';
 import type { OutputFormat } from '../../shared/mcp-protocol/common';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskToolArgs } from '../common';
+import { createResultEnvelopeDetector } from './complete-result.util';
 
 type BuildCommandOptionsInput = {
   readonly context: ResolvedProviderEntry;
@@ -27,7 +27,7 @@ type BuildCommandOptionsInput = {
 };
 
 const COPILOT_MODEL_ALIASES: Readonly<Record<string, string>> = {
-  'codex 5.3': 'gpt-5.3-codex',
+  'codex 5.3': 'gpt-5.3-codex'
 };
 
 const resolveModelAlias = (providerName: string | undefined, model: string | undefined): string | undefined => {
@@ -75,16 +75,13 @@ export const validateAndResolveArgs = (args: AskToolArgs, providerName?: string)
     ...args,
     ...modelPatch,
     ...workingDir,
-    ...files,
+    ...files
   };
 
   return resolvedArgs;
 };
 
-const resolveResultDetector = (
-  config: ProviderConfig,
-  outputFormat?: OutputFormat
-): ResultCompleteDetector | undefined => {
+const resolveResultDetector = (config: ProviderConfig, outputFormat?: OutputFormat): ResultCompleteDetector | undefined => {
   if (!config.acceptResultOnTimeout || outputFormat === undefined) return;
 
   const isResultComplete = createResultEnvelopeDetector(outputFormat);
@@ -93,8 +90,7 @@ const resolveResultDetector = (
 };
 
 export const buildCommandOptions = (buildCommandOptionsInput: BuildCommandOptionsInput): ExecuteCommandOptions => {
-  const { context, resolved, cliArgs, stdinInput, env, onStdoutChunk, onStderrChunk, signal } =
-    buildCommandOptionsInput;
+  const { context, resolved, cliArgs, stdinInput, env, onStdoutChunk, onStderrChunk, signal } = buildCommandOptionsInput;
   const isResultComplete = resolveResultDetector(context.config, buildCommandOptionsInput.outputFormat);
 
   const timeoutMs = resolveAskTimeoutMs(context.config.timeout);
@@ -112,7 +108,7 @@ export const buildCommandOptions = (buildCommandOptionsInput: BuildCommandOption
     onStderrChunk,
     signal,
     isResultComplete,
-    resultExitGraceMs: context.config.resultExitGraceMs,
+    resultExitGraceMs: context.config.resultExitGraceMs
   };
 
   return commandOptions;

@@ -1,6 +1,6 @@
-import { buildProviderQueueOptions } from './provider-queue-options.util';
 import type { ExecuteCommandOptions, ExecutionResult } from '../../command-execution/common';
 import type { ResolvedProviderEntry } from '../common';
+import { buildProviderQueueOptions } from './provider-queue-options.util';
 
 const MODEL_ERROR_PATTERN =
   /model[_ ]not[_ ]found|modelnotfounderror|model.*not found|model.*not supported|model.*does not exist|unknown model|invalid model|no such model/i;
@@ -189,7 +189,7 @@ export const fetchAvailableModels = async (
       args,
       env,
       timeoutMs: MODELS_COMMAND_TIMEOUT_MS,
-      providerQueue,
+      providerQueue
     };
 
     const result = await executeCommandFn(options);

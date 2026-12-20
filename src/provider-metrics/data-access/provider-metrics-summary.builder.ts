@@ -18,7 +18,7 @@ const createProviderStatsAccumulator = (record: ProviderCallRecord): ProviderSta
     successCount,
     failureCount,
     totalExecutionTimeMs: record.executionTimeMs,
-    lastCallAt: record.calledAt,
+    lastCallAt: record.calledAt
   };
 
   return providerStatsAccumulator;
@@ -34,16 +34,14 @@ const updateProviderStatsAccumulator = (
     successCount: providerStatsAccumulator.successCount + (record.success ? 1 : 0),
     failureCount: providerStatsAccumulator.failureCount + (record.success ? 0 : 1),
     totalExecutionTimeMs: providerStatsAccumulator.totalExecutionTimeMs + record.executionTimeMs,
-    lastCallAt: record.calledAt,
+    lastCallAt: record.calledAt
   };
 
   return updatedProviderStatsAccumulator;
 };
 
 const toProviderStats = (providerStatsAccumulator: ProviderStatsAccumulator): ProviderStats => {
-  const avgExecutionTimeMs = Math.round(
-    providerStatsAccumulator.totalExecutionTimeMs / providerStatsAccumulator.totalCalls
-  );
+  const avgExecutionTimeMs = Math.round(providerStatsAccumulator.totalExecutionTimeMs / providerStatsAccumulator.totalCalls);
   const providerStats: ProviderStats = {
     provider: providerStatsAccumulator.provider,
     totalCalls: providerStatsAccumulator.totalCalls,
@@ -51,7 +49,7 @@ const toProviderStats = (providerStatsAccumulator: ProviderStatsAccumulator): Pr
     failureCount: providerStatsAccumulator.failureCount,
     totalExecutionTimeMs: providerStatsAccumulator.totalExecutionTimeMs,
     avgExecutionTimeMs,
-    lastCallAt: providerStatsAccumulator.lastCallAt,
+    lastCallAt: providerStatsAccumulator.lastCallAt
   };
 
   return providerStats;
@@ -75,9 +73,7 @@ const buildProviderStats = (records: ProviderCallRecord[]): ProviderStats[] => {
     accumulators.set(record.provider, nextProviderStatsAccumulator);
   }
 
-  const providerStats = Array.from(accumulators.values()).map((providerStatsAccumulator) =>
-    toProviderStats(providerStatsAccumulator)
-  );
+  const providerStats = Array.from(accumulators.values()).map((providerStatsAccumulator) => toProviderStats(providerStatsAccumulator));
 
   return providerStats;
 };
@@ -91,7 +87,7 @@ export const buildProviderMetricsSummary = (
     collectedSince: providerMetricsFile.collectedSince,
     metricsFilePath,
     totalCalls: providerMetricsFile.records.length,
-    providers,
+    providers
   };
 
   return providerMetricsSummary;

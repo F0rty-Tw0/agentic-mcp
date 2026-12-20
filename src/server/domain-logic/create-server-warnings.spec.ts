@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createServer } from './create-server';
 import type { ProvidersFile } from '../../shared';
 import type { AsyncViFn, SyncViFn } from '../../shared/command-execution/test/common/vi-fn.type';
 import { NO_PROVIDERS_WARNING } from '../common';
+import { createServer } from './create-server';
 
 type LoadConfigOptions = { readonly configPath?: string };
 
@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => {
     loadConfig,
     resolveCliBinary,
     registerAllTools,
-    warnDangerousFlags,
+    warnDangerousFlags
   };
 
   return result;
@@ -32,7 +32,7 @@ const mocks = vi.hoisted(() => {
 vi.mock('../../config/loader', () => {
   const mockedModule = {
     loadConfig: mocks.loadConfig,
-    warnDangerousFlags: mocks.warnDangerousFlags,
+    warnDangerousFlags: mocks.warnDangerousFlags
   };
 
   return mockedModule;
@@ -41,7 +41,7 @@ vi.mock('../../config/loader', () => {
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const mockedModule = {
     resolveCliBinary: mocks.resolveCliBinary,
-    killProcess: vi.fn(),
+    killProcess: vi.fn()
   };
 
   return mockedModule;
@@ -49,7 +49,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../tool-registry', () => {
   const mockedModule = {
-    registerAllTools: mocks.registerAllTools,
+    registerAllTools: mocks.registerAllTools
   };
 
   return mockedModule;
@@ -57,17 +57,15 @@ vi.mock('../../tool-registry', () => {
 
 type ProviderInput = ProvidersFile['providers'][string]['input'];
 
-const buildProvider = (
-  overrides: Partial<ProvidersFile['providers'][string]> = {}
-): ProvidersFile['providers'][string] => {
+const buildProvider = (overrides: Partial<ProvidersFile['providers'][string]> = {}): ProvidersFile['providers'][string] => {
   const ask = {
-    args: ['run'],
+    args: ['run']
   };
   const commands = {
-    ask,
+    ask
   };
   const input: ProviderInput = {
-    method: 'positional',
+    method: 'positional'
   };
   const result: ProvidersFile['providers'][string] = {
     enabled: true,
@@ -78,7 +76,7 @@ const buildProvider = (
     outputFormat: 'json',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -98,20 +96,20 @@ describe('createServer – warnings', () => {
       const flags = { autoMode: ['--yolo'] };
       const ask = {
         args: ['run'],
-        flags,
+        flags
       };
       const commands = {
-        ask,
+        ask
       };
       const providers = {
         copilot: buildProvider({
           command: 'copilot',
-          commands,
-        }),
+          commands
+        })
       };
       const config: ProvidersFile = {
         configVersion: 1,
-        providers,
+        providers
       };
 
       mocks.loadConfig.mockResolvedValue(config);
@@ -126,20 +124,20 @@ describe('createServer – warnings', () => {
       const flags = { autoMode: ['--yolo'] };
       const ask = {
         args: ['run'],
-        flags,
+        flags
       };
       const commands = {
-        ask,
+        ask
       };
       const providers = {
         copilot: buildProvider({
           command: 'copilot',
-          commands,
-        }),
+          commands
+        })
       };
       const config: ProvidersFile = {
         configVersion: 1,
-        providers,
+        providers
       };
 
       mocks.loadConfig.mockResolvedValue(config);
@@ -155,11 +153,11 @@ describe('createServer – warnings', () => {
     it('GIVEN no providers are available WHEN creating a server THEN writes warning to stderr', async () => {
       const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
       const providers = {
-        missing: buildProvider({ command: 'missing-cli' }),
+        missing: buildProvider({ command: 'missing-cli' })
       };
       const config: ProvidersFile = {
         configVersion: 1,
-        providers,
+        providers
       };
 
       mocks.loadConfig.mockResolvedValue(config);
@@ -173,11 +171,11 @@ describe('createServer – warnings', () => {
     it('GIVEN at least one provider is available WHEN creating a server THEN does not write warning to stderr', async () => {
       const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
       const providers = {
-        available: buildProvider({ command: 'available-cli' }),
+        available: buildProvider({ command: 'available-cli' })
       };
       const config: ProvidersFile = {
         configVersion: 1,
-        providers,
+        providers
       };
 
       mocks.loadConfig.mockResolvedValue(config);
@@ -191,11 +189,11 @@ describe('createServer – warnings', () => {
     it('GIVEN all providers are disabled WHEN creating a server THEN writes warning to stderr', async () => {
       const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
       const providers = {
-        disabled: buildProvider({ enabled: false, command: 'disabled-cli' }),
+        disabled: buildProvider({ enabled: false, command: 'disabled-cli' })
       };
       const config: ProvidersFile = {
         configVersion: 1,
-        providers,
+        providers
       };
 
       mocks.loadConfig.mockResolvedValue(config);

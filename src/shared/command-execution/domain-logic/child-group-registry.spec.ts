@@ -1,13 +1,24 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createChildGroupRegistry } from './child-group-registry';
 import { CHILD_GROUP_KILL_GRACE_MS } from '../common';
+import { createChildGroupRegistry } from './child-group-registry';
 
 const throwEsrch = (): never => {
   throw new Error('ESRCH');
 };
 
 const ignoreSigterm = (): true => true;
+
+const realListenerCount = process.listenerCount.bind(process);
+
+// Node queues an IPC message that arrives while listenerCount('message') is 0, and a queued vitest reply hangs the worker.
+const stubNoSignalListeners = (): void => {
+  vi.spyOn(process, 'listenerCount').mockImplementation((event) => {
+    const listenerCount = realListenerCount(event);
+
+    return String(event).startsWith('SIG') ? 0 : listenerCount;
+  });
+};
 
 type ProcessKill = (target: number, signal?: string | number) => true;
 
@@ -127,7 +138,7 @@ describe('FEATURE: child process group registry', () => {
 
   describe('GIVEN no other handler for SIGINT, SIGTERM or SIGHUP (CLI mode)', () => {
     it('WHEN the first group is tracked THEN a forwarder is installed for each signal', () => {
-      vi.spyOn(process, 'listenerCount').mockReturnValue(0);
+      stubNoSignalListeners();
       const registry = createChildGroupRegistry();
 
       registry.track(4242);
@@ -139,7 +150,7 @@ describe('FEATURE: child process group registry', () => {
     });
 
     it('WHEN the signal arrives THEN the groups are terminated and the signal is re-raised', async () => {
-      vi.spyOn(process, 'listenerCount').mockReturnValue(0);
+      stubNoSignalListeners();
       const killSpy = vi.spyOn(process, 'kill').mockImplementation(exitOnSigterm());
       const registry = createChildGroupRegistry();
 
@@ -156,7 +167,7 @@ describe('FEATURE: child process group registry', () => {
     });
 
     it('WHEN the signal arrives and the group ignores SIGTERM THEN it gets SIGKILL before the signal is re-raised', async () => {
-      vi.spyOn(process, 'listenerCount').mockReturnValue(0);
+      stubNoSignalListeners();
       const killSpy = vi.spyOn(process, 'kill').mockImplementation(ignoreSigterm);
       const registry = createChildGroupRegistry();
 
@@ -173,12 +184,12 @@ describe('FEATURE: child process group registry', () => {
       expect(signals).toStrictEqual([
         [-4242, 'SIGTERM'],
         [-4242, 'SIGKILL'],
-        [process.pid, 'SIGINT'],
+        [process.pid, 'SIGINT']
       ]);
     });
 
     it('WHEN a second signal arrives inside the grace period THEN the groups get SIGKILL and it is re-raised at once', () => {
-      vi.spyOn(process, 'listenerCount').mockReturnValue(0);
+      stubNoSignalListeners();
       const killSpy = vi.spyOn(process, 'kill').mockImplementation(ignoreSigterm);
       const registry = createChildGroupRegistry();
 
@@ -196,7 +207,7 @@ describe('FEATURE: child process group registry', () => {
       expect(signals).toStrictEqual([
         [-4242, 'SIGTERM'],
         [-4242, 'SIGKILL'],
-        [process.pid, 'SIGTERM'],
+        [process.pid, 'SIGTERM']
       ]);
       expect(process.removeListener).toHaveBeenCalledTimes(3);
     });

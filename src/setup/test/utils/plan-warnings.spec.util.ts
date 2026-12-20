@@ -14,15 +14,13 @@ export const createSetupPlanInput = (overrides: Partial<SetupPlanInput> = {}): S
     backup: 'if-exists',
     env: {},
     toolTimeout: undefined,
-    ...overrides,
+    ...overrides
   };
 
   return setupPlanInput;
 };
 
-export const createClientConfigMergeResult = (
-  overrides: Partial<ClientConfigMergeResult> = {}
-): ClientConfigMergeResult => {
+export const createClientConfigMergeResult = (overrides: Partial<ClientConfigMergeResult> = {}): ClientConfigMergeResult => {
   const mergeResult: ClientConfigMergeResult = {
     status: 'merged',
     configText: '{}\n',
@@ -31,7 +29,7 @@ export const createClientConfigMergeResult = (
     rewritten: false,
     rewriteCause: undefined,
     reason: undefined,
-    ...overrides,
+    ...overrides
   };
 
   return mergeResult;
@@ -44,7 +42,7 @@ export const createPlanWarningsInput = (overrides: Partial<PlanWarningsInput> = 
     isClaudeStateOverwrite: false,
     isInvalidMerge: false,
     mergedConfig: createClientConfigMergeResult(),
-    ...overrides,
+    ...overrides
   };
 
   return planWarningsInput;

@@ -7,7 +7,7 @@ export const buildErrorResult = (text: string): CallToolResult => {
   const content: TextContent[] = [{ type: 'text', text }];
   const result: CallToolResult = {
     isError: true,
-    content,
+    content
   };
 
   return result;
@@ -22,7 +22,7 @@ export const buildProviderFailure = (
     provider: provider.name,
     success: false,
     executionTimeMs,
-    error,
+    error
   };
 
   return result;
@@ -37,7 +37,7 @@ export const buildProviderSuccess = (
     provider: provider.name,
     success: true,
     executionTimeMs,
-    response,
+    response
   };
 
   return result;

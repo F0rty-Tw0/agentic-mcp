@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildSetupPlan } from './plan-setup.util';
 import type { McpServerEntry, SetupEnv, SetupPlan, SupportedClient } from '../common';
+import { buildSetupPlan } from './plan-setup.util';
 
 const AGENTIC_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 type EnvPlanInput = {
@@ -32,7 +32,7 @@ const planWithEnv = (envPlanInput: EnvPlanInput): SetupPlan => {
     existingConfigText: undefined,
     agenticServerEntry: AGENTIC_SERVER_ENTRY,
     backup: 'if-exists',
-    env,
+    env
   });
 
   return plan;
@@ -46,7 +46,7 @@ describe('FEATURE: setup plan warnings for a client config moved by an environme
       const result = planWithEnv({ client: 'codex', env });
 
       expect(result.warnings).toStrictEqual([
-        'CODEX_HOME is set, so codex may read /srv/codex/config.toml instead of /home/dev/.codex/config.toml, which setup writes. If it does, run setup again with --path /srv/codex/config.toml.',
+        'CODEX_HOME is set, so codex may read /srv/codex/config.toml instead of /home/dev/.codex/config.toml, which setup writes. If it does, run setup again with --path /srv/codex/config.toml.'
       ]);
     });
   });
@@ -88,7 +88,7 @@ describe('FEATURE: setup plan warnings for a client config moved by an environme
       const result = planWithEnv({ client: 'gemini', env });
 
       expect(result.warnings).toStrictEqual([
-        'GEMINI_CLI_HOME is set, so gemini may read /srv/gemini/.gemini/settings.json instead of /home/dev/.gemini/settings.json, which setup writes. If it does, run setup again with --path /srv/gemini/.gemini/settings.json.',
+        'GEMINI_CLI_HOME is set, so gemini may read /srv/gemini/.gemini/settings.json instead of /home/dev/.gemini/settings.json, which setup writes. If it does, run setup again with --path /srv/gemini/.gemini/settings.json.'
       ]);
     });
   });
@@ -97,7 +97,7 @@ describe('FEATURE: setup plan warnings for a client config moved by an environme
     it('WHEN building the opencode plan THEN it warns about each variable', () => {
       const env = createEnv([
         ['XDG_CONFIG_HOME', '/srv/xdg'],
-        ['OPENCODE_CONFIG', '/srv/opencode.json'],
+        ['OPENCODE_CONFIG', '/srv/opencode.json']
       ]);
 
       const result = planWithEnv({ client: 'opencode', env });
@@ -113,9 +113,7 @@ describe('FEATURE: setup plan warnings for a client config moved by an environme
 
       const result = planWithEnv({ client: 'claude-code', env });
 
-      expect(result.warnings).toContainEqual(
-        expect.stringMatching(/^CLAUDE_CONFIG_DIR is set, so claude-code may read/)
-      );
+      expect(result.warnings).toContainEqual(expect.stringMatching(/^CLAUDE_CONFIG_DIR is set, so claude-code may read/));
     });
   });
 
@@ -123,7 +121,7 @@ describe('FEATURE: setup plan warnings for a client config moved by an environme
     it('WHEN building the gemini plan THEN there is no warning', () => {
       const env = createEnv([
         ['CODEX_HOME', '/srv/codex'],
-        ['XDG_CONFIG_HOME', ''],
+        ['XDG_CONFIG_HOME', '']
       ]);
 
       const result = planWithEnv({ client: 'gemini', env });

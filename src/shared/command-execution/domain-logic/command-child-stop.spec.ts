@@ -3,15 +3,15 @@ import { PassThrough } from 'node:stream';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setupChildStop } from './command-child-stop';
-import { killProcess } from './platform';
 import type { StoppableChild } from '../common';
 import { STDIO_RELEASE_GRACE_MS } from '../common';
+import { setupChildStop } from './command-child-stop';
+import { killProcess } from './platform';
 
 vi.mock('./platform', () => {
   const killProcessMock = vi.fn().mockResolvedValue(true);
   const mockedModule = {
-    killProcess: killProcessMock,
+    killProcess: killProcessMock
   };
 
   return mockedModule;
@@ -36,13 +36,13 @@ const createFakeChild = (overrides: Partial<StoppableChild> = {}): FakeChild => 
     on: (event, listener) => emitter.on(event, listener),
     stdout,
     stderr,
-    ...overrides,
+    ...overrides
   };
 
   const fakeChild: FakeChild = {
     child,
     emitExit: () => emitter.emit('exit'),
-    destroyed: () => stdout.destroyed && stderr.destroyed,
+    destroyed: () => stdout.destroyed && stderr.destroyed
   };
 
   return fakeChild;

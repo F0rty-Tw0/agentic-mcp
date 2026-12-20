@@ -38,7 +38,7 @@ const buildKeptNonPositiveChoice = (input: KeptChoiceInput): TimeoutChoice => {
   const keptChoice: TimeoutChoice = {
     value: existingValue,
     note: `agentic-mcp ${key}: kept your ${kept} (0 or below; see the warning).`,
-    warning: `agentic-mcp ${key}: kept your ${kept}. The client does not document what 0 or a negative value means (it may mean no limit), so setup leaves it; if the client stops long provider runs, set ${key} to at least ${String(generatedValue)}.`,
+    warning: `agentic-mcp ${key}: kept your ${kept}. The client does not document what 0 or a negative value means (it may mean no limit), so setup leaves it; if the client stops long provider runs, set ${key} to at least ${String(generatedValue)}.`
   };
 
   return keptChoice;
@@ -51,7 +51,7 @@ export const chooseTimeout = (input: TimeoutChoiceInput): TimeoutChoice => {
   if (!isTimeoutValue(existingValue)) {
     const setChoice: TimeoutChoice = {
       value: generatedValue,
-      note: `agentic-mcp ${key}: set to ${String(generatedValue)} (was not set).`,
+      note: `agentic-mcp ${key}: set to ${String(generatedValue)} (was not set).`
     };
 
     return setChoice;
@@ -64,7 +64,7 @@ export const chooseTimeout = (input: TimeoutChoiceInput): TimeoutChoice => {
   if (existingValue >= generatedValue) {
     const keptChoice: TimeoutChoice = {
       value: existingValue,
-      note: `agentic-mcp ${key}: kept your ${String(existingValue)} (not lower than ${String(generatedValue)}).`,
+      note: `agentic-mcp ${key}: kept your ${String(existingValue)} (not lower than ${String(generatedValue)}).`
     };
 
     return keptChoice;
@@ -72,7 +72,7 @@ export const chooseTimeout = (input: TimeoutChoiceInput): TimeoutChoice => {
 
   const raisedChoice: TimeoutChoice = {
     value: generatedValue,
-    note: `agentic-mcp ${key}: raised from ${String(existingValue)} to ${String(generatedValue)}.`,
+    note: `agentic-mcp ${key}: raised from ${String(existingValue)} to ${String(generatedValue)}.`
   };
 
   return raisedChoice;
@@ -94,7 +94,7 @@ export const chooseAliasTimeout = (input: AliasChoiceInput): TimeoutChoice | und
 
   if (aliasSeconds >= generatedValue) {
     const keptChoice: TimeoutChoice = {
-      note: `agentic-mcp ${rule.key}: not set; kept your ${aliasLabel} (not lower than ${String(generatedValue)} s).`,
+      note: `agentic-mcp ${rule.key}: not set; kept your ${aliasLabel} (not lower than ${String(generatedValue)} s).`
     };
 
     return keptChoice;
@@ -102,7 +102,7 @@ export const chooseAliasTimeout = (input: AliasChoiceInput): TimeoutChoice | und
 
   const setChoice: TimeoutChoice = {
     value: generatedValue,
-    note: `agentic-mcp ${rule.key}: set to ${String(generatedValue)} (your ${aliasLabel} was lower).`,
+    note: `agentic-mcp ${rule.key}: set to ${String(generatedValue)} (your ${aliasLabel} was lower).`
   };
 
   return setChoice;

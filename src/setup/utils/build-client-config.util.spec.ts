@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildClientConfig } from './build-client-config.util';
 import { CLIENT_TARGETS } from '../common';
 import type { CodexServerEntry, StdioServerEntry } from '../common';
+import { buildClientConfig } from './build-client-config.util';
 
 const GEMINI_ENTRY: StdioServerEntry = { command: 'npx', args: ['-y', 'agentic-mcp'], timeout: 4_260_000 };
 
@@ -10,7 +10,7 @@ const CODEX_ENTRY: CodexServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
   tool_timeout_sec: 4260,
-  startup_timeout_sec: 60,
+  startup_timeout_sec: 60
 };
 
 describe('FEATURE: client config text', () => {
@@ -19,7 +19,7 @@ describe('FEATURE: client config text', () => {
       const result = buildClientConfig({
         existingConfigText: undefined,
         agenticServerEntry: GEMINI_ENTRY,
-        target: CLIENT_TARGETS.gemini,
+        target: CLIENT_TARGETS.gemini
       });
       const servers = { 'agentic-mcp': GEMINI_ENTRY };
       const expectedText = `${JSON.stringify({ mcpServers: servers }, null, 2)}\n`;
@@ -34,7 +34,7 @@ describe('FEATURE: client config text', () => {
       const result = buildClientConfig({
         existingConfigText: undefined,
         agenticServerEntry: CODEX_ENTRY,
-        target: CLIENT_TARGETS.codex,
+        target: CLIENT_TARGETS.codex
       });
 
       expect(result.configText).toMatch(/^\[mcp_servers\.agentic-mcp\]\n/);

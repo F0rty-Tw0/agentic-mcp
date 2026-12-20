@@ -18,8 +18,7 @@ type ParsedSessionResponse = {
   readonly result?: unknown;
 };
 
-const isParsedSessionResponse = (value: unknown): value is ParsedSessionResponse =>
-  typeof value === 'object' && value !== null;
+const isParsedSessionResponse = (value: unknown): value is ParsedSessionResponse => typeof value === 'object' && value !== null;
 
 const safeValidateSessionId = (value?: string): string | undefined => {
   if (!value) return;
@@ -35,8 +34,7 @@ const safeValidateSessionId = (value?: string): string | undefined => {
 
 const asString = (value: unknown): string | undefined => (typeof value === 'string' ? value : undefined);
 
-const isParsedResultEnvelope = (value: unknown): value is ParsedResultEnvelope =>
-  typeof value === 'object' && value !== null;
+const isParsedResultEnvelope = (value: unknown): value is ParsedResultEnvelope => typeof value === 'object' && value !== null;
 
 // agy stream-json nests the id in its terminal event: {"event":"result","result":{"conversation_id":...}}.
 const readResultConversationId = (result: unknown): string | undefined => {
@@ -60,8 +58,7 @@ const parseJsonSessionId = (stdout: string): string | undefined => {
     const camelCaseSessionId = asString(parsed.sessionID);
     const sessionIdInSession = asString(parsed.session?.id);
     const resultConversationId = readResultConversationId(parsed.result);
-    const candidate =
-      sessionId ?? conversationId ?? threadId ?? camelCaseSessionId ?? sessionIdInSession ?? resultConversationId;
+    const candidate = sessionId ?? conversationId ?? threadId ?? camelCaseSessionId ?? sessionIdInSession ?? resultConversationId;
 
     return safeValidateSessionId(candidate);
   } catch {
@@ -90,11 +87,7 @@ const parseTextSessionId = (stdout: string): string | undefined => {
   return safeValidateSessionId(match?.[1]);
 };
 
-export const extractNativeSessionId = (
-  _providerName: string,
-  stdout: string,
-  outputFormat: OutputFormat
-): string | undefined => {
+export const extractNativeSessionId = (_providerName: string, stdout: string, outputFormat: OutputFormat): string | undefined => {
   if (outputFormat === 'stream-json') return parseNdjsonSessionId(stdout);
 
   if (outputFormat === 'text') return parseTextSessionId(stdout);

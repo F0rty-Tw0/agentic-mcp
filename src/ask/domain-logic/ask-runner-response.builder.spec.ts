@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { resolveModelHint } from './ask-command';
-import { buildSuccessfulResponse } from './ask-runner-response.builder';
-import { buildAttribution } from './attribution.builder';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared';
 import { TEST_PROVIDER_CONFIG_STUB } from '../../shared/provider/test/stubs/provider-config.stub';
 import type { ProviderOutputMetadata, SuccessResponseInput } from '../common';
 import { buildCappedOutput, parseProviderOutput } from '../utils';
+import { resolveModelHint } from './ask-command';
+import { buildSuccessfulResponse } from './ask-runner-response.builder';
+import { buildAttribution } from './attribution.builder';
 
 vi.mock('./ask-command', () => {
   const result = {
-    resolveModelHint: vi.fn(() => ''),
+    resolveModelHint: vi.fn(() => '')
   };
 
   return result;
@@ -22,7 +22,7 @@ vi.mock('./attribution.builder', () => {
       const attribution = { provider: 'test-provider' };
 
       return attribution;
-    }),
+    })
   };
 
   return result;
@@ -35,7 +35,7 @@ vi.mock('../utils', () => {
       const parsedOutput = { text: stdout };
 
       return parsedOutput;
-    }),
+    })
   };
 
   return result;
@@ -46,7 +46,7 @@ const stubContext = (overrides?: Partial<ResolvedProviderEntry>): ResolvedProvid
     name: 'test-provider',
     binaryPath: '/usr/bin/test',
     config: TEST_PROVIDER_CONFIG_STUB,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -61,7 +61,7 @@ const stubStreamNotifier = (): SuccessResponseInput['streamNotifier'] => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled: false,
+    enabled: false
   };
 
   return result;
@@ -71,7 +71,7 @@ const stubSummary = (): SuccessResponseInput['summary'] => {
   return {
     executionTimeMs: 1500,
     truncated: false,
-    stdoutBytes: 100,
+    stdoutBytes: 100
   } as unknown as SuccessResponseInput['summary'];
 };
 
@@ -90,7 +90,7 @@ const buildInput = (overrides?: Partial<SuccessResponseInput>): SuccessResponseI
     streamNotifier: stubStreamNotifier(),
     summary: stubSummary(),
     sessionMode: 'none',
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -119,7 +119,7 @@ describe('buildSuccessfulResponse', () => {
 
       expect(result.structuredContent).toStrictEqual({
         response: 'hello world',
-        attribution,
+        attribution
       });
     });
 
@@ -211,9 +211,7 @@ describe('buildSuccessfulResponse', () => {
 
       await buildSuccessfulResponse(input);
 
-      expect(resolveModelHint).toHaveBeenCalledWith(
-        expect.objectContaining({ stdout: 'parsed text', stderr: 'some error' })
-      );
+      expect(resolveModelHint).toHaveBeenCalledWith(expect.objectContaining({ stdout: 'parsed text', stderr: 'some error' }));
     });
 
     it('GIVEN execution details WHEN building THEN calls buildAttribution with correct input', async () => {
@@ -221,7 +219,7 @@ describe('buildSuccessfulResponse', () => {
 
       vi.mocked(parseProviderOutput).mockReturnValueOnce({
         text: 'output',
-        metadata,
+        metadata
       });
       const args = { prompt: 'test', model: 'gpt-4' };
       const input = buildInput({
@@ -229,7 +227,7 @@ describe('buildSuccessfulResponse', () => {
         truncated: true,
         stdoutBytes: 512,
         sessionMode: 'tier1-prepend',
-        args,
+        args
       });
 
       await buildSuccessfulResponse(input);
@@ -243,7 +241,7 @@ describe('buildSuccessfulResponse', () => {
         result,
         outputFormat: 'json',
         metadata: expectedMetadata,
-        sessionMode: 'tier1-prepend',
+        sessionMode: 'tier1-prepend'
       });
     });
 

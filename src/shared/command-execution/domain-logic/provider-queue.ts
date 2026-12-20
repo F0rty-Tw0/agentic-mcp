@@ -1,5 +1,6 @@
 import { DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS, GLOBAL_MAX_CONCURRENT_SPAWNS } from '../common';
 import type { ProviderQueueOptions } from '../common';
+import type { ProviderQueueLease, ProviderQueueState, QueuedRequest, QueuedRequestRef } from '../common/provider-queue.type';
 import { createQueueTimeoutHandler } from './provider-queue-timeout.util';
 import {
   buildLease,
@@ -9,14 +10,8 @@ import {
   getOrCreateProviderQueueState,
   rejectQueuedRequest,
   removeAbortListener,
-  startQueuedRequest,
+  startQueuedRequest
 } from './provider-queue.util';
-import type {
-  ProviderQueueLease,
-  ProviderQueueState,
-  QueuedRequest,
-  QueuedRequestRef,
-} from '../common/provider-queue.type';
 
 type ProviderQueueStore = {
   readonly acquireSlot: (options: ProviderQueueOptions) => Promise<ProviderQueueLease>;
@@ -83,7 +78,7 @@ const waitForQueuedSlot = async (
         signal,
         onAbort,
         reject,
-        error: buildQueueAbortError(),
+        error: buildQueueAbortError()
       });
     };
 
@@ -94,7 +89,7 @@ const waitForQueuedSlot = async (
       signal,
       onAbort,
       reject,
-      queuedRequestRef,
+      queuedRequestRef
     });
 
     const queuedRequest: QueuedRequest = {
@@ -103,7 +98,7 @@ const waitForQueuedSlot = async (
       resolve: (): void => {
         removeAbortListener(signal, onAbort);
         resolve();
-      },
+      }
     };
 
     queuedRequestRef.current = queuedRequest;
@@ -123,19 +118,14 @@ export const createProviderQueueStore = (options: CreateProviderQueueStoreOption
     globalActiveCount--;
   };
   const getGlobalActiveCount = (): number => globalActiveCount;
-  const drainQueues = createDrainQueues(
-    providerStates,
-    globalMaxConcurrency,
-    getGlobalActiveCount,
-    incrementGlobalActiveCount
-  );
+  const drainQueues = createDrainQueues(providerStates, globalMaxConcurrency, getGlobalActiveCount, incrementGlobalActiveCount);
   const releaseProviderSlot = createReleaseProviderSlot(providerStates, decrementGlobalActiveCount, drainQueues);
   const acquireSlot = async (providerQueueOptions: ProviderQueueOptions): Promise<ProviderQueueLease> => {
     if (providerQueueOptions.signal?.aborted) throw buildQueueAbortError();
 
     const normalizedOptions: ProviderQueueOptions = {
       ...providerQueueOptions,
-      queueTimeoutMs: providerQueueOptions.queueTimeoutMs || DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS,
+      queueTimeoutMs: providerQueueOptions.queueTimeoutMs || DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS
     };
     const state = getOrCreateProviderQueueState(providerStates, normalizedOptions);
 

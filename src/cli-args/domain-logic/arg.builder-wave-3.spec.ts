@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildArgArray } from './arg.builder';
 import type { ProviderConfig } from '../../shared';
 import { createCliArgsConfig as createConfig } from '../test/utils/cli-args-config.spec.util';
+import { buildArgArray } from './arg.builder';
 
 describe('buildArgArray wave 3 provider patterns', () => {
   describe('wave 3a', () => {
@@ -12,7 +12,7 @@ describe('buildArgArray wave 3 provider patterns', () => {
         method: 'flag',
         args: ['--message'],
         trailingArgs: ['--yes'],
-        flags,
+        flags
       });
 
       const result = buildArgArray(config, { prompt: 'refactor this', model: 'sonnet' });
@@ -27,7 +27,7 @@ describe('buildArgArray wave 3 provider patterns', () => {
         method: 'flag',
         args: ['run', '--text'],
         trailingArgs: ['--no-session', '--output-format', 'json'],
-        flags,
+        flags
       });
 
       const result = buildArgArray(config, { prompt: 'summarize repo', model: 'goose-1' });
@@ -40,7 +40,7 @@ describe('buildArgArray wave 3 provider patterns', () => {
         'goose-1',
         '--no-session',
         '--output-format',
-        'json',
+        'json'
       ]);
       expect(result.stdinInput).toBeUndefined();
     });
@@ -51,11 +51,11 @@ describe('buildArgArray wave 3 provider patterns', () => {
         method: 'stdin',
         args: ['--execute'],
         trailingArgs: ['--stream-json'],
-        flags,
+        flags
       });
       const config: ProviderConfig = {
         ...baseConfig,
-        outputFormat: 'stream-json',
+        outputFormat: 'stream-json'
       };
 
       const result = buildArgArray(config, { prompt: 'ship it', auto_mode: true });
@@ -72,11 +72,11 @@ describe('buildArgArray wave 3 provider patterns', () => {
         method: 'positional',
         args: ['-y'],
         trailingArgs: ['--json'],
-        flags: {},
+        flags: {}
       });
       const config: ProviderConfig = {
         ...baseConfig,
-        outputFormat: 'stream-json',
+        outputFormat: 'stream-json'
       };
 
       const result = buildArgArray(config, { prompt: 'review this diff' });
@@ -90,20 +90,20 @@ describe('buildArgArray wave 3 provider patterns', () => {
       const flags = {
         model: '--model',
         workingDir: '--workspace',
-        sandbox,
+        sandbox
       };
       const config = createConfig({
         method: 'flag',
         args: ['-p'],
         trailingArgs: ['--output-format', 'json'],
-        flags,
+        flags
       });
 
       const result = buildArgArray(config, {
         prompt: 'audit auth flow',
         model: 'gpt-5.2',
         working_directory: '/repo',
-        sandbox: 'enabled',
+        sandbox: 'enabled'
       });
 
       expect(result.args).toStrictEqual([
@@ -116,7 +116,7 @@ describe('buildArgArray wave 3 provider patterns', () => {
         '--sandbox',
         'enabled',
         '--output-format',
-        'json',
+        'json'
       ]);
     });
 
@@ -126,13 +126,13 @@ describe('buildArgArray wave 3 provider patterns', () => {
         method: 'positional',
         args: ['exec'],
         trailingArgs: ['--output-format', 'json'],
-        flags,
+        flags
       });
 
       const result = buildArgArray(config, {
         prompt: 'summarize src/server',
         model: 'claude-opus-4-6',
-        working_directory: '/workspace/repo',
+        working_directory: '/workspace/repo'
       });
 
       expect(result.args).toStrictEqual([
@@ -143,7 +143,7 @@ describe('buildArgArray wave 3 provider patterns', () => {
         '--cwd',
         '/workspace/repo',
         '--output-format',
-        'json',
+        'json'
       ]);
     });
   });

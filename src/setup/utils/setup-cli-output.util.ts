@@ -4,7 +4,7 @@ import {
   buildMinimalNextSteps,
   buildMinimalSummary,
   buildProviderBlock,
-  formatSkillOutput,
+  formatSkillOutput
 } from './setup-cli-output-helpers.util';
 
 const buildSection = (title: string, values: string[]): string[] => {
@@ -56,7 +56,7 @@ export const formatJsonSetupOutput = (input: ConfiguredSetupOutputInput): string
     providers: detectedProviders,
     result,
     skillResult,
-    summary,
+    summary
   };
 
   return `${JSON.stringify(payload, null, 2)}\n`;
@@ -82,7 +82,7 @@ export const formatHumanSetupOutput = (input: ConfiguredSetupOutputInput): strin
     ...unprovenSection,
     '',
     summary.nextStep.kind === 'prove' ? 'Next command to prove real use:' : 'Next diagnostic step:',
-    `  ${summary.nextStep.command}`,
+    `  ${summary.nextStep.command}`
   ];
 
   if (plan.notes.length > 0) {
@@ -115,7 +115,7 @@ export const formatJsonMinimalSetupOutput = (input: MinimalSetupOutputInput): st
     providers: input.detectedProviders,
     skillResult: input.skillResult,
     nextSteps,
-    summary,
+    summary
   };
 
   return `${JSON.stringify(payload, null, 2)}\n`;
@@ -138,7 +138,7 @@ export const formatHumanMinimalSetupOutput = (input: MinimalSetupOutputInput): s
     ...unprovenSection,
     '',
     'Next step:',
-    `  ${summary.nextStep.command}`,
+    `  ${summary.nextStep.command}`
   ];
 
   if (summary.firstProofCommand != null) {

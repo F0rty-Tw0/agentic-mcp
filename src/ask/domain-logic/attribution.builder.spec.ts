@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildAttribution } from './attribution.builder';
 import type { ProviderAttribution } from '../common';
+import { buildAttribution } from './attribution.builder';
 
 describe('buildAttribution', () => {
   const BASE_RESULT = {
@@ -13,7 +13,7 @@ describe('buildAttribution', () => {
     exitCode: 0,
     signal: null,
     timedOut: false,
-    stderrBytes: 0,
+    stderrBytes: 0
   } as const;
 
   describe('provider field', () => {
@@ -24,7 +24,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.provider).toBe('claude');
@@ -37,7 +37,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.provider).toBe('codex');
@@ -52,7 +52,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.model).toBe('gpt-4');
@@ -65,7 +65,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.model).toBeUndefined();
@@ -81,7 +81,7 @@ describe('buildAttribution', () => {
         result: executionResult,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.executionTimeMs).toBe(1500);
@@ -95,7 +95,7 @@ describe('buildAttribution', () => {
         result: executionResult,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.executionTimeMs).toBe(0);
@@ -111,7 +111,7 @@ describe('buildAttribution', () => {
         result: executionResult,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.outputBytes).toBe(256);
@@ -127,7 +127,7 @@ describe('buildAttribution', () => {
         result: executionResult,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.truncated).toBe(false);
@@ -141,7 +141,7 @@ describe('buildAttribution', () => {
         result: executionResult,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.truncated).toBe(true);
@@ -156,7 +156,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'json',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.outputFormat).toBe('json');
@@ -169,7 +169,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'stream-json',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.outputFormat).toBe('stream-json');
@@ -182,7 +182,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.outputFormat).toBe('text');
@@ -197,7 +197,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.sessionMode).toBeUndefined();
@@ -210,7 +210,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'tier1-prepend',
+        sessionMode: 'tier1-prepend'
       });
 
       expect(result.sessionMode).toBe('tier1-prepend');
@@ -223,7 +223,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'tier2-native',
+        sessionMode: 'tier2-native'
       });
 
       expect(result.sessionMode).toBe('tier2-native');
@@ -239,7 +239,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'json',
         metadata,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.outputFormatObserved).toBe('json');
@@ -252,7 +252,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'text',
         metadata: undefined,
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(result.outputFormatObserved).toBeUndefined();
@@ -266,7 +266,7 @@ describe('buildAttribution', () => {
         result: BASE_RESULT,
         outputFormat: 'json',
         sessionMode: 'none',
-        warning: 'stopped after result',
+        warning: 'stopped after result'
       });
 
       expect(result.warning).toBe('stopped after result');
@@ -277,7 +277,7 @@ describe('buildAttribution', () => {
         provider: 'claude',
         result: BASE_RESULT,
         outputFormat: 'json',
-        sessionMode: 'none',
+        sessionMode: 'none'
       });
 
       expect(Object.keys(result)).not.toContain('warning');
@@ -294,7 +294,7 @@ describe('buildAttribution', () => {
         result: executionResult,
         outputFormat: 'stream-json',
         metadata,
-        sessionMode: 'tier1-prepend',
+        sessionMode: 'tier1-prepend'
       });
 
       const expected: ProviderAttribution = {
@@ -305,7 +305,7 @@ describe('buildAttribution', () => {
         truncated: true,
         outputFormat: 'stream-json',
         sessionMode: 'tier1-prepend',
-        outputFormatObserved: 'stream-json',
+        outputFormatObserved: 'stream-json'
       };
 
       expect(result).toStrictEqual(expected);

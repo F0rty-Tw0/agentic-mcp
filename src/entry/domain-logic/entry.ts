@@ -6,11 +6,11 @@ import { isCliSubcommand, runCli } from '../../cli';
 import { runProve } from '../../prove';
 import { runSetup } from '../../setup';
 import { APP_VERSION } from '../../shared';
+import type { ConfigPathOptions } from '../../shared/provider/common';
 import { HELP_TEXT } from '../common';
 import { parseConfigPath } from '../utils';
 import { registerGracefulShutdown } from './graceful-shutdown';
 import { createServerFactory } from './server-factory';
-import type { ConfigPathOptions } from '../../shared/provider/common';
 
 const reportStdioError = (error: Error): void => {
   process.stderr.write(`agentic-mcp: ${error.message}\n`);

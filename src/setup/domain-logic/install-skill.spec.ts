@@ -32,7 +32,7 @@ vi.mock('node:fs/promises', () => {
   const fsModule = {
     mkdir: mocks.mkdir,
     readFile: mocks.readFile,
-    writeFile: mocks.writeFile,
+    writeFile: mocks.writeFile
   };
 
   return fsModule;
@@ -49,7 +49,7 @@ const createDeps = (overrides?: Record<string, unknown>): Record<string, unknown
     readFile,
     writeFile,
     mkdir,
-    homeDirectory: '/home/dev',
+    homeDirectory: '/home/dev'
   };
   const deps = { ...defaults, ...overrides };
 

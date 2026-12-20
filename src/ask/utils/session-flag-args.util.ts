@@ -1,10 +1,5 @@
 import type { FlagValue, ProviderConfig } from '../../shared/provider/common';
-import {
-  SESSION_CONTINUE_FLAG_KEY,
-  SESSION_FLAG_VALUE_JOINER,
-  SESSION_RESUME_FLAG_KEY,
-  SESSION_START_FLAG_KEY,
-} from '../common';
+import { SESSION_CONTINUE_FLAG_KEY, SESSION_FLAG_VALUE_JOINER, SESSION_RESUME_FLAG_KEY, SESSION_START_FLAG_KEY } from '../common';
 
 const resolveValueFlagArgs = (flag: string, value: string): string[] => {
   const isJoinedFlag = flag.endsWith(SESSION_FLAG_VALUE_JOINER);

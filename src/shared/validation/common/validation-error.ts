@@ -11,7 +11,7 @@ export class ValidationError extends Error {
     const content: McpTextContent[] = [{ type: 'text', text: `Validation error: ${this.message}` }];
     const mcpErrorResponse: McpErrorResponse = {
       isError: true,
-      content,
+      content
     };
 
     return mcpErrorResponse;

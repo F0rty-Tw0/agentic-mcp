@@ -1,7 +1,6 @@
 import type { CallToolResult, ServerNotification, TextContent } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleReview } from './review.handler';
 import type { ExecutionResult } from '../../shared';
 import { executeCommand } from '../../shared';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
@@ -9,6 +8,7 @@ import type { ReviewToolArgs } from '../common';
 import { ASK_DEFAULT_ARG_ARRAY_STUB } from '../test/stubs/ask-arg-array.stub';
 import { ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { createAskContext } from '../test/utils/ask-context.spec.util';
+import { handleReview } from './review.handler';
 
 vi.mock('../../cli-args/domain-logic/arg.builder', () => {
   const result = { buildReviewArgArray: vi.fn(() => ASK_DEFAULT_ARG_ARRAY_STUB) };
@@ -29,7 +29,7 @@ vi.mock('./ask-runner-response.builder', () => {
       const successResponse: CallToolResult = { content: successContent };
 
       return Promise.resolve(successResponse);
-    }),
+    })
   };
 
   return result;
@@ -103,10 +103,7 @@ describe('FEATURE: review heartbeat', () => {
       pendingExecution.resolve(ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB);
       await reviewPromise;
 
-      expect(readProgressMessages(sendNotification)).toStrictEqual([
-        'Processing… (0s elapsed)',
-        'Processing… (30s elapsed)',
-      ]);
+      expect(readProgressMessages(sendNotification)).toStrictEqual(['Processing… (0s elapsed)', 'Processing… (30s elapsed)']);
     });
 
     it('WHEN the review has finished THEN no further heartbeat is sent', async () => {

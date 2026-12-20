@@ -7,7 +7,7 @@ export type {
   AskStreamExecutionSummary,
   HeldErrorStreamNotifier,
   NotifierState,
-  StreamNotifier,
+  StreamNotifier
 } from './stream-event.type';
 
 export {
@@ -17,5 +17,5 @@ export {
   MAX_STREAM_CHUNK_BYTES,
   STREAM_COALESCE_WINDOW_MS,
   STREAM_PROGRESS_START,
-  TERMINAL_EVENT_GRACE_TIMEOUT_MS,
+  TERMINAL_EVENT_GRACE_TIMEOUT_MS
 } from './streaming.const';

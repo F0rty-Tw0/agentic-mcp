@@ -1,14 +1,14 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MAX_RESULT_TEXT_LENGTH } from '../common';
 import {
   createBackgroundJob,
   getBackgroundJob,
   resetBackgroundJobStoreForTests,
   setBackgroundJobCompleted,
   setBackgroundJobFailed,
-  setBackgroundJobRunning,
+  setBackgroundJobRunning
 } from './job-store';
-import { MAX_RESULT_TEXT_LENGTH } from '../common';
 
 describe('background-job-store', () => {
   beforeEach(() => {
@@ -98,7 +98,8 @@ describe('background-job-store', () => {
 
       const result = setBackgroundJobRunning(job.id);
 
-      expect(result?.updatedAt).not.toBe(originalUpdatedAt);
+      assert(result, 'the job must exist');
+      expect(result.updatedAt).not.toBe(originalUpdatedAt);
     });
 
     it('GIVEN a pending job WHEN setBackgroundJobRunning called THEN provider is preserved', () => {
@@ -146,14 +147,14 @@ describe('background-job-store', () => {
       const structuredContent = { response: 'the answer', attribution };
       const result = setBackgroundJobCompleted(job.id, {
         resultText: 'the answer',
-        structuredContent,
+        structuredContent
       });
 
       const expectedAttribution = { provider: 'test' };
 
       expect(result?.structuredContent).toStrictEqual({
         response: 'the answer',
-        attribution: expectedAttribution,
+        attribution: expectedAttribution
       });
     });
 
@@ -164,7 +165,8 @@ describe('background-job-store', () => {
 
       const result = setBackgroundJobCompleted(job.id, { resultText: 'recovered' });
 
-      expect(result?.error).toBeUndefined();
+      assert(result, 'the job must exist');
+      expect(result.error).toBeUndefined();
     });
 
     it('GIVEN a running job WHEN setBackgroundJobCompleted called THEN updatedAt is updated', () => {
@@ -214,7 +216,8 @@ describe('background-job-store', () => {
 
       const result = setBackgroundJobFailed(job.id, 'now failed');
 
-      expect(result?.resultText).toBeUndefined();
+      assert(result, 'the job must exist');
+      expect(result.resultText).toBeUndefined();
     });
 
     it('GIVEN a job that previously had structuredContent WHEN setBackgroundJobFailed called THEN structuredContent is cleared', () => {
@@ -225,12 +228,13 @@ describe('background-job-store', () => {
 
       setBackgroundJobCompleted(job.id, {
         resultText: 'previous result',
-        structuredContent,
+        structuredContent
       });
 
       const result = setBackgroundJobFailed(job.id, 'now failed');
 
-      expect(result?.structuredContent).toBeUndefined();
+      assert(result, 'the job must exist');
+      expect(result.structuredContent).toBeUndefined();
     });
 
     it('GIVEN a running job WHEN setBackgroundJobFailed called THEN updatedAt is updated', () => {
@@ -293,7 +297,7 @@ describe('background-job-store', () => {
 
       setBackgroundJobCompleted(job.id, {
         resultText: 'final output',
-        structuredContent,
+        structuredContent
       });
 
       const result = getBackgroundJob(job.id);
@@ -302,7 +306,7 @@ describe('background-job-store', () => {
 
       expect(result?.structuredContent).toStrictEqual({
         response: 'final output',
-        attribution: expectedAttribution,
+        attribution: expectedAttribution
       });
     });
 

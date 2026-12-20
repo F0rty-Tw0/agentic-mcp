@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { startAskHeartbeat } from './ask-heartbeat';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { StreamNotifier } from '../../streaming/common';
+import { startAskHeartbeat } from './ask-heartbeat';
 
 type SendNotification = NonNullable<ProgressContext['sendNotification']>;
 
@@ -15,7 +15,7 @@ const buildStreamNotifier = (enabled: boolean): StreamNotifier => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled,
+    enabled
   };
 
   return streamNotifier;
@@ -25,7 +25,7 @@ const buildProgressContext = (sendNotification: SendNotification): ProgressConte
   const meta = { progressToken: 'token-1' };
   const progressContext: ProgressContext = {
     sendNotification,
-    ['_meta']: meta,
+    ['_meta']: meta
   };
 
   return progressContext;

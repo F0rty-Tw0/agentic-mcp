@@ -2,9 +2,9 @@ import process from 'node:process';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { entry } from './entry';
 import type { ProveCliInput } from '../../prove/common';
 import type { ConfigPathOptions } from '../../shared';
+import { entry } from './entry';
 
 type MockServer = {
   readonly name: string;
@@ -38,7 +38,7 @@ const mocks = vi.hoisted(() => {
     runSetup,
     serveStdio,
     startupServer,
-    stdioClose,
+    stdioClose
   };
 
   return result;
@@ -46,7 +46,7 @@ const mocks = vi.hoisted(() => {
 
 vi.mock('../../server', () => {
   const result = {
-    createServer: mocks.createServer,
+    createServer: mocks.createServer
   };
 
   return result;
@@ -55,7 +55,7 @@ vi.mock('../../server', () => {
 vi.mock('../../cli', () => {
   const result = {
     isCliSubcommand: mocks.isCliSubcommand,
-    runCli: mocks.runCli,
+    runCli: mocks.runCli
   };
 
   return result;
@@ -63,7 +63,7 @@ vi.mock('../../cli', () => {
 
 vi.mock('../../setup', () => {
   const result = {
-    runSetup: mocks.runSetup,
+    runSetup: mocks.runSetup
   };
 
   return result;
@@ -71,7 +71,7 @@ vi.mock('../../setup', () => {
 
 vi.mock('../../prove', () => {
   const result = {
-    runProve: mocks.runProve,
+    runProve: mocks.runProve
   };
 
   return result;
@@ -79,7 +79,7 @@ vi.mock('../../prove', () => {
 
 vi.mock('@modelcontextprotocol/server/stdio', () => {
   const result = {
-    serveStdio: mocks.serveStdio,
+    serveStdio: mocks.serveStdio
   };
 
   return result;
@@ -188,7 +188,7 @@ describe('main', () => {
     await entry();
 
     expect(mocks.createServer).toHaveBeenCalledWith({
-      configPath: '/tmp/providers.json',
+      configPath: '/tmp/providers.json'
     });
     expect(mocks.serveStdio).toHaveBeenCalledTimes(1);
   });
@@ -251,7 +251,7 @@ describe('main', () => {
 
     expect(mocks.runProve).toHaveBeenCalledWith({
       args: ['codex', '--config', '/tmp/custom.json'],
-      configPath: '/tmp/custom.json',
+      configPath: '/tmp/custom.json'
     });
     expect(mocks.createServer).not.toHaveBeenCalled();
     expect(mocks.runCli).not.toHaveBeenCalled();

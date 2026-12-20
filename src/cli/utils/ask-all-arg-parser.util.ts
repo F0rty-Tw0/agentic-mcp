@@ -1,12 +1,7 @@
 import type { AskToolArgs } from '../../ask/common';
 import type { AskAllToolArgs } from '../../ask-all/common';
 import { ValidationError } from '../../shared';
-import {
-  ASK_ALL_BOOLEAN_FLAGS,
-  ASK_ALL_MODEL_FLAGS,
-  ASK_ALL_PROVIDER_FLAGS,
-  ASK_ALL_VALUE_FLAGS,
-} from '../common/cli.const';
+import { ASK_ALL_BOOLEAN_FLAGS, ASK_ALL_MODEL_FLAGS, ASK_ALL_PROVIDER_FLAGS, ASK_ALL_VALUE_FLAGS } from '../common/cli.const';
 
 type BuildAskAllToolArgsInput = {
   readonly askArgs: AskToolArgs;
@@ -51,9 +46,7 @@ const collectTrailingValues = (args: string[], startIndex: number): string[] => 
 };
 
 const normalizeProviderValues = (values: string[]): string | undefined => {
-  const normalizedValues = values.flatMap((value) =>
-    splitCsvValues(value).flatMap((entry) => splitWhitespaceValues(entry))
-  );
+  const normalizedValues = values.flatMap((value) => splitCsvValues(value).flatMap((entry) => splitWhitespaceValues(entry)));
 
   if (!normalizedValues.length) return;
 
@@ -175,7 +168,7 @@ export const buildAskAllToolArgs = (buildAskAllToolArgsInput: BuildAskAllToolArg
     ...modelArgs,
     ...contextArgs,
     ...workingDirectoryArgs,
-    ...systemPromptArgs,
+    ...systemPromptArgs
   };
 
   return result;

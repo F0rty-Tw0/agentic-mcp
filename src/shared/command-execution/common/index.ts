@@ -18,7 +18,7 @@ export type {
   StoppableChild,
   StreamChunkCallback,
   StreamCollector,
-  UntrackChildGroup,
+  UntrackChildGroup
 } from './command-executor.type';
 
 export {
@@ -32,5 +32,5 @@ export {
   MAX_OUTPUT_BYTES,
   PROBE_QUEUE_TIMEOUT_MS,
   RESULT_EXIT_GRACE_MS,
-  STDIO_RELEASE_GRACE_MS,
+  STDIO_RELEASE_GRACE_MS
 } from './execution-limits.const';

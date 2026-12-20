@@ -1,12 +1,12 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeSessionFlow } from './ask-session-flow';
 import type { AskExecution, AskToolArgs } from '../../ask/common';
 import type { CommandDef, ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { StreamNotifier } from '../../streaming/common';
 import type { SessionFlowState } from '../common';
 import { createResolvedProviderEntry, createSessionFlowState } from '../test/utils/ask-session-flow.spec.util';
+import { executeSessionFlow } from './ask-session-flow';
 
 type StreamRun = (streamNotifier: StreamNotifier) => Promise<unknown>;
 
@@ -19,12 +19,12 @@ const mocks = vi.hoisted(() => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled: true,
+    enabled: true
   };
   const result = {
     streamNotifier,
     runAskInvocation: vi.fn<() => Promise<AskExecution>>(),
-    withAskStream: vi.fn(async (_input: unknown, run: StreamRun) => run(streamNotifier)),
+    withAskStream: vi.fn(async (_input: unknown, run: StreamRun) => run(streamNotifier))
   };
 
   return result;
@@ -62,7 +62,7 @@ const SUCCESSFUL_EXECUTION: AskExecution = {
   response: OK_RESPONSE,
   sessionMode: 'none',
   responseText: 'ok',
-  wasCancelled: false,
+  wasCancelled: false
 };
 const FAILED_EXECUTION: AskExecution = { ...SUCCESSFUL_EXECUTION, response: FAILED_RESPONSE };
 const ARGS: AskToolArgs = { prompt: 'hello', session_id: 'agentic-session' };
@@ -70,7 +70,7 @@ const TIER2_STATE: SessionFlowState = createSessionFlowState({ mode: 'tier2-nati
 
 const START_FLAG_REJECTED_EXECUTION: AskExecution = {
   ...FAILED_EXECUTION,
-  stderr: "error: unknown option '--session-id=start-1'",
+  stderr: "error: unknown option '--session-id=start-1'"
 };
 const START_STATE: SessionFlowState = createSessionFlowState({ startSessionId: 'start-1' });
 
@@ -113,19 +113,13 @@ describe('FEATURE: session flow live stream', () => {
     it('WHEN the flow runs THEN the failed run streams to the tool call stream', async () => {
       await runLostSessionFlow();
 
-      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(
-        1,
-        expect.objectContaining({ streamNotifier: mocks.streamNotifier })
-      );
+      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(1, expect.objectContaining({ streamNotifier: mocks.streamNotifier }));
     });
 
     it('WHEN the flow runs THEN the replay streams to the same tool call stream', async () => {
       await runLostSessionFlow();
 
-      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(
-        2,
-        expect.objectContaining({ streamNotifier: mocks.streamNotifier })
-      );
+      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(2, expect.objectContaining({ streamNotifier: mocks.streamNotifier }));
     });
   });
 
@@ -139,19 +133,13 @@ describe('FEATURE: session flow live stream', () => {
     it('WHEN the flow runs THEN the rejected run streams to the tool call stream', async () => {
       await runStartFlagRerunFlow();
 
-      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(
-        1,
-        expect.objectContaining({ streamNotifier: mocks.streamNotifier })
-      );
+      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(1, expect.objectContaining({ streamNotifier: mocks.streamNotifier }));
     });
 
     it('WHEN the flow runs THEN the rerun streams to the same tool call stream', async () => {
       await runStartFlagRerunFlow();
 
-      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(
-        2,
-        expect.objectContaining({ streamNotifier: mocks.streamNotifier })
-      );
+      expect(mocks.runAskInvocation).toHaveBeenNthCalledWith(2, expect.objectContaining({ streamNotifier: mocks.streamNotifier }));
     });
   });
 

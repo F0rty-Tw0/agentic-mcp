@@ -55,11 +55,7 @@ type AskStreamErrorPayload = {
 };
 
 export type AskStreamEventPayload =
-  | AskStreamStartPayload
-  | AskStreamHeartbeatPayload
-  | AskStreamChunkPayload
-  | AskStreamDonePayload
-  | AskStreamErrorPayload;
+  AskStreamStartPayload | AskStreamHeartbeatPayload | AskStreamChunkPayload | AskStreamDonePayload | AskStreamErrorPayload;
 
 export type StreamNotifier = {
   readonly onStdoutChunk: (chunk: string) => void;

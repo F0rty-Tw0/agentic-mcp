@@ -9,7 +9,7 @@ const createCallToolResult = (overrides: Partial<CallToolResult> = {}): CallTool
   const result: CallToolResult = {
     content,
     isError: false,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -31,7 +31,7 @@ describe('appendSessionMetadata', () => {
     const content: TextContent[] = [{ type: 'text', text: 'hello' }];
     const response = createCallToolResult({
       content,
-      structuredContent,
+      structuredContent
     });
     const mode: SessionMode = 'tier1-prepend';
 
@@ -43,7 +43,7 @@ describe('appendSessionMetadata', () => {
     expect(result.structuredContent).toStrictEqual({
       response: 'hello',
       attribution: expectedAttribution,
-      sessionMode: 'tier1-prepend',
+      sessionMode: 'tier1-prepend'
     });
   });
 

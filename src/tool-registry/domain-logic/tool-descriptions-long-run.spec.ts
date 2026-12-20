@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { TOOL_REGISTRY_PROVIDER_CONFIG_STUB } from '../test/stubs/tool-registry.stub';
 import { buildAskToolDefinition } from './ask-tool.builder';
 import { buildReviewToolDefinition } from './review-tool.builder';
-import { TOOL_REGISTRY_PROVIDER_CONFIG_STUB } from '../test/stubs/tool-registry.stub';
 
 const ASYNC_GUIDANCE = 'mode: "async"';
 const POLL_GUIDANCE = 'action: "status"';

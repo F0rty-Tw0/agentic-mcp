@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { withAskStream } from './ask-stream';
 import type * as streamingModule from '../../streaming';
 import type { StreamNotifier } from '../../streaming/common';
 import type { AskToolArgs } from '../common';
 import { ASK_RESOLVED_PROVIDER_ENTRY_STUB } from '../test/stubs/ask-resolved-provider-entry.stub';
+import { withAskStream } from './ask-stream';
 
 const ASK_ARGS: AskToolArgs = { prompt: 'hi', stream_live: true };
 
@@ -17,7 +17,7 @@ const { liveNotifier, stopHeartbeat } = vi.hoisted(() => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled: true,
+    enabled: true
   };
   const hoisted = { liveNotifier: notifier, stopHeartbeat: vi.fn() };
 

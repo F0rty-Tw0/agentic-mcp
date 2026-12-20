@@ -2,10 +2,10 @@ import { constants as fsConstants } from 'node:fs';
 import { copyFile, mkdir, readFile, realpath, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { resolveBackupPath, resolveFileMode, resolveWriteTarget } from './setup-write-target';
 import { CLIENT_TARGETS } from '../common';
 import type { SetupApplyResult, SetupFs, SetupPlan } from '../common';
 import { verifyWrittenConfig } from '../utils';
+import { resolveBackupPath, resolveFileMode, resolveWriteTarget } from './setup-write-target';
 
 const defaultFs: SetupFs = {
   mkdir: async (targetPath, options) => {
@@ -16,7 +16,7 @@ const defaultFs: SetupFs = {
   writeFile,
   copyFile,
   stat: async (targetPath) => stat(targetPath),
-  realpath: async (targetPath) => realpath(targetPath),
+  realpath: async (targetPath) => realpath(targetPath)
 };
 
 const hasExistingFile = async (targetPath: string, fs: SetupFs): Promise<boolean> => {
@@ -35,7 +35,7 @@ const resolveNoWriteResult = (plan: SetupPlan): SetupApplyResult | undefined => 
     const skippedResult: SetupApplyResult = {
       status: 'skipped',
       path: plan.targetPath,
-      backupPath: undefined,
+      backupPath: undefined
     };
 
     return skippedResult;
@@ -46,7 +46,7 @@ const resolveNoWriteResult = (plan: SetupPlan): SetupApplyResult | undefined => 
       status: 'unchanged',
       path: plan.targetPath,
       backupPath: undefined,
-      reason: 'already configured; the agentic-mcp entry is up to date, so no file or backup was written',
+      reason: 'already configured; the agentic-mcp entry is up to date, so no file or backup was written'
     };
 
     return unchangedResult;
@@ -64,7 +64,7 @@ export const applySetupPlan = async (plan: SetupPlan, fs: SetupFs = defaultFs): 
     const manualResult: SetupApplyResult = {
       status: 'manual',
       path: plan.targetPath,
-      backupPath: undefined,
+      backupPath: undefined
     };
 
     return manualResult;
@@ -98,7 +98,7 @@ export const applySetupPlan = async (plan: SetupPlan, fs: SetupFs = defaultFs): 
       status: verification.status,
       path: plan.targetPath,
       backupPath,
-      reason: verification.reason,
+      reason: verification.reason
     };
 
     return failedResult;
@@ -107,7 +107,7 @@ export const applySetupPlan = async (plan: SetupPlan, fs: SetupFs = defaultFs): 
   const writtenResult: SetupApplyResult = {
     status: 'written',
     path: plan.targetPath,
-    backupPath,
+    backupPath
   };
 
   return writtenResult;

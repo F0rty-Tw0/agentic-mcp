@@ -4,7 +4,6 @@ import type { ServerNotification } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { handleAsk } from './ask.handler';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import {
@@ -12,8 +11,9 @@ import {
   createFakeCopilotRunLog,
   readFakeCopilotRuns,
   readStartedId,
-  uniqueCopilotSessionId,
+  uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
+import { handleAsk } from './ask.handler';
 
 let runLogDir = '';
 let runLogPath = '';
@@ -36,11 +36,7 @@ const readEventType = (notification: ServerNotification): string => {
   return event.type;
 };
 
-const askStreamingTurn = async (
-  context: ResolvedProviderEntry,
-  sessionId: string,
-  prompt: string
-): Promise<string[]> => {
+const askStreamingTurn = async (context: ResolvedProviderEntry, sessionId: string, prompt: string): Promise<string[]> => {
   const eventTypes: string[] = [];
   const sendNotification = async (notification: ServerNotification): Promise<void> => {
     eventTypes.push(readEventType(notification));

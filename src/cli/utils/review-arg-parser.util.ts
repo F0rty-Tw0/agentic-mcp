@@ -19,7 +19,7 @@ const REVIEW_VALUE_FLAGS: Readonly<Record<string, ReviewValueKey>> = {
   '--commit': 'commit',
   '--base': 'base',
   '--model': 'model',
-  '--working-dir': 'workingDirectory',
+  '--working-dir': 'workingDirectory'
 };
 
 const tokenizeReviewArgs = (args: string[]): ReviewParseState => {
@@ -80,7 +80,7 @@ export const parseReviewArgs = (args: string[]): ReviewToolArgs => {
     ...commitArgs,
     ...baseArgs,
     ...modelArgs,
-    ...workingDirectoryArgs,
+    ...workingDirectoryArgs
   };
 
   return result;

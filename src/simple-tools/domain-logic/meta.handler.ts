@@ -67,7 +67,7 @@ export const handleListProviders = (providers: ResolvedProvider[]): CallToolResu
   const text = sections.join('\n');
   const content: CallToolResult['content'] = [{ type: 'text', text }];
   const callToolResult: CallToolResult = {
-    content,
+    content
   };
 
   return callToolResult;

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { holdStreamError } from './held-error-notifier';
 import type { AskStreamExecutionSummary, StreamNotifier } from '../common';
+import { holdStreamError } from './held-error-notifier';
 
 const SUMMARY: AskStreamExecutionSummary = {
   exitCode: 1,
@@ -10,7 +10,7 @@ const SUMMARY: AskStreamExecutionSummary = {
   truncated: false,
   stdoutBytes: 0,
   stderrBytes: 10,
-  executionTimeMs: 5,
+  executionTimeMs: 5
 };
 
 const createNotifier = (): StreamNotifier => {
@@ -22,7 +22,7 @@ const createNotifier = (): StreamNotifier => {
     emitError: vi.fn(),
     flush: vi.fn(),
     stop: vi.fn(),
-    enabled: true,
+    enabled: true
   };
 
   return streamNotifier;

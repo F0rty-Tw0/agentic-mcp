@@ -26,7 +26,7 @@ const normalizeUnknownError = (error: unknown): Error => {
   if (error instanceof Error) return error;
 
   const fallbackError = new Error('Retry operation failed with a non-Error value.', {
-    cause: error,
+    cause: error
   });
 
   return fallbackError;

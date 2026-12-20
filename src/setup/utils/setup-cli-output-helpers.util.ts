@@ -5,7 +5,7 @@ import type {
   ParsedSetupArgs,
   SetupApplyResult,
   SkillInstallResult,
-  SupportedClient,
+  SupportedClient
 } from '../common';
 
 type OutputNextStep = {
@@ -79,15 +79,15 @@ export const buildConfiguredSummary = (
     const proveNextStep: OutputNextStep = {
       command: firstProofCommand,
       kind: 'prove',
-      purpose: 'Prove a real provider response through agentic-mcp.',
+      purpose: 'Prove a real provider response through agentic-mcp.'
     };
     const proveSummary: OutputSummary = {
       completedSteps,
       unproven: [
         'Provider authentication has not been proven yet.',
-        'A real provider response through agentic-mcp has not been proven yet.',
+        'A real provider response through agentic-mcp has not been proven yet.'
       ],
-      nextStep: proveNextStep,
+      nextStep: proveNextStep
     };
 
     return proveSummary;
@@ -96,15 +96,12 @@ export const buildConfiguredSummary = (
   const diagnosticNextStep: OutputNextStep = {
     command: 'npx agentic-mcp list_providers',
     kind: 'diagnostic',
-    purpose: 'Rerun this after installing and authenticating a provider CLI.',
+    purpose: 'Rerun this after installing and authenticating a provider CLI.'
   };
   const diagnosticSummary: OutputSummary = {
     completedSteps,
-    unproven: [
-      'No provider CLI is currently detected.',
-      'A real provider response through agentic-mcp has not been proven yet.',
-    ],
-    nextStep: diagnosticNextStep,
+    unproven: ['No provider CLI is currently detected.', 'A real provider response through agentic-mcp has not been proven yet.'],
+    nextStep: diagnosticNextStep
   };
 
   return diagnosticSummary;
@@ -128,25 +125,22 @@ export const formatSkillOutput = (skillResult: SkillInstallResult): string => {
 export const buildMinimalSummary = (input: MinimalSetupOutputInput): OutputSummary => {
   const setupCommand = buildSetupCommand(input.client);
   const firstProofCommand = resolveFirstProofCommand(input.detectedProviders);
-  const completedSteps = [
-    `Suggested client setup command: ${setupCommand}`,
-    formatSkillOutput(input.skillResult).trimEnd(),
-  ];
+  const completedSteps = [`Suggested client setup command: ${setupCommand}`, formatSkillOutput(input.skillResult).trimEnd()];
 
   const setupNextStep: OutputNextStep = {
     command: setupCommand,
     kind: 'setup',
-    purpose: 'Write the MCP client configuration entry.',
+    purpose: 'Write the MCP client configuration entry.'
   };
   const minimalSummary: OutputSummary = {
     completedSteps,
     unproven: [
       'MCP client configuration has not been written yet.',
       'Provider authentication has not been proven yet.',
-      'A real provider response through agentic-mcp has not been proven yet.',
+      'A real provider response through agentic-mcp has not been proven yet.'
     ],
     nextStep: setupNextStep,
-    firstProofCommand,
+    firstProofCommand
   };
 
   return minimalSummary;

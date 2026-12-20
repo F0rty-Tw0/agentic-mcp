@@ -1,7 +1,6 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleAskAll } from './ask-all.handler';
 import { handleAsk } from '../../ask/domain-logic/ask.handler';
 import type { McpTextContent, ResolvedProviderEntry } from '../../shared';
 import type { AskAllToolArgs } from '../common';
@@ -11,8 +10,9 @@ import {
   makeProvider,
   makeSuccessResult,
   parseResult,
-  resolveExplicitModelResult,
+  resolveExplicitModelResult
 } from '../test/utils/ask-all-handler.spec.util';
+import { handleAskAll } from './ask-all.handler';
 
 vi.mock('../../ask/domain-logic/ask.handler', () => {
   const result = { handleAsk: vi.fn() };
@@ -76,21 +76,9 @@ describe('handleAskAll', () => {
       await handleAskAll([claude, codex, gemini], args);
 
       expect(handleAsk).toHaveBeenCalledTimes(3);
-      expect(handleAsk).toHaveBeenCalledWith(
-        claude,
-        expect.objectContaining({ model: 'gemini,codex' }),
-        expect.anything()
-      );
-      expect(handleAsk).toHaveBeenCalledWith(
-        codex,
-        expect.objectContaining({ model: 'gemini,codex' }),
-        expect.anything()
-      );
-      expect(handleAsk).toHaveBeenCalledWith(
-        gemini,
-        expect.objectContaining({ model: 'gemini,codex' }),
-        expect.anything()
-      );
+      expect(handleAsk).toHaveBeenCalledWith(claude, expect.objectContaining({ model: 'gemini,codex' }), expect.anything());
+      expect(handleAsk).toHaveBeenCalledWith(codex, expect.objectContaining({ model: 'gemini,codex' }), expect.anything());
+      expect(handleAsk).toHaveBeenCalledWith(gemini, expect.objectContaining({ model: 'gemini,codex' }), expect.anything());
     });
 
     it('GIVEN whitespace-separated shared model text that is not provider names WHEN called THEN it keeps the shared model', async () => {
@@ -100,11 +88,7 @@ describe('handleAskAll', () => {
 
       await handleAskAll([claude], args);
 
-      expect(handleAsk).toHaveBeenCalledWith(
-        claude,
-        expect.objectContaining({ model: 'claude sonnet 4' }),
-        expect.anything()
-      );
+      expect(handleAsk).toHaveBeenCalledWith(claude, expect.objectContaining({ model: 'claude sonnet 4' }), expect.anything());
     });
 
     it('GIVEN explicit providers and provider-like model text WHEN called THEN providers stay explicit and model stays shared', async () => {
@@ -113,22 +97,14 @@ describe('handleAskAll', () => {
       const args: AskAllToolArgs = {
         prompt: 'hello',
         providers: ['claude', 'codex'],
-        model: 'gemini,codex',
+        model: 'gemini,codex'
       };
 
       await handleAskAll([claude, codex, gemini], args);
 
       expect(handleAsk).toHaveBeenCalledTimes(2);
-      expect(handleAsk).toHaveBeenCalledWith(
-        claude,
-        expect.objectContaining({ model: 'gemini,codex' }),
-        expect.anything()
-      );
-      expect(handleAsk).toHaveBeenCalledWith(
-        codex,
-        expect.objectContaining({ model: 'gemini,codex' }),
-        expect.anything()
-      );
+      expect(handleAsk).toHaveBeenCalledWith(claude, expect.objectContaining({ model: 'gemini,codex' }), expect.anything());
+      expect(handleAsk).toHaveBeenCalledWith(codex, expect.objectContaining({ model: 'gemini,codex' }), expect.anything());
       expect(handleAsk).not.toHaveBeenCalledWith(gemini, expect.anything(), expect.anything());
     });
 
@@ -244,7 +220,7 @@ describe('handleAskAll', () => {
       const parsed = parseResult(result);
       const firstResult = parsed.results[0];
 
-      if (!firstResult) throw new Error('Expected first result to be defined');
+      assert(firstResult, 'one provider must yield one result');
 
       expect(firstResult.response).toBe('the answer');
       expect(firstResult.success).toBe(true);
@@ -325,7 +301,7 @@ describe('handleAskAll', () => {
       const args: AskAllToolArgs = {
         prompt: 'hello',
         providers: ['codex', 'gemini'],
-        model: EXPLICIT_SHARED_MODEL,
+        model: EXPLICIT_SHARED_MODEL
       };
       const result = await handleAskAll([claude, codex, gemini], args);
       const parsed = parseResult(result);
@@ -333,11 +309,7 @@ describe('handleAskAll', () => {
       expect(parsed.succeeded).toBe(1);
       expect(parsed.failed).toBe(1);
       expect(handleAsk).toHaveBeenCalledTimes(2);
-      expect(handleAsk).toHaveBeenCalledWith(
-        gemini,
-        expect.objectContaining({ model: EXPLICIT_SHARED_MODEL }),
-        expect.anything()
-      );
+      expect(handleAsk).toHaveBeenCalledWith(gemini, expect.objectContaining({ model: EXPLICIT_SHARED_MODEL }), expect.anything());
       expect(handleAsk).not.toHaveBeenCalledWith(
         gemini,
         expect.not.objectContaining({ model: EXPLICIT_SHARED_MODEL }),
@@ -353,11 +325,7 @@ describe('handleAskAll', () => {
 
       await handleAskAll([claude], args);
 
-      expect(handleAsk).toHaveBeenCalledWith(
-        claude,
-        expect.objectContaining({ context: 'some context' }),
-        expect.anything()
-      );
+      expect(handleAsk).toHaveBeenCalledWith(claude, expect.objectContaining({ context: 'some context' }), expect.anything());
     });
 
     it('GIVEN working_directory arg WHEN called THEN forwards working_directory to handleAsk', async () => {
@@ -367,11 +335,7 @@ describe('handleAskAll', () => {
 
       await handleAskAll([claude], args);
 
-      expect(handleAsk).toHaveBeenCalledWith(
-        claude,
-        expect.objectContaining({ working_directory: '/some/dir' }),
-        expect.anything()
-      );
+      expect(handleAsk).toHaveBeenCalledWith(claude, expect.objectContaining({ working_directory: '/some/dir' }), expect.anything());
     });
 
     it('GIVEN system_prompt arg WHEN called THEN forwards system_prompt to handleAsk', async () => {
@@ -381,11 +345,7 @@ describe('handleAskAll', () => {
 
       await handleAskAll([claude], args);
 
-      expect(handleAsk).toHaveBeenCalledWith(
-        claude,
-        expect.objectContaining({ system_prompt: 'be concise' }),
-        expect.anything()
-      );
+      expect(handleAsk).toHaveBeenCalledWith(claude, expect.objectContaining({ system_prompt: 'be concise' }), expect.anything());
     });
 
     it('GIVEN three providers WHEN called THEN runs all in parallel via allSettled', async () => {

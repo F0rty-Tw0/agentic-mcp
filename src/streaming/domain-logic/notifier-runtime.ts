@@ -20,7 +20,7 @@ const emitEvent = (state: NotifierState, context: EmitterContext, event: AskStre
   const params = {
     progressToken: context.progressToken,
     progress: currentSequence,
-    message: JSON.stringify(payload),
+    message: JSON.stringify(payload)
   };
 
   const notificationSent = context.extra.sendNotification({ method: 'notifications/progress', params });
@@ -47,12 +47,7 @@ const flushQueuedChunks = (state: NotifierState, context: EmitterContext): void 
   state.queuedStderr = '';
 };
 
-export const queueChunk = (
-  state: NotifierState,
-  channel: AskStreamChannel,
-  chunk: string,
-  context: EmitterContext
-): void => {
+export const queueChunk = (state: NotifierState, channel: AskStreamChannel, chunk: string, context: EmitterContext): void => {
   if (chunk.length === 0) return;
 
   if (channel === 'stdout') {
@@ -86,16 +81,11 @@ export const emitDone = (state: NotifierState, context: EmitterContext, summary:
     type: 'done',
     channel: 'system',
     summary,
-    diagnostics: buildStreamDiagnostics(state),
+    diagnostics: buildStreamDiagnostics(state)
   });
 };
 
-export const emitError = (
-  state: NotifierState,
-  context: EmitterContext,
-  error: string,
-  summary?: AskStreamExecutionSummary
-): void => {
+export const emitError = (state: NotifierState, context: EmitterContext, error: string, summary?: AskStreamExecutionSummary): void => {
   flushPendingChunks(state, context);
 
   emitEvent(state, context, {
@@ -103,6 +93,6 @@ export const emitError = (
     channel: 'system',
     error,
     summary,
-    diagnostics: buildStreamDiagnostics(state),
+    diagnostics: buildStreamDiagnostics(state)
   });
 };

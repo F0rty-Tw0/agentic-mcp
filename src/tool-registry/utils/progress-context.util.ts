@@ -7,7 +7,7 @@ export const toProgressContext = (ctx: ToolRequestContext): ProgressContext => {
     sendNotification: notify,
     ['_meta']: requestMeta,
     signal,
-    requestId: id,
+    requestId: id
   };
 
   return progressContext;

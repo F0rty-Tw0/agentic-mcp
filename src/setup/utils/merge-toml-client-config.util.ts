@@ -2,9 +2,9 @@ import { isDeepStrictEqual } from 'node:util';
 
 import { stringify } from 'smol-toml';
 
+import type { ClientConfigMergeResult, ClientTarget, McpServerEntry, TomlRecord, TomlRewriteCause } from '../common';
 import { buildRemoteTransportReason, findRemoteTransportKey, mergeAgenticServerEntry } from './merge-server-entry.util';
 import { parsesTo, tryParseToml } from './parse-toml.util';
-import type { ClientConfigMergeResult, ClientTarget, McpServerEntry, TomlRecord, TomlRewriteCause } from '../common';
 
 type MergeTomlClientConfigInput = {
   readonly existingConfigText?: string;
@@ -81,7 +81,7 @@ const writeMergedDocument = (mergedDocument: MergedTomlDocument): ClientConfigMe
       status: 'rewrite-unsafe',
       configText: existingText,
       notes: [],
-      reason: REWRITE_UNSAFE_REASON,
+      reason: REWRITE_UNSAFE_REASON
     });
   }
 
@@ -133,7 +133,7 @@ export const buildMergedTomlClientConfig = (input: MergeTomlClientConfigInput): 
       status: 'unmergeable',
       configText: existingConfigText,
       notes: [],
-      reason: unmergeableReason,
+      reason: unmergeableReason
     });
   }
 
@@ -157,7 +157,7 @@ export const buildMergedTomlClientConfig = (input: MergeTomlClientConfigInput): 
     agenticTable: buildAgenticTable(target.serversKey, mergedEntry.entry),
     isNewEntry: currentAgentic === undefined,
     notes: mergedEntry.notes,
-    warnings: mergedEntry.warnings,
+    warnings: mergedEntry.warnings
   };
 
   return writeMergedDocument(mergedDocument);

@@ -13,7 +13,7 @@ export const cloneRecord = (entry: SessionRecord): SessionRecord => {
     turns: [...entry.turns],
     createdAt: entry.createdAt,
     lastAccessedAt: entry.lastAccessedAt,
-    nativeSessionId: entry.nativeSessionId,
+    nativeSessionId: entry.nativeSessionId
   };
 
   return result;

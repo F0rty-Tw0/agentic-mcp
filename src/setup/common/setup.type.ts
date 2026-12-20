@@ -1,5 +1,5 @@
-import type { ClientToolTimeout, McpServerEntry, SetupMergeStatus } from './client-target.type';
 import type { ProvidersFile } from '../../shared/provider/common';
+import type { ClientToolTimeout, McpServerEntry, SetupMergeStatus } from './client-target.type';
 
 export type SupportedClient =
   'antigravity' | 'claude-code' | 'codex' | 'copilot' | 'cursor' | 'gemini' | 'opencode' | 'windsurf' | 'generic';

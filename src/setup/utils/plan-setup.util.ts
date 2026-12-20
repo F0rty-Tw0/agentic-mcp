@@ -1,10 +1,10 @@
 import path from 'node:path';
 
+import { CLIENT_TARGETS } from '../common';
+import type { ClientTarget, SetupMergeStatus, SetupPlan, SetupPlanInput } from '../common';
 import { buildClientConfig } from './build-client-config.util';
 import { buildPlanWarnings } from './plan-warnings.util';
 import { describeClientToolTimeout } from './resolve-client-tool-timeout.util';
-import { CLIENT_TARGETS } from '../common';
-import type { ClientTarget, SetupMergeStatus, SetupPlan, SetupPlanInput } from '../common';
 
 const BLOCKING_MERGE_STATUSES: SetupMergeStatus[] = ['invalid-json', 'invalid-toml', 'rewrite-unsafe', 'unmergeable'];
 
@@ -74,7 +74,7 @@ export const buildSetupPlan = (input: SetupPlanInput): SetupPlan => {
     existingConfigText: input.existingConfigText,
     agenticServerEntry: input.agenticServerEntry,
     target,
-    toolTimeoutMs: input.toolTimeout?.ms,
+    toolTimeoutMs: input.toolTimeout?.ms
   });
   const isMergeMode = input.mode === 'merge';
   const isBlockedMerge = BLOCKING_MERGE_STATUSES.includes(mergedConfig.status);
@@ -88,13 +88,13 @@ export const buildSetupPlan = (input: SetupPlanInput): SetupPlan => {
     targetPath,
     isClaudeStateOverwrite,
     isInvalidMerge,
-    mergedConfig,
+    mergedConfig
   });
 
   const overwriteConfig = buildClientConfig({
     existingConfigText: undefined,
     agenticServerEntry: input.agenticServerEntry,
-    target,
+    target
   });
   const mergeResult = isMergeMode ? mergedConfig : overwriteConfig;
   const warnings = [...planWarnings, ...mergeResult.warnings];
@@ -111,7 +111,7 @@ export const buildSetupPlan = (input: SetupPlanInput): SetupPlan => {
     mergeStatusPreview: mergeResult.status,
     configText: mergeResult.configText,
     warnings,
-    notes,
+    notes
   };
 
   return result;

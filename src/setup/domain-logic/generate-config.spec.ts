@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { generateClientConfigEntry } from './generate-config';
 import { CLIENT_TOOL_TIMEOUT_MS } from '../common';
 import type { DetectedProvider, SupportedClient } from '../common';
 import { buildSetupPlan } from '../utils/plan-setup.util';
+import { generateClientConfigEntry } from './generate-config';
 
 const makeProvider = (name: string, available: boolean, binaryPath?: string): DetectedProvider => {
   const provider: DetectedProvider = {
     name,
     available,
-    binaryPath,
+    binaryPath
   };
 
   return provider;
@@ -21,7 +21,7 @@ describe('generateClientConfigEntry', () => {
 
     expect(result).toStrictEqual({
       command: 'npx',
-      args: ['-y', 'agentic-mcp'],
+      args: ['-y', 'agentic-mcp']
     });
   });
 
@@ -39,7 +39,7 @@ describe('generateClientConfigEntry', () => {
       dryRun: false,
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry,
-      backup: 'if-exists',
+      backup: 'if-exists'
     });
 
     expect(result.mergeStatusPreview).toBe('unchanged');
@@ -50,7 +50,7 @@ describe('generateClientConfigEntry', () => {
 
     expect(result).toStrictEqual({
       command: 'npx',
-      args: ['-y', 'agentic-mcp'],
+      args: ['-y', 'agentic-mcp']
     });
   });
 
@@ -90,7 +90,7 @@ describe('generateClientConfigEntry', () => {
     expect(result).toStrictEqual({
       command: 'npx',
       args: ['-y', 'agentic-mcp'],
-      timeout: 4_260_000,
+      timeout: 4_260_000
     });
   });
 
@@ -102,7 +102,7 @@ describe('generateClientConfigEntry', () => {
       command: 'npx',
       args: ['-y', 'agentic-mcp'],
       tools: ['*'],
-      timeout: 4_260_000,
+      timeout: 4_260_000
     });
   });
 
@@ -113,7 +113,7 @@ describe('generateClientConfigEntry', () => {
       type: 'local',
       command: ['npx', '-y', 'agentic-mcp'],
       enabled: true,
-      timeout: 4_260_000,
+      timeout: 4_260_000
     });
   });
 
@@ -124,7 +124,7 @@ describe('generateClientConfigEntry', () => {
       command: 'npx',
       args: ['-y', 'agentic-mcp'],
       tool_timeout_sec: 4260,
-      startup_timeout_sec: 60,
+      startup_timeout_sec: 60
     });
   });
 
@@ -153,7 +153,7 @@ describe('generateClientConfigEntry', () => {
       command: 'npx',
       args: ['-y', 'agentic-mcp'],
       tool_timeout_sec: 6661,
-      startup_timeout_sec: 60,
+      startup_timeout_sec: 60
     });
   });
 });

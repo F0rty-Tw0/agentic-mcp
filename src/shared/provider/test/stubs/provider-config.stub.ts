@@ -12,5 +12,5 @@ export const TEST_PROVIDER_CONFIG_STUB: ProviderConfig = {
   env: {},
   outputFormat: 'json',
   commands,
-  input,
+  input
 };

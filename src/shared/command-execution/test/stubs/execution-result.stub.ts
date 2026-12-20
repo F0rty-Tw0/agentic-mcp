@@ -9,5 +9,5 @@ export const SUCCESS_EXECUTION_RESULT_STUB: ExecutionResult = {
   truncated: false,
   stdoutBytes: 0,
   stderrBytes: 0,
-  executionTimeMs: 100,
+  executionTimeMs: 100
 };

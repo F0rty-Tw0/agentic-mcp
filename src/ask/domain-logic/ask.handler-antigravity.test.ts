@@ -4,11 +4,11 @@ import { fileURLToPath } from 'node:url';
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { describe, expect, it } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import { providersFileSchema } from '../../shared';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskToolArgs, AskToolStructuredContent } from '../common';
 import { readFirstText } from '../test/utils/text-content.spec.util';
+import { handleAsk } from './ask.handler';
 
 const FAKE_AGY_PATH = fileURLToPath(new URL('../test/fixtures/fake-agy/agy', import.meta.url));
 const PROVIDERS_JSON_URL = new URL('../../config/providers.json', import.meta.url);

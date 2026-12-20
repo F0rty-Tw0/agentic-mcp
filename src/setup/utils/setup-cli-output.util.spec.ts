@@ -1,5 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type {
+  ConfiguredSetupOutputInput,
+  DetectedProvider,
+  ParsedSetupArgs,
+  SetupApplyResult,
+  SetupPlan,
+  SkillInstallResult
+} from '../common';
+import type { ConfiguredJsonOutput, MinimalJsonOutput } from '../test/common/setup.type';
 import {
   formatHumanMinimalSetupOutput,
   formatHumanSetupOutput,
@@ -7,17 +16,8 @@ import {
   formatJsonSetupOutput,
   formatProviderSummary,
   formatSkillOutput,
-  readExistingConfigText,
+  readExistingConfigText
 } from './setup-cli-output.util';
-import type {
-  ConfiguredSetupOutputInput,
-  DetectedProvider,
-  ParsedSetupArgs,
-  SetupApplyResult,
-  SetupPlan,
-  SkillInstallResult,
-} from '../common';
-import type { ConfiguredJsonOutput, MinimalJsonOutput } from '../test/common/setup.type';
 
 const FIRST_PROOF_COMMAND = 'npx agentic-mcp prove claude';
 
@@ -33,7 +33,7 @@ const createArgs = (overrides: Partial<ParsedSetupArgs> = {}): ParsedSetupArgs =
     pathOverride: undefined,
     backup: 'if-exists',
     minimal: false,
-    ...overrides,
+    ...overrides
   };
 
   return args;
@@ -51,7 +51,7 @@ const createPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan => {
     configText: '{"mcpServers":{"agentic-mcp":{"command":"npx","args":["-y","agentic-mcp"]}}}\n',
     warnings: [],
     notes: [],
-    ...overrides,
+    ...overrides
   };
 
   return plan;
@@ -62,7 +62,7 @@ const createApplyResult = (overrides: Partial<SetupApplyResult> = {}): SetupAppl
     status: 'written',
     path: '/tmp/mcp.json',
     backupPath: undefined,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -73,7 +73,7 @@ const createProvider = (overrides: Partial<DetectedProvider> = {}): DetectedProv
     name: 'claude',
     available: true,
     binaryPath: '/usr/bin/claude',
-    ...overrides,
+    ...overrides
   };
 
   return provider;
@@ -85,7 +85,7 @@ const createOutputInput = (overrides: Partial<ConfiguredSetupOutputInput> = {}):
     plan: createPlan(),
     result: createApplyResult(),
     detectedProviders: [],
-    ...overrides,
+    ...overrides
   };
 
   return input;
@@ -95,7 +95,7 @@ describe('setup-cli-output utilities', () => {
   it('GIVEN detected providers WHEN formatting summary THEN includes availability status per provider', () => {
     const output = formatProviderSummary([
       createProvider({ name: 'claude', available: true, binaryPath: '/usr/bin/claude' }),
-      createProvider({ name: 'codex', available: false, binaryPath: undefined }),
+      createProvider({ name: 'codex', available: false, binaryPath: undefined })
     ]);
 
     expect(output).toContain('  claude: ✓ /usr/bin/claude');
@@ -139,7 +139,7 @@ describe('setup-cli-output utilities', () => {
         parsedArgs: createArgs({ output: 'json', backup: 'always' }),
         plan: createPlan({ warnings: ['warn-1'] }),
         result: createApplyResult({ backupPath: '/tmp/mcp.json.bak' }),
-        detectedProviders: [createProvider({ name: 'claude' })],
+        detectedProviders: [createProvider({ name: 'claude' })]
       })
     );
 
@@ -162,9 +162,9 @@ describe('setup-cli-output utilities', () => {
         plan: createPlan({ warnings: ['Overwrite mode replaces existing config content.'] }),
         result: createApplyResult({
           status: 'verification-failed',
-          reason: 'Written config must include mcpServers',
+          reason: 'Written config must include mcpServers'
         }),
-        detectedProviders: [createProvider({ name: 'claude' })],
+        detectedProviders: [createProvider({ name: 'claude' })]
       })
     );
 
@@ -221,7 +221,7 @@ describe('setup-cli-output utilities', () => {
     const output = formatHumanMinimalSetupOutput({
       client: 'claude-code',
       detectedProviders: [createProvider({ name: 'claude' })],
-      skillResult,
+      skillResult
     });
 
     expect(output).toContain('agentic-mcp init');
@@ -238,7 +238,7 @@ describe('setup-cli-output utilities', () => {
     const output = formatJsonMinimalSetupOutput({
       client: 'cursor',
       detectedProviders: [createProvider({ name: 'claude' })],
-      skillResult,
+      skillResult
     });
 
     const parsed = JSON.parse(output) as MinimalJsonOutput;
@@ -254,7 +254,7 @@ describe('setup-cli-output utilities', () => {
   it('GIVEN installed status WHEN formatting skill output THEN includes skill path', () => {
     const output = formatSkillOutput({
       status: 'installed',
-      skillPath: '/home/.claude/skills/using-agentic-mcp/SKILL.md',
+      skillPath: '/home/.claude/skills/using-agentic-mcp/SKILL.md'
     });
 
     expect(output).toContain('Skill installed:');
@@ -264,7 +264,7 @@ describe('setup-cli-output utilities', () => {
   it('GIVEN already-exists status WHEN formatting skill output THEN includes up to date message', () => {
     const output = formatSkillOutput({
       status: 'already-exists',
-      skillPath: '/home/.claude/skills/using-agentic-mcp/SKILL.md',
+      skillPath: '/home/.claude/skills/using-agentic-mcp/SKILL.md'
     });
 
     expect(output).toContain('Skill already up to date:');
@@ -274,7 +274,7 @@ describe('setup-cli-output utilities', () => {
     const output = formatSkillOutput({
       status: 'error',
       skillPath: '/home/.claude/skills/using-agentic-mcp/SKILL.md',
-      reason: 'EACCES: permission denied',
+      reason: 'EACCES: permission denied'
     });
 
     expect(output).toContain('Skill install failed:');

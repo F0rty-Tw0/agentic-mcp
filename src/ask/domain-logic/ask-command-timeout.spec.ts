@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildCommandFailure } from './ask-command';
 import type { ExecutionResult, ExecutionTimeoutCause } from '../../shared/command-execution/common';
 import { ASK_SUCCESS_EXECUTION_RESULT_STUB } from '../test/stubs/ask-execution-result.stub';
 import { ASK_RESOLVED_PROVIDER_ENTRY_STUB } from '../test/stubs/ask-resolved-provider-entry.stub';
+import { buildCommandFailure } from './ask-command';
 
 const buildTimedOutResult = (timeoutCause: ExecutionTimeoutCause): ExecutionResult => {
   const result: ExecutionResult = {
     ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
     exitCode: null,
     timedOut: true,
-    timeoutCause,
+    timeoutCause
   };
 
   return result;

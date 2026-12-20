@@ -1,10 +1,10 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 
-import { resolveModelHint } from './ask-command';
-import { buildAttribution } from './attribution.builder';
 import type { SessionMode } from '../../session/common';
 import type { AskToolStructuredContent, ProviderAttribution, SuccessResponseInput } from '../common';
 import { buildCappedOutput, parseProviderOutput } from '../utils';
+import { resolveModelHint } from './ask-command';
+import { buildAttribution } from './attribution.builder';
 
 type BuildStructuredContentInput = {
   readonly responseText: string;
@@ -14,9 +14,7 @@ type BuildStructuredContentInput = {
   readonly parsed?: unknown;
 };
 
-const buildStructuredContent = (
-  buildStructuredContentInput: BuildStructuredContentInput
-): AskToolStructuredContent | undefined => {
+const buildStructuredContent = (buildStructuredContentInput: BuildStructuredContentInput): AskToolStructuredContent | undefined => {
   const { responseText, attribution, sessionMode, includeStructured, parsed } = buildStructuredContentInput;
 
   if (!includeStructured) return;
@@ -30,7 +28,7 @@ const buildStructuredContent = (
     response: responseText,
     attribution,
     ...parsedContent,
-    ...sessionModeContent,
+    ...sessionModeContent
   };
 
   return structuredContent;
@@ -40,7 +38,7 @@ const buildModelHintFailure = (parsedText: string, modelHint: string): CallToolR
   const errorContent: TextContent[] = [{ type: 'text', text: parsedText + modelHint }];
   const callToolResult: CallToolResult = {
     isError: true,
-    content: errorContent,
+    content: errorContent
   };
 
   return callToolResult;
@@ -60,7 +58,7 @@ export const buildSuccessfulResponse = async (successResponseInput: SuccessRespo
     streamNotifier,
     summary,
     sessionMode,
-    warning,
+    warning
   } = successResponseInput;
   const parsedOutput = parseProviderOutput(stdout, outputFormat);
   const modelHint = await resolveModelHint({ context, args, stdout: parsedOutput.text, stderr, env });
@@ -80,7 +78,7 @@ export const buildSuccessfulResponse = async (successResponseInput: SuccessRespo
     outputFormat,
     metadata: parsedOutput.metadata,
     sessionMode,
-    warning,
+    warning
   };
   const attribution = buildAttribution(buildAttributionInput);
   const responseText = buildCappedOutput(parsedOutput.text) || '(no output)';
@@ -89,7 +87,7 @@ export const buildSuccessfulResponse = async (successResponseInput: SuccessRespo
     attribution,
     sessionMode,
     includeStructured: args.include_structured,
-    parsed: parsedOutput.metadata?.parsed,
+    parsed: parsedOutput.metadata?.parsed
   });
   const content: CallToolResult['content'] = [{ type: 'text', text: responseText }];
   const contentResult: CallToolResult = { content };

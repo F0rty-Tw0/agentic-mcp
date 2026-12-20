@@ -4,7 +4,6 @@ import type { ServerNotification } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { handleAsk } from './ask.handler';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import {
@@ -12,8 +11,9 @@ import {
   createFakeCopilotRunLog,
   readFakeCopilotRuns,
   readStartedId,
-  uniqueCopilotSessionId,
+  uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
+import { handleAsk } from './ask.handler';
 
 type ProgressParams = {
   readonly progress: number;
@@ -27,7 +27,7 @@ type StreamEventIds = {
 
 const PROGRESS_NOTIFICATION_SCHEMA = z.object({
   method: z.literal('notifications/progress'),
-  params: z.object({ progress: z.number(), message: z.string() }),
+  params: z.object({ progress: z.number(), message: z.string() })
 });
 
 const STREAM_EVENT_IDS_SCHEMA = z.object({ streamId: z.string(), sequence: z.number() });
@@ -39,11 +39,7 @@ const RETRIED_RUN_COUNT = 2;
 let runLogDir = '';
 let runLogPath = '';
 
-const askTurn = async (
-  context: ResolvedProviderEntry,
-  sessionId: string,
-  streamLive: boolean
-): Promise<ProgressParams[]> => {
+const askTurn = async (context: ResolvedProviderEntry, sessionId: string, streamLive: boolean): Promise<ProgressParams[]> => {
   const progressParams: ProgressParams[] = [];
   const sendNotification = async (notification: ServerNotification): Promise<void> => {
     const { params } = PROGRESS_NOTIFICATION_SCHEMA.parse(notification);

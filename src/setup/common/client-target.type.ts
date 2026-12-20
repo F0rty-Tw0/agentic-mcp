@@ -1,5 +1,4 @@
-export type SetupMergeStatus =
-  'created' | 'merged' | 'unchanged' | 'invalid-json' | 'invalid-toml' | 'rewrite-unsafe' | 'unmergeable';
+export type SetupMergeStatus = 'created' | 'merged' | 'unchanged' | 'invalid-json' | 'invalid-toml' | 'rewrite-unsafe' | 'unmergeable';
 
 // Why a TOML merge rewrote the whole file instead of appending a table.
 export type TomlRewriteCause = 'new-entry' | 'existing-entry';
@@ -48,8 +47,7 @@ export type AntigravityServerEntry = {
   readonly timeoutSeconds: number;
 };
 
-export type McpServerEntry =
-  StdioServerEntry | AntigravityServerEntry | CodexServerEntry | CopilotServerEntry | OpenCodeServerEntry;
+export type McpServerEntry = StdioServerEntry | AntigravityServerEntry | CodexServerEntry | CopilotServerEntry | OpenCodeServerEntry;
 
 export type ClientConfigFormat = 'json' | 'toml';
 

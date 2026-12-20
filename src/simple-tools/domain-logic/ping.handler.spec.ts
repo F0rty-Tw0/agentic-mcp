@@ -1,18 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handlePing } from './ping.handler';
 import type { McpPlainTextContent, ResolvedProviderEntry } from '../../shared';
 import { DEFAULT_MCP_TOOL_TIMEOUT_MS, buildMinimalEnv, executeCommand, stripAnsi } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
-import {
-  SIMPLE_TOOLS_PING_VERSION_RESULT_STUB,
-  SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
-} from '../test/stubs/simple-tools.stub';
+import { SIMPLE_TOOLS_PING_VERSION_RESULT_STUB, SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB } from '../test/stubs/simple-tools.stub';
 import { createSimpleToolsContext } from '../test/utils/simple-tools-context.spec.util';
+import { handlePing } from './ping.handler';
 
 vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
   const mockedModule = {
-    executeCommand: vi.fn(async () => Promise.resolve(SIMPLE_TOOLS_PING_VERSION_RESULT_STUB)),
+    executeCommand: vi.fn(async () => Promise.resolve(SIMPLE_TOOLS_PING_VERSION_RESULT_STUB))
   };
 
   return mockedModule;
@@ -20,7 +17,7 @@ vi.mock('../../shared/command-execution/domain-logic/command-executor', () => {
 
 vi.mock('../../shared/command-execution/domain-logic/platform', () => {
   const mockedModule = {
-    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB),
+    buildMinimalEnv: vi.fn(() => TEST_MINIMAL_ENV_STUB)
   };
 
   return mockedModule;
@@ -28,7 +25,7 @@ vi.mock('../../shared/command-execution/domain-logic/platform', () => {
 
 vi.mock('../../shared/command-execution/utils/platform.util', () => {
   const mockedModule = {
-    stripAnsi: vi.fn((input: string) => input),
+    stripAnsi: vi.fn((input: string) => input)
   };
 
   return mockedModule;
@@ -77,7 +74,7 @@ describe('handlePing', () => {
       const content = [{ type: 'text', text: createBinaryDetectedText('test') }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -100,7 +97,7 @@ describe('handlePing', () => {
       const content = [{ type: 'text', text: createVersionSucceededText('test', 'v1.0.0') }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -114,7 +111,7 @@ describe('handlePing', () => {
         providerName: 'test',
         maxConcurrency: 1,
         queueTimeoutMs: 30_000,
-        globalSlotExtraWaitMs: 0,
+        globalSlotExtraWaitMs: 0
       };
 
       expect(executeCommand).toHaveBeenCalledWith({
@@ -122,7 +119,7 @@ describe('handlePing', () => {
         args: ['--version'],
         env: TEST_MINIMAL_ENV_STUB,
         timeoutMs: 30_000,
-        providerQueue,
+        providerQueue
       });
     });
 
@@ -143,14 +140,14 @@ describe('handlePing', () => {
       const env = { apiKey: 'secret' };
       const context = createSimpleToolsContext({
         versionCheck,
-        env,
+        env
       });
 
       await handlePing(context);
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
-        ['MCP_TOOL_TIMEOUT']: String(DEFAULT_MCP_TOOL_TIMEOUT_MS),
+        ['MCP_TOOL_TIMEOUT']: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
     });
 
@@ -159,18 +156,18 @@ describe('handlePing', () => {
       const env = { apiKey: 'secret' };
       const baseContext = createSimpleToolsContext({
         versionCheck,
-        env,
+        env
       });
       const context: ResolvedProviderEntry = {
         ...baseContext,
-        name: 'gemini',
+        name: 'gemini'
       };
 
       const result = await handlePing(context);
 
       expect(buildMinimalEnv).toHaveBeenCalledWith({
         apiKey: 'secret',
-        ['MCP_TOOL_TIMEOUT']: String(DEFAULT_MCP_TOOL_TIMEOUT_MS),
+        ['MCP_TOOL_TIMEOUT']: String(DEFAULT_MCP_TOOL_TIMEOUT_MS)
       });
       expect((result.content[0] as McpPlainTextContent).text).toContain('Run prove gemini');
     });
@@ -187,7 +184,7 @@ describe('handlePing', () => {
       const content = [{ type: 'text', text: createVersionSucceededText('test', 'v2.0.0') }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -198,7 +195,7 @@ describe('handlePing', () => {
       vi.mocked(executeCommand).mockResolvedValue({
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: '  v1.0.0  ',
-        stdoutBytes: 10,
+        stdoutBytes: 10
       });
 
       const result = await handlePing(context);
@@ -206,7 +203,7 @@ describe('handlePing', () => {
       const content = [{ type: 'text', text: createVersionSucceededText('test', 'v1.0.0') }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
   });
@@ -215,13 +212,13 @@ describe('handlePing', () => {
     it('GIVEN versionCheck with pattern WHEN output matches THEN extracts first capture group', async () => {
       const versionCheck = { flag: '--version', pattern: 'v(\\d+\\.\\d+\\.\\d+)' };
       const context = createSimpleToolsContext({
-        versionCheck,
+        versionCheck
       });
 
       vi.mocked(executeCommand).mockResolvedValue({
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: 'test-cli v3.2.1 (build 42)',
-        stdoutBytes: 26,
+        stdoutBytes: 26
       });
 
       const result = await handlePing(context);
@@ -229,20 +226,20 @@ describe('handlePing', () => {
       const content = [{ type: 'text', text: createVersionSucceededText('test', '3.2.1') }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
     it('GIVEN versionCheck with pattern WHEN output does not match THEN returns raw output', async () => {
       const versionCheck = { flag: '--version', pattern: 'version (\\d+)' };
       const context = createSimpleToolsContext({
-        versionCheck,
+        versionCheck
       });
 
       vi.mocked(executeCommand).mockResolvedValue({
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: 'no match here',
-        stdoutBytes: 13,
+        stdoutBytes: 13
       });
 
       const result = await handlePing(context);
@@ -250,7 +247,7 @@ describe('handlePing', () => {
       const content = [{ type: 'text', text: createVersionSucceededText('test', 'no match here') }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -261,7 +258,7 @@ describe('handlePing', () => {
       vi.mocked(executeCommand).mockResolvedValue({
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: 'test-cli 4.5.6',
-        stdoutBytes: 14,
+        stdoutBytes: 14
       });
 
       const result = await handlePing(context);
@@ -269,7 +266,7 @@ describe('handlePing', () => {
       const content = [{ type: 'text', text: createVersionSucceededText('test', 'test-cli 4.5.6') }];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
   });
@@ -285,7 +282,7 @@ describe('handlePing', () => {
         exitCode: null,
         signal: 'SIGTERM',
         timedOut: true,
-        executionTimeMs: 10_000,
+        executionTimeMs: 10_000
       });
 
       const result = await handlePing(context);
@@ -293,12 +290,12 @@ describe('handlePing', () => {
       const content = [
         {
           type: 'text',
-          text: createVersionFailedText('test', { exitCode: null, signal: 'SIGTERM', timedOut: true }),
-        },
+          text: createVersionFailedText('test', { exitCode: null, signal: 'SIGTERM', timedOut: true })
+        }
       ];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -311,7 +308,7 @@ describe('handlePing', () => {
         stdout: '',
         stderr: 'error',
         exitCode: 1,
-        stderrBytes: 5,
+        stderrBytes: 5
       });
 
       const result = await handlePing(context);
@@ -319,12 +316,12 @@ describe('handlePing', () => {
       const content = [
         {
           type: 'text',
-          text: createVersionFailedText('test', { exitCode: 1, signal: null, timedOut: false }),
-        },
+          text: createVersionFailedText('test', { exitCode: 1, signal: null, timedOut: false })
+        }
       ];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -336,7 +333,7 @@ describe('handlePing', () => {
         ...SIMPLE_TOOLS_SUCCESS_EXECUTION_RESULT_STUB,
         stdout: '',
         exitCode: null,
-        signal: 'SIGKILL',
+        signal: 'SIGKILL'
       });
 
       const result = await handlePing(context);
@@ -344,12 +341,12 @@ describe('handlePing', () => {
       const content = [
         {
           type: 'text',
-          text: createVersionFailedText('test', { exitCode: null, signal: 'SIGKILL', timedOut: false }),
-        },
+          text: createVersionFailedText('test', { exitCode: null, signal: 'SIGKILL', timedOut: false })
+        }
       ];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
   });

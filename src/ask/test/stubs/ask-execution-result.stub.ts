@@ -9,11 +9,11 @@ export const ASK_SUCCESS_EXECUTION_RESULT_STUB: ExecutionResult = {
   truncated: false,
   stdoutBytes: 0,
   stderrBytes: 0,
-  executionTimeMs: 100,
+  executionTimeMs: 100
 };
 
 export const ASK_COMMAND_OUTPUT_EXECUTION_RESULT_STUB: ExecutionResult = {
   ...ASK_SUCCESS_EXECUTION_RESULT_STUB,
   stdout: 'command output',
-  stdoutBytes: 14,
+  stdoutBytes: 14
 };

@@ -10,8 +10,8 @@ import { Client, InMemoryTransport } from '@modelcontextprotocol/client';
 import type { McpServer } from '@modelcontextprotocol/server';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { createServer } from './create-server';
 import type { McpTextContent } from '../../shared/mcp-protocol/common';
+import { createServer } from './create-server';
 
 let server: McpServer;
 let client: Client;
@@ -89,10 +89,10 @@ const findAvailableProvider = async (): Promise<string | undefined> => {
 };
 
 describe('integration: ping', () => {
-  it('GIVEN an available provider WHEN calling ping THEN it returns limited-proof guidance', async () => {
+  it('GIVEN an available provider WHEN calling ping THEN it returns limited-proof guidance', async ({ skip }) => {
     const provider = await findAvailableProvider();
 
-    if (!provider) return; // no CLIs installed — nothing to assert
+    skip(!provider, 'no provider CLI is installed');
 
     const result = await client.callTool({ name: `ping_${provider}` });
 
@@ -110,10 +110,10 @@ describe('integration: ping', () => {
 });
 
 describe('integration: help', () => {
-  it('GIVEN an available provider WHEN calling help THEN it returns non-empty help text', async () => {
+  it('GIVEN an available provider WHEN calling help THEN it returns non-empty help text', async ({ skip }) => {
     const provider = await findAvailableProvider();
 
-    if (!provider) return; // no CLIs installed — nothing to assert
+    skip(!provider, 'no provider CLI is installed');
 
     const result = await client.callTool({ name: `help_${provider}` });
 

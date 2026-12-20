@@ -7,13 +7,13 @@ import type {
   SetupApplyResult,
   SetupCliDependencies,
   SetupPlan,
-  SkillInstallResult,
+  SkillInstallResult
 } from '../../common';
 import { DEFAULT_CLAUDE_PATH, DEFAULT_SKILL_PATH, TEST_PROVIDERS, TEST_PROVIDERS_FILE } from '../common/setup.const';
 
 const TEST_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 const INSTALLED_SKILL_RESULT: SkillInstallResult = { status: 'installed', skillPath: DEFAULT_SKILL_PATH };
@@ -30,7 +30,7 @@ export const createParsedSetupArgs = (overrides: Partial<ParsedSetupArgs> = {}):
     pathOverride: undefined,
     backup: 'if-exists',
     minimal: false,
-    ...overrides,
+    ...overrides
   };
 
   return parsedArgs;
@@ -48,7 +48,7 @@ export const createSetupPlan = (overrides: Partial<SetupPlan> = {}): SetupPlan =
     configText: '{"mcpServers":{"agentic-mcp":{"command":"npx","args":["-y","agentic-mcp"]}}}\n',
     warnings: [],
     notes: [],
-    ...overrides,
+    ...overrides
   };
 
   return plan;
@@ -59,7 +59,7 @@ export const createSetupApplyResult = (overrides: Partial<SetupApplyResult> = {}
     status: 'written',
     path: DEFAULT_CLAUDE_PATH,
     backupPath: undefined,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -81,7 +81,7 @@ export const createSetupCliDependencies = (overrides: Partial<SetupCliDependenci
     readConfigFile: async () => Promise.resolve('{"mcpServers":{}}'),
     env: {},
     setExitCode: vi.fn<(code: number) => void>(),
-    ...overrides,
+    ...overrides
   };
 
   return dependencies;

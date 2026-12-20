@@ -15,7 +15,7 @@ const defaultDependencies: ProveCliDependencies = {
   detectInstalledProviders,
   runCli,
   stdoutWrite: (text) => process.stdout.write(text),
-  stderrWrite: (text) => process.stderr.write(text),
+  stderrWrite: (text) => process.stderr.write(text)
 };
 
 const resolveRequestedProviderInput = (args: string[]): RequestedProviderInput => {
@@ -24,7 +24,7 @@ const resolveRequestedProviderInput = (args: string[]): RequestedProviderInput =
 
   if (firstArg == null || isFlagFirst) {
     const result: RequestedProviderInput = {
-      forwardedArgs: args,
+      forwardedArgs: args
     };
 
     return result;
@@ -32,21 +32,15 @@ const resolveRequestedProviderInput = (args: string[]): RequestedProviderInput =
 
   const result: RequestedProviderInput = {
     requestedProviderName: firstArg,
-    forwardedArgs: args.slice(1),
+    forwardedArgs: args.slice(1)
   };
 
   return result;
 };
 
-const findDetectedProvider = (
-  // eslint-disable-next-line local/readonly-type-properties -- receives setup's readonly detected-provider array
-  detectedProviders: readonly DetectedProvider[],
-  requestedProviderName?: string
-): DetectedProvider | undefined => {
+const findDetectedProvider = (detectedProviders: DetectedProvider[], requestedProviderName?: string): DetectedProvider | undefined => {
   if (requestedProviderName) {
-    const requestedProvider = detectedProviders.find(
-      (provider) => provider.available && provider.name === requestedProviderName
-    );
+    const requestedProvider = detectedProviders.find((provider) => provider.available && provider.name === requestedProviderName);
 
     return requestedProvider;
   }
@@ -73,7 +67,7 @@ export const runProve = async (proveCliInput: ProveCliInput): Promise<void> => {
     detectInstalledProviders: detectInstalledProvidersDependency,
     runCli: runCliDependency,
     stdoutWrite,
-    stderrWrite,
+    stderrWrite
   } = dependencies;
   const requestedProviderInput = resolveRequestedProviderInput(args);
   const detectedProviders = await detectInstalledProvidersDependency();

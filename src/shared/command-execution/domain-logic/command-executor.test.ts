@@ -1,14 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { executeCommand } from './command-executor';
 import type { ExecuteCommandOptions, ExecutionResult, ExecutionTimeoutCause } from '../common';
+import { executeCommand } from './command-executor';
 
 const LARGE_STDIN_BYTES = 4 * 1024 * 1024;
 
 const GRANDCHILD_HOLDING_STDIO_LINES = [
   "const { spawn } = require('node:child_process');",
   "spawn(process.execPath, ['-e', 'setTimeout(() => undefined, 20_000)'], { stdio: 'inherit' });",
-  'setTimeout(() => undefined, 20_000);',
+  'setTimeout(() => undefined, 20_000);'
 ];
 const GRANDCHILD_HOLDING_STDIO_SCRIPT = GRANDCHILD_HOLDING_STDIO_LINES.join('\n');
 
@@ -19,7 +19,7 @@ const ESCAPED_GRANDCHILD_LINES = [
   '  detached: true,',
   '});',
   'process.stdout.write(String(grandchild.pid));',
-  'setTimeout(() => undefined, 20_000);',
+  'setTimeout(() => undefined, 20_000);'
 ];
 const ESCAPED_GRANDCHILD_SCRIPT = ESCAPED_GRANDCHILD_LINES.join('\n');
 
@@ -30,7 +30,7 @@ const RESULT_WITH_ESCAPED_GRANDCHILD_LINES = [
   '  detached: true,',
   '});',
   'process.stdout.write(`RESULT ${grandchild.pid}\\n`);',
-  'setTimeout(() => undefined, 60_000);',
+  'setTimeout(() => undefined, 60_000);'
 ];
 const RESULT_WITH_ESCAPED_GRANDCHILD_SCRIPT = RESULT_WITH_ESCAPED_GRANDCHILD_LINES.join('\n');
 
@@ -38,7 +38,7 @@ const EXITED_WITH_GRANDCHILD_HOLDING_STDOUT_LINES = [
   "const { spawn } = require('node:child_process');",
   "spawn(process.execPath, ['-e', 'setTimeout(() => undefined, 20_000)'], { stdio: 'inherit' });",
   "process.stdout.write('RESULT\\n');",
-  'process.exit(0);',
+  'process.exit(0);'
 ];
 const EXITED_WITH_GRANDCHILD_HOLDING_STDOUT_SCRIPT = EXITED_WITH_GRANDCHILD_HOLDING_STDOUT_LINES.join('\n');
 
@@ -49,7 +49,7 @@ const EXITED_WITH_ESCAPED_GRANDCHILD_LINES = [
   '  detached: true,',
   '});',
   'process.stdout.write(`RESULT ${grandchild.pid}\\n`);',
-  'process.exit(0);',
+  'process.exit(0);'
 ];
 const EXITED_WITH_ESCAPED_GRANDCHILD_SCRIPT = EXITED_WITH_ESCAPED_GRANDCHILD_LINES.join('\n');
 
@@ -75,7 +75,7 @@ const buildNodeOptions = (script: string, overrides: Partial<ExecuteCommandOptio
     env,
     timeoutMs: 10_000,
     bypassSemaphore: true,
-    ...overrides,
+    ...overrides
   };
 
   return executeCommandOptions;
@@ -109,7 +109,7 @@ describe('FEATURE: executeCommand with real child processes', () => {
   describe('GIVEN a child that writes once and then goes silent', () => {
     it('WHEN idleTimeoutMs elapses THEN the child is killed and the result reports a timeout', async () => {
       const options = buildNodeOptions("process.stdout.write('x'); setTimeout(() => undefined, 20_000)", {
-        idleTimeoutMs: 300,
+        idleTimeoutMs: 300
       });
 
       const result = await executeCommand(options);
@@ -119,7 +119,7 @@ describe('FEATURE: executeCommand with real child processes', () => {
 
     it('WHEN idleTimeoutMs elapses THEN the result names the idle limit as the cause', async () => {
       const options = buildNodeOptions("process.stdout.write('x'); setTimeout(() => undefined, 20_000)", {
-        idleTimeoutMs: 300,
+        idleTimeoutMs: 300
       });
 
       const result = await executeCommand(options);
@@ -156,7 +156,7 @@ describe('FEATURE: executeCommand with real child processes', () => {
       const options = buildNodeOptions(RESULT_WITH_ESCAPED_GRANDCHILD_SCRIPT, {
         timeoutMs: 30_000,
         isResultComplete,
-        resultExitGraceMs: 300,
+        resultExitGraceMs: 300
       });
 
       const result = await executeCommand(options);
@@ -174,7 +174,7 @@ describe('FEATURE: executeCommand with real child processes', () => {
       const options = buildNodeOptions(EXITED_WITH_GRANDCHILD_HOLDING_STDOUT_SCRIPT, {
         timeoutMs: 30_000,
         isResultComplete,
-        resultExitGraceMs: 300,
+        resultExitGraceMs: 300
       });
 
       const result = await executeCommand(options);

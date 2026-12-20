@@ -2,7 +2,6 @@ import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { runConfiguredSetup } from './setup-cli-runner.util';
 import type { SetupPlan, SkillInstallResult } from '../common';
 import { DEFAULT_CLAUDE_PATH, DEFAULT_SKILL_PATH, TEST_PROVIDERS } from '../test/common/setup.const';
 import type { ConfiguredJsonOutput } from '../test/common/setup.type';
@@ -11,8 +10,9 @@ import {
   createSetupApplyResult,
   createSetupCliDependencies,
   createSetupPlan,
-  readStdoutOutput,
+  readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
+import { runConfiguredSetup } from './setup-cli-runner.util';
 
 const FIRST_PROOF_COMMAND = 'npx agentic-mcp prove claude';
 
@@ -29,7 +29,7 @@ describe('runConfiguredSetup', () => {
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ yes: false }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(stderrWrite).toHaveBeenCalledWith(
@@ -48,7 +48,7 @@ describe('runConfiguredSetup', () => {
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: false }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(stderrWrite).toHaveBeenCalledWith(
@@ -68,13 +68,13 @@ describe('runConfiguredSetup', () => {
       installSkill,
       promptConfirm,
       buildSetupPlan,
-      isInteractive: true,
+      isInteractive: true
     });
 
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: false }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(stdoutWrite).toHaveBeenCalledWith('Aborted. No files written.\n');
@@ -90,7 +90,7 @@ describe('runConfiguredSetup', () => {
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'claude-code', dryRun: true, yes: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(installSkill).not.toHaveBeenCalled();
@@ -105,7 +105,7 @@ describe('runConfiguredSetup', () => {
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: false }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(installSkill).not.toHaveBeenCalled();
@@ -120,7 +120,7 @@ describe('runConfiguredSetup', () => {
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'claude-code', yes: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(installSkill).toHaveBeenCalledWith({ homeDirectory: '/home/dev' });
@@ -136,13 +136,13 @@ describe('runConfiguredSetup', () => {
       applySetupPlan,
       promptConfirm,
       isInteractive: true,
-      buildSetupPlan: () => plan,
+      buildSetupPlan: () => plan
     });
 
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ yes: false }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(promptConfirm).toHaveBeenCalledWith('Write config to /tmp/custom.json? [y/N] ');
@@ -157,20 +157,20 @@ describe('runConfiguredSetup', () => {
     const applySetupPlan = vi.fn().mockResolvedValue(
       createSetupApplyResult({
         path: '/tmp/override.json',
-        backupPath: '/tmp/override.json.bak',
+        backupPath: '/tmp/override.json.bak'
       })
     );
     const buildSetupPlan = vi.fn(() => {
       return createSetupPlan({
         client: 'cursor',
         targetPath: '/tmp/override.json',
-        warnings: ['existing config found'],
+        warnings: ['existing config found']
       });
     });
     const readConfigFile = vi.fn().mockResolvedValue(existingConfigText);
     const installSkill = vi.fn().mockResolvedValue({
       status: 'installed',
-      skillPath: DEFAULT_SKILL_PATH,
+      skillPath: DEFAULT_SKILL_PATH
     });
     const dependencies = createSetupCliDependencies({
       stdoutWrite,
@@ -179,13 +179,13 @@ describe('runConfiguredSetup', () => {
       buildSetupPlan,
       readConfigFile,
       installSkill,
-      isInteractive: true,
+      isInteractive: true
     });
 
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'cursor', yes: false, pathOverride: '/tmp/override.json' }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(readConfigFile).toHaveBeenCalledWith('/tmp/override.json');
@@ -211,7 +211,7 @@ describe('runConfiguredSetup', () => {
     const skillResult: SkillInstallResult = {
       status: 'error',
       skillPath: DEFAULT_SKILL_PATH,
-      reason: 'permission denied',
+      reason: 'permission denied'
     };
     const installSkill = vi.fn().mockResolvedValue(skillResult);
     const applySetupPlan = vi.fn().mockResolvedValue(createSetupApplyResult({ path: DEFAULT_CLAUDE_PATH }));
@@ -220,7 +220,7 @@ describe('runConfiguredSetup', () => {
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'claude-code', output: 'json', yes: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     const stdout = readStdoutOutput(stdoutWrite);
@@ -234,7 +234,7 @@ describe('runConfiguredSetup', () => {
     expect(parsed.providers).toStrictEqual(TEST_PROVIDERS);
     expect(parsed.result).toStrictEqual({
       path: DEFAULT_CLAUDE_PATH,
-      status: 'written',
+      status: 'written'
     });
     expect(parsed.summary.nextStep.kind).toBe('prove');
     expect(parsed.summary.nextStep.command).toBe(FIRST_PROOF_COMMAND);
@@ -248,16 +248,14 @@ describe('runConfiguredSetup', () => {
 
   it('GIVEN generic client without path override WHEN running configured setup THEN it skips reading an existing config file', async () => {
     const readConfigFile = vi.fn().mockResolvedValue('{"mcpServers":{}}');
-    const buildSetupPlan = vi.fn(() =>
-      createSetupPlan({ client: 'generic', writeIntent: 'manual', targetPath: undefined })
-    );
+    const buildSetupPlan = vi.fn(() => createSetupPlan({ client: 'generic', writeIntent: 'manual', targetPath: undefined }));
     const applySetupPlan = vi.fn().mockResolvedValue(createSetupApplyResult({ status: 'manual', path: undefined }));
     const dependencies = createSetupCliDependencies({ readConfigFile, buildSetupPlan, applySetupPlan });
 
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'generic', yes: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(readConfigFile).not.toHaveBeenCalled();
@@ -274,7 +272,7 @@ describe('runConfiguredSetup', () => {
     await runConfiguredSetup({
       parsedArgs: createParsedSetupArgs({ client: 'cursor', yes: true }),
       dependencies,
-      detectedProviders: TEST_PROVIDERS,
+      detectedProviders: TEST_PROVIDERS
     });
 
     expect(readConfigFile).toHaveBeenCalledWith(defaultCursorPath);

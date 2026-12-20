@@ -21,14 +21,14 @@ export default defineConfig({
         'src/**/index.ts',
         'src/**/stubs/**',
         'src/**/common/index.ts',
-        'src/types/**',
+        'src/types/**'
       ],
       thresholds: {
         lines: 80,
         functions: 80,
         branches: 75,
-        statements: 80,
-      },
-    },
-  },
+        statements: 80
+      }
+    }
+  }
 });

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { ValidationError } from '../../shared';
 import { parseAskAllArgs, parseAskArgs } from './cli-arg-parser.util';
 import { parseReviewArgs } from './review-arg-parser.util';
-import { ValidationError } from '../../shared';
 
 describe('parseAskArgs', () => {
   it('GIVEN single positional arg WHEN parsed THEN returns prompt', () => {
@@ -37,7 +37,7 @@ describe('parseAskArgs', () => {
       '--max-budget',
       '10',
       '--context',
-      'ctx',
+      'ctx'
     ]);
 
     expect(result).toStrictEqual({
@@ -47,7 +47,7 @@ describe('parseAskArgs', () => {
       system_prompt: 'be nice',
       effort: 'high',
       max_budget: '10',
-      context: 'ctx',
+      context: 'ctx'
     });
   });
 
@@ -176,9 +176,7 @@ describe('parseAskAllArgs', () => {
     };
 
     expect(run).toThrow(ValidationError);
-    expect(run).toThrow(
-      'Unknown flag "--unknown" for ask_all. Use --providers or --model for supported ask_all options.'
-    );
+    expect(run).toThrow('Unknown flag "--unknown" for ask_all. Use --providers or --model for supported ask_all options.');
   });
 
   it('GIVEN --context flag WHEN parsed THEN passes through context', () => {

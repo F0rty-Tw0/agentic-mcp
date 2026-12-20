@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { getAskCommand, getFlag, resolveAskCommand } from './command-def.util';
 import type { CommandDef, ProviderConfig } from '../../shared';
 import { ValidationError } from '../../shared';
 import { FLAG_AUTO_MODE, FLAG_FILE, FLAG_MODEL, FLAG_SANDBOX, FLAG_WORKING_DIR } from '../common';
 import { ASK_PROVIDER_CONFIG_STUB } from '../test/stubs/ask-provider-config.stub';
+import { getAskCommand, getFlag, resolveAskCommand } from './command-def.util';
 
 const makeProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderConfig => {
   const input = { method: 'flag' } as const;
   const ask = { args: ['exec'] };
   const commands = {
-    ask,
+    ask
   };
   const result: ProviderConfig = {
     ...ASK_PROVIDER_CONFIG_STUB,
@@ -19,7 +19,7 @@ const makeProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderCo
     outputFormat: 'text',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -28,7 +28,7 @@ const makeProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderCo
 const makeCommandDef = (overrides: Partial<CommandDef> = {}): CommandDef => {
   const result: CommandDef = {
     args: ['exec'],
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -71,7 +71,7 @@ describe('getAskCommand', () => {
     const flags = { model: '-m', sandbox };
     const askDef: CommandDef = {
       args: ['exec'],
-      flags,
+      flags
     };
     const commands = { ask: askDef };
     const config = makeProviderConfig({ commands });
@@ -106,14 +106,14 @@ describe('resolveAskCommand', () => {
   it('GIVEN non-streaming ask config WHEN streamLive is false THEN returns default trailing args and output format', () => {
     const ask = {
       args: ['-p'],
-      trailingArgs: ['--output-format', 'json'],
+      trailingArgs: ['--output-format', 'json']
     };
     const commands = {
-      ask,
+      ask
     };
     const config = makeProviderConfig({
       outputFormat: 'json',
-      commands,
+      commands
     });
 
     const result = resolveAskCommand(config, false);
@@ -125,19 +125,19 @@ describe('resolveAskCommand', () => {
   it('GIVEN ask streaming overrides WHEN streamLive is true THEN returns streaming trailing args and output format', () => {
     const streaming = {
       trailingArgs: ['--verbose', '--output-format', 'stream-json'],
-      outputFormat: 'stream-json' as const,
+      outputFormat: 'stream-json' as const
     };
     const ask = {
       args: ['-p'],
       trailingArgs: ['--output-format', 'json'],
-      streaming,
+      streaming
     };
     const commands = {
-      ask,
+      ask
     };
     const config = makeProviderConfig({
       outputFormat: 'json',
-      commands,
+      commands
     });
 
     const result = resolveAskCommand(config, true);

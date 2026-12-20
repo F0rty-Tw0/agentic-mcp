@@ -3,12 +3,12 @@ import type { ChildProcess } from 'node:child_process';
 import crossSpawn from 'cross-spawn';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeCommand } from './command-executor';
-import { killProcess } from './platform';
 import { CommandExecutionError } from '../common/errors';
 import type { ControllableChild } from '../test/common/controllable-child.type';
 import { TEST_EXECUTE_COMMAND_OPTIONS_STUB } from '../test/stubs/execute-command-options.stub';
 import { createControllableChild } from '../test/utils/controllable-child.spec.util';
+import { executeCommand } from './command-executor';
+import { killProcess } from './platform';
 
 vi.mock('cross-spawn', () => {
   const mockedModule = { default: vi.fn() };
@@ -19,7 +19,7 @@ vi.mock('cross-spawn', () => {
 vi.mock('./platform', () => {
   const killProcessMock = vi.fn().mockResolvedValue(true);
   const mockedModule = {
-    killProcess: killProcessMock,
+    killProcess: killProcessMock
   };
 
   return mockedModule;
@@ -51,13 +51,13 @@ const defaultAutoClosingOptions: Required<AutoClosingOptions> = {
   stdout: '',
   stderr: '',
   exitCode: 0,
-  signal: null,
+  signal: null
 };
 
 const resolveAutoClosingOptions = (options: AutoClosingOptions): Required<AutoClosingOptions> => {
   const result: Required<AutoClosingOptions> = {
     ...defaultAutoClosingOptions,
-    ...options,
+    ...options
   };
 
   return result;
@@ -107,7 +107,7 @@ describe('executeCommand', () => {
         env: TEST_EXECUTE_COMMAND_OPTIONS_STUB.env,
         stdio: ['ignore', 'pipe', 'pipe'],
         cwd: '/workspace',
-        detached: true,
+        detached: true
       });
     });
 
@@ -121,11 +121,7 @@ describe('executeCommand', () => {
       await executeCommand({ ...TEST_EXECUTE_COMMAND_OPTIONS_STUB, bypassSemaphore: true });
       Object.defineProperty(process, 'platform', { value: originalPlatform, configurable: true });
 
-      expect(crossSpawn).toHaveBeenCalledWith(
-        '/usr/bin/test-cli',
-        ['run'],
-        expect.objectContaining({ detached: false })
-      );
+      expect(crossSpawn).toHaveBeenCalledWith('/usr/bin/test-cli', ['run'], expect.objectContaining({ detached: false }));
     });
 
     it('GIVEN a completed command WHEN result is returned THEN executionTimeMs is a non-negative number', async () => {
@@ -173,7 +169,7 @@ describe('executeCommand', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         stdin: 'input data',
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       emitClose(0, null);
@@ -227,7 +223,7 @@ describe('executeCommand', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         signal: controller.signal,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       controller.abort();
@@ -250,7 +246,7 @@ describe('executeCommand', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         signal: controller.signal,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       emitClose(null, 'SIGTERM');
@@ -269,7 +265,7 @@ describe('executeCommand', () => {
       const resultPromise = executeCommand({
         ...TEST_EXECUTE_COMMAND_OPTIONS_STUB,
         signal: controller.signal,
-        bypassSemaphore: true,
+        bypassSemaphore: true
       });
 
       controller.abort();

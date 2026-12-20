@@ -1,15 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { runConfiguredSetup } from './setup-cli-runner.util';
 import type { ProviderConfig, ProvidersFile } from '../../shared/provider/common';
 import { TEST_PROVIDER_CONFIG_STUB } from '../../shared/provider/test/stubs/provider-config.stub';
 import type { McpServerEntry, SetupEnv } from '../common';
 import { TEST_PROVIDERS } from '../test/common/setup.const';
-import {
-  createParsedSetupArgs,
-  createSetupCliDependencies,
-  createSetupPlan,
-} from '../test/utils/setup-cli-runner.spec.util';
+import { createParsedSetupArgs, createSetupCliDependencies, createSetupPlan } from '../test/utils/setup-cli-runner.spec.util';
+import { runConfiguredSetup } from './setup-cli-runner.util';
 
 const TEST_SERVER_ENTRY: McpServerEntry = { command: 'npx', args: ['-y', 'agentic-mcp'] };
 
@@ -29,7 +25,7 @@ describe('FEATURE: setup plan input from the CLI runner', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'codex' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(buildSetupPlan).toHaveBeenCalledWith(expect.objectContaining({ env }));
@@ -45,7 +41,7 @@ describe('FEATURE: setup plan input from the CLI runner', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'gemini' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(generateClientConfigEntry).toHaveBeenCalledWith('gemini', TEST_PROVIDERS, 6_660_000);
@@ -60,7 +56,7 @@ describe('FEATURE: setup plan input from the CLI runner', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'gemini' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(buildSetupPlan).toHaveBeenCalledWith(expect.objectContaining({ toolTimeout }));
@@ -76,7 +72,7 @@ describe('FEATURE: setup plan input from the CLI runner', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'gemini' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(generateClientConfigEntry).toHaveBeenCalledWith('gemini', TEST_PROVIDERS, 4_260_000);
@@ -84,15 +80,14 @@ describe('FEATURE: setup plan input from the CLI runner', () => {
 
     it('WHEN running configured setup THEN the fallback reason names the load error', async () => {
       const buildSetupPlan = vi.fn(() => createSetupPlan({ client: 'gemini' }));
-      const loadProvidersConfig = async (): Promise<ProvidersFile> =>
-        Promise.reject(new Error('ENOENT: no such file\n    at open'));
+      const loadProvidersConfig = async (): Promise<ProvidersFile> => Promise.reject(new Error('ENOENT: no such file\n    at open'));
       const dependencies = createSetupCliDependencies({ buildSetupPlan, loadProvidersConfig });
       const fallbackReason = 'the providers config could not be loaded (ENOENT: no such file)';
 
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ client: 'gemini' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       const toolTimeout: unknown = expect.objectContaining({ fallbackReason });

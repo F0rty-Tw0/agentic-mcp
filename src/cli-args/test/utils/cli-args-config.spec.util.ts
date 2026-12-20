@@ -14,7 +14,7 @@ type AskCommandConfig = {
 const DEFAULT_CONFIG_OPTIONS: AskCommandConfig = {
   method: 'positional',
   args: ['run'],
-  flags: {},
+  flags: {}
 };
 
 export const createCliArgsConfig = (overrides: Partial<AskCommandConfig> = {}): ProviderConfig => {
@@ -27,7 +27,7 @@ export const createCliArgsConfig = (overrides: Partial<AskCommandConfig> = {}): 
   const cliArgsConfig: ProviderConfig = {
     ...ASK_PROVIDER_CONFIG_STUB,
     commands,
-    input,
+    input
   };
 
   return cliArgsConfig;

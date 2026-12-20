@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ProviderJsonRecord } from '../common';
 import {
   describeEnvelopeStatus,
   describeFinishedReason,
   extractFinalEnvelope,
   hasEnvelopeFailure,
-  unwrapResultEnvelope,
+  unwrapResultEnvelope
 } from './result-envelope.util';
-import type { ProviderJsonRecord } from '../common';
 
 describe('FEATURE: result envelope reading', () => {
   describe('GIVEN an envelope failure check', () => {

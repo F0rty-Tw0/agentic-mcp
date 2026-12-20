@@ -9,7 +9,7 @@ export const createCallToolResult = (overrides: Partial<CallToolResult> = {}): C
   const result: CallToolResult = {
     content,
     isError: false,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -22,7 +22,7 @@ export const createAskExecution = (overrides: Partial<AskExecution> = {}): AskEx
     responseText: 'response text',
     nativeSessionId: undefined,
     wasCancelled: false,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -31,7 +31,7 @@ export const createAskExecution = (overrides: Partial<AskExecution> = {}): AskEx
 export const createResolvedProviderEntry = (overrides: Partial<ResolvedProviderEntry> = {}): ResolvedProviderEntry => {
   const ask = { args: [] };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'flag' } as const;
   const config: ProviderConfig = {
@@ -42,13 +42,13 @@ export const createResolvedProviderEntry = (overrides: Partial<ResolvedProviderE
     env: {},
     outputFormat: 'text',
     commands,
-    input,
+    input
   };
   const result: ResolvedProviderEntry = {
     name: 'test-provider',
     binaryPath: '/usr/bin/test-cli',
     config,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -58,7 +58,7 @@ export const createAskToolArgs = (overrides: Partial<AskToolArgs> = {}): AskTool
   const result: AskToolArgs = {
     prompt: 'Hello world',
     session_id: 'session-abc',
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -70,7 +70,7 @@ export const createSessionFlowState = (overrides: Partial<SessionFlowState> = {}
     prompt: 'Hello world',
     nativeSessionId: undefined,
     mode: 'tier1-prepend',
-    ...overrides,
+    ...overrides
   };
 
   return result;

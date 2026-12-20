@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { guardPromptArg, placesSessionArgsBeforePrompt } from './prompt-arg.util';
 import type { CommandDef, ProviderConfig } from '../../shared/provider/common';
 import { createCliArgsConfig } from '../test/utils/cli-args-config.spec.util';
+import { guardPromptArg, placesSessionArgsBeforePrompt } from './prompt-arg.util';
 
 const createSessionsConfig = (method: ProviderConfig['input']['method']): ProviderConfig => {
   const baseConfig = createCliArgsConfig({ method });

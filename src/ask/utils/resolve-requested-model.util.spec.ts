@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { resolveRequestedModel } from './resolve-requested-model.util';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
 import * as modelErrorUtil from '../../shared/provider/utils/model-error.util';
 import type { AskToolArgs } from '../common';
+import { resolveRequestedModel } from './resolve-requested-model.util';
 
 const buildProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderConfig => {
   const ask = { args: [] };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const providerConfig: ProviderConfig = {
@@ -21,7 +21,7 @@ const buildProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderC
     outputFormat: 'text',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return providerConfig;
@@ -32,7 +32,7 @@ const buildContext = (overrides: Partial<ResolvedProviderEntry> = {}): ResolvedP
     name: 'test-provider',
     binaryPath: '/usr/bin/test',
     config: buildProviderConfig(),
-    ...overrides,
+    ...overrides
   };
 
   return context;

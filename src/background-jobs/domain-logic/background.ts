@@ -1,12 +1,7 @@
 import type { CallToolResult, TextContent } from '@modelcontextprotocol/server';
 
 import type { BackgroundJobCompletionInput, BackgroundJobStatusPayload } from '../common';
-import {
-  getBackgroundJob,
-  setBackgroundJobCompleted,
-  setBackgroundJobFailed,
-  setBackgroundJobRunning,
-} from '../data-access';
+import { getBackgroundJob, setBackgroundJobCompleted, setBackgroundJobFailed, setBackgroundJobRunning } from '../data-access';
 import { extractTextContent } from '../utils';
 
 type RunInvocationFn = () => Promise<CallToolResult>;
@@ -18,7 +13,7 @@ export const buildJobStatusResponse = (jobId: string): CallToolResult => {
     const content: TextContent[] = [{ type: 'text', text: `Unknown job_id: ${jobId}` }];
     const callToolResult: CallToolResult = {
       isError: true,
-      content,
+      content
     };
 
     return callToolResult;
@@ -37,13 +32,13 @@ export const buildJobStatusResponse = (jobId: string): CallToolResult => {
     updated_at: record.updatedAt,
     ...resultText,
     ...structuredContent,
-    ...errorText,
+    ...errorText
   };
 
   const text = JSON.stringify(payload);
   const statusContent: TextContent[] = [{ type: 'text', text }];
   const callToolResult: CallToolResult = {
-    content: statusContent,
+    content: statusContent
   };
 
   return callToolResult;
@@ -65,7 +60,7 @@ export const startBackgroundInvocation = async (jobId: string, run: RunInvocatio
 
     const backgroundJobCompletionInput: BackgroundJobCompletionInput = {
       resultText: extractTextContent(response),
-      structuredContent: response.structuredContent,
+      structuredContent: response.structuredContent
     };
 
     setBackgroundJobCompleted(jobId, backgroundJobCompletionInput);

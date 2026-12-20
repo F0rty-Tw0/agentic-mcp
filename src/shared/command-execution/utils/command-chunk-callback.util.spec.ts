@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { wrapChunkCallback, wrapStdoutCallback } from './command-chunk-callback.util';
 import { idleTimeoutHandleMock, resultExitWatchMock } from '../test/mocks/command-chunk.mock';
+import { wrapChunkCallback, wrapStdoutCallback } from './command-chunk-callback.util';
 
 describe('FEATURE: command chunk callbacks', () => {
   describe('GIVEN a stderr chunk callback', () => {

@@ -15,7 +15,7 @@ describe('buildKeptTimeoutNote', () => {
     const note = buildKeptTimeoutNote({
       key: 'timeout',
       existingEntry: LOW_TIMEOUT_ENTRY,
-      toolTimeoutMs: TOOL_TIMEOUT_MS,
+      toolTimeoutMs: TOOL_TIMEOUT_MS
     });
 
     expect(note).toBe(
@@ -27,7 +27,7 @@ describe('buildKeptTimeoutNote', () => {
     const note = buildKeptTimeoutNote({
       key: 'timeout',
       existingEntry: MATCHING_TIMEOUT_ENTRY,
-      toolTimeoutMs: TOOL_TIMEOUT_MS,
+      toolTimeoutMs: TOOL_TIMEOUT_MS
     });
 
     expect(note).toBeUndefined();
@@ -43,7 +43,7 @@ describe('buildKeptTimeoutNote', () => {
     const note = buildKeptTimeoutNote({
       key: undefined,
       existingEntry: LOW_TIMEOUT_ENTRY,
-      toolTimeoutMs: TOOL_TIMEOUT_MS,
+      toolTimeoutMs: TOOL_TIMEOUT_MS
     });
 
     expect(note).toBeUndefined();

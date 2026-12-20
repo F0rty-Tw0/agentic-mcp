@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { handleListProviders } from './meta.handler';
 import type { McpPlainTextContent, ResolvedProvider } from '../../shared';
+import { handleListProviders } from './meta.handler';
 
 const createProvider = (overrides: Partial<ResolvedProvider> = {}): ResolvedProvider => {
   const resolvedProvider: ResolvedProvider = {
@@ -10,7 +10,7 @@ const createProvider = (overrides: Partial<ResolvedProvider> = {}): ResolvedProv
     enabled: true,
     available: true,
     binaryPath: '/usr/bin/test-cli',
-    ...overrides,
+    ...overrides
   };
 
   return resolvedProvider;
@@ -56,12 +56,12 @@ describe('handleListProviders', () => {
             'Configured providers:\n' +
             '- claude: Anthropic Claude [binary detected | stable]\n' +
             'Readiness: binary detection is not proof of authentication or a real response.\n' +
-            'Next: run prove claude to prove authentication and a real response.',
-        },
+            'Next: run prove claude to prove authentication and a real response.'
+        }
       ];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
 
@@ -73,15 +73,15 @@ describe('handleListProviders', () => {
           description: 'OpenAI Codex',
           enabled: true,
           available: false,
-          supportLevel: 'beta',
+          supportLevel: 'beta'
         }),
         createProvider({
           name: 'gemini',
           description: 'Google Gemini',
           enabled: false,
           available: false,
-          supportLevel: 'experimental',
-        }),
+          supportLevel: 'experimental'
+        })
       ];
 
       const result = handleListProviders(providers);
@@ -105,8 +105,8 @@ describe('handleListProviders', () => {
           description: 'Aider coding assistant',
           available: false,
           supportLevel: 'community',
-          prerequisites: ['python', 'git'],
-        }),
+          prerequisites: ['python', 'git']
+        })
       ];
 
       const result = handleListProviders(providers);
@@ -125,8 +125,8 @@ describe('handleListProviders', () => {
           available: false,
           binaryPath: undefined,
           supportLevel: 'experimental',
-          prerequisites: ['aws', 'python'],
-        }),
+          prerequisites: ['aws', 'python']
+        })
       ];
 
       const result = handleListProviders(providers);
@@ -142,14 +142,12 @@ describe('handleListProviders', () => {
       const content = [
         {
           type: 'text',
-          text:
-            'Configured providers:\n' +
-            'Next: install and authenticate a supported provider CLI, then rerun list_providers.',
-        },
+          text: 'Configured providers:\nNext: install and authenticate a supported provider CLI, then rerun list_providers.'
+        }
       ];
 
       expect(result).toStrictEqual({
-        content,
+        content
       });
     });
   });

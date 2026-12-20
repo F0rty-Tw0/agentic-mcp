@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/naming-convention */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { resolveProviderEnv } from './provider-env-resolver';
 import type { ProviderConfig, ResolvedProviderEntry } from '../common';
+import { resolveProviderEnv } from './provider-env-resolver';
 
 const createContext = (overrides: Partial<ProviderConfig> = {}, providerName = 'test'): ResolvedProviderEntry => {
   const ask = { args: ['exec'], flags: {} };
@@ -17,13 +16,13 @@ const createContext = (overrides: Partial<ProviderConfig> = {}, providerName = '
     outputFormat: 'json',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   const resolvedProviderEntry: ResolvedProviderEntry = {
     name: providerName,
     binaryPath: '/usr/bin/test-cli',
-    config,
+    config
   };
 
   return resolvedProviderEntry;
@@ -38,7 +37,7 @@ describe('resolveProviderEnv', () => {
 
     expect(resolvedEnv).toStrictEqual({
       API_KEY: 'secret',
-      MCP_TOOL_TIMEOUT: '3600000',
+      MCP_TOOL_TIMEOUT: '3600000'
     });
   });
 
@@ -50,7 +49,7 @@ describe('resolveProviderEnv', () => {
 
     expect(resolvedEnv).toStrictEqual({
       MCP_TOOL_TIMEOUT: '900000',
-      API_KEY: 'secret',
+      API_KEY: 'secret'
     });
   });
   describe('envPassthrough', () => {

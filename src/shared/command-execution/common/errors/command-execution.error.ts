@@ -98,7 +98,7 @@ export class CommandExecutionError extends Error {
     const content: McpTextContent[] = [{ type: 'text', text: parts.join(' ') }];
     const mcpErrorResponse: McpErrorResponse = {
       isError: true,
-      content,
+      content
     };
 
     return mcpErrorResponse;
@@ -122,7 +122,7 @@ export class QueueTimeoutError extends CommandExecutionError {
     const content: McpTextContent[] = [{ type: 'text', text: this.message }];
     const mcpErrorResponse: McpErrorResponse = {
       isError: true,
-      content,
+      content
     };
 
     return mcpErrorResponse;

@@ -31,7 +31,7 @@ const validProviderConfig: ProviderConfig = {
   env: {},
   outputFormat: 'json',
   commands: validCommands,
-  input: validInput,
+  input: validInput
 };
 
 const buildProvidersInput = (providerName: string): unknown => {

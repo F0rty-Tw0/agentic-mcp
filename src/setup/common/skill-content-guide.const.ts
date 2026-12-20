@@ -118,5 +118,5 @@ export const SKILL_CONTENT_GUIDE_LINES = [
   '| Passing `--providers` to `ask_<provider>` or `--async` to `ask_all` | Match flags to the command family that supports them |',
   '| Starting a new thread when an existing session should continue | Check `sessions_<provider>` and reuse `--session-id <id>` |',
   '| Ignoring `provider_metrics` after repeated failures or slow runs | Use metrics to inspect success rate and latency |',
-  '| Calling MCP tools without loading deferred tool surfaces first | Run `ToolSearch(...)` before invoking deferred tools |',
+  '| Calling MCP tools without loading deferred tool surfaces first | Run `ToolSearch(...)` before invoking deferred tools |'
 ] as const;

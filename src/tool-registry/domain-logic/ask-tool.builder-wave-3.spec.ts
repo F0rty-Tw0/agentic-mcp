@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildAskToolDefinition } from './ask-tool.builder';
 import type { ProviderConfig } from '../../shared';
+import { buildAskToolDefinition } from './ask-tool.builder';
 
 type AskToolFlags = Readonly<Record<string, unknown>>;
 
 const createConfig = (flags: AskToolFlags): ProviderConfig => {
   const ask = { args: ['-p'], flags: flags as ProviderConfig['commands']['ask']['flags'] };
   const commands = {
-    ask,
+    ask
   };
   const input: ProviderConfig['input'] = { method: 'flag' };
   const providerConfig: ProviderConfig = {
@@ -19,7 +19,7 @@ const createConfig = (flags: AskToolFlags): ProviderConfig => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   return providerConfig;
@@ -31,7 +31,7 @@ const withSessions = (config: ProviderConfig): ProviderConfig => {
   const commands = { ...config.commands, sessions };
   const providerConfig: ProviderConfig = {
     ...config,
-    commands,
+    commands
   };
 
   return providerConfig;
@@ -43,7 +43,7 @@ describe('buildAskToolDefinition wave 3 provider config shapes', () => {
       const baseConfig = createConfig({ model: '--model' });
       const config = {
         ...baseConfig,
-        outputFormat: 'text',
+        outputFormat: 'text'
       } satisfies ProviderConfig;
       const result = buildAskToolDefinition('aider', config);
 
@@ -67,7 +67,7 @@ describe('buildAskToolDefinition wave 3 provider config shapes', () => {
       const config = {
         ...baseConfig,
         outputFormat: 'stream-json',
-        input,
+        input
       } satisfies ProviderConfig;
       const result = buildAskToolDefinition('amp', config);
 
@@ -84,7 +84,7 @@ describe('buildAskToolDefinition wave 3 provider config shapes', () => {
       const config = {
         ...baseConfig,
         outputFormat: 'stream-json',
-        input,
+        input
       } satisfies ProviderConfig;
       const result = buildAskToolDefinition('cline', config);
 
@@ -99,13 +99,13 @@ describe('buildAskToolDefinition wave 3 provider config shapes', () => {
       const baseConfig = createConfig({
         model: '--model',
         workingDir: '--workspace',
-        sandbox,
+        sandbox
       });
       const input: ProviderConfig['input'] = { method: 'flag' };
       const config = {
         ...baseConfig,
         outputFormat: 'json',
-        input,
+        input
       } satisfies ProviderConfig;
       const result = buildAskToolDefinition('cursor', config);
 
@@ -120,7 +120,7 @@ describe('buildAskToolDefinition wave 3 provider config shapes', () => {
       const config = {
         ...baseConfig,
         outputFormat: 'json',
-        input,
+        input
       } satisfies ProviderConfig;
       const result = buildAskToolDefinition('droid', config);
 

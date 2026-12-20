@@ -25,7 +25,7 @@ export const appendSessionMetadata = (response: CallToolResult, sessionMode: Ses
   const structuredContent = {
     ...existingStructuredContent,
     sessionMode,
-    ...withAttribution,
+    ...withAttribution
   };
   const callToolResult: CallToolResult = { ...response, structuredContent };
 

@@ -7,12 +7,12 @@
  * Run with: pnpm run test:integration
  */
 
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import { SESSION_STORE } from '../../session';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import { readFirstText } from '../test/utils/text-content.spec.util';
+import { handleAsk } from './ask.handler';
 
 let sessionCounter = 0;
 
@@ -27,10 +27,10 @@ const createSessionProviderContext = (): ResolvedProviderEntry => {
 
   const ask = {
     args: ['-e', script],
-    flags: {},
+    flags: {}
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -41,13 +41,13 @@ const createSessionProviderContext = (): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-session',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;
@@ -60,7 +60,7 @@ describe('integration: session lock contention', () => {
 
     const [resultA, resultB] = await Promise.all([
       handleAsk(context, { prompt: 'first', session_id: sessionId }),
-      handleAsk(context, { prompt: 'second', session_id: sessionId }),
+      handleAsk(context, { prompt: 'second', session_id: sessionId })
     ]);
 
     const results = [resultA, resultB];
@@ -72,7 +72,7 @@ describe('integration: session lock contention', () => {
 
     const failure = failures[0];
 
-    if (!failure) return;
+    assert(failure, 'the losing call must return a result');
 
     const failureText = readFirstText(failure);
 
@@ -106,7 +106,7 @@ describe('integration: sequential session turns', () => {
 
     expect(record).toBeDefined();
 
-    if (!record) return;
+    assert(record, 'the session must be stored');
 
     // Each successful call stores a user + assistant turn pair
     expect(record.turns.length).toBeGreaterThanOrEqual(4);

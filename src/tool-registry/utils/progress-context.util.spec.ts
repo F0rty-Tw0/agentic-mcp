@@ -1,8 +1,8 @@
 import type { ServerNotification } from '@modelcontextprotocol/server';
 import { describe, expect, it } from 'vitest';
 
-import { toProgressContext } from './progress-context.util';
 import { makeToolRequestContext } from '../test/utils/tool-registry.spec.util';
+import { toProgressContext } from './progress-context.util';
 
 describe('toProgressContext', () => {
   describe('GIVEN a v2 tool request context', () => {

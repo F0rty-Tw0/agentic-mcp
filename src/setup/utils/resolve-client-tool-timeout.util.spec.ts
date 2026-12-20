@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ClientToolTimeout } from '../common';
 import {
   buildDefaultClientToolTimeout,
   describeClientToolTimeout,
-  resolveClientToolTimeout,
+  resolveClientToolTimeout
 } from './resolve-client-tool-timeout.util';
-import type { ClientToolTimeout } from '../common';
 
 const PROVIDER_TIMEOUTS = { enabled: true, timeout: 3_600_000, queueTimeoutMs: 600_000 };
 
@@ -21,7 +21,7 @@ describe('FEATURE: client tool-call timeout from the providers config', () => {
         ms: 6_660_000,
         runMs: 5_400_000,
         queueMs: 1_200_000,
-        source: 'providers-config',
+        source: 'providers-config'
       });
     });
   });

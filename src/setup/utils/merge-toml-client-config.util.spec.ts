@@ -1,15 +1,15 @@
 import { parse } from 'smol-toml';
 import { describe, expect, it } from 'vitest';
 
-import { buildMergedTomlClientConfig } from './merge-toml-client-config.util';
 import { CLIENT_TARGETS } from '../common';
 import type { ClientConfigMergeResult, CodexServerEntry } from '../common';
+import { buildMergedTomlClientConfig } from './merge-toml-client-config.util';
 
 const CODEX_ENTRY: CodexServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
   tool_timeout_sec: 4260,
-  startup_timeout_sec: 60,
+  startup_timeout_sec: 60
 };
 
 const CODEX_TARGET = CLIENT_TARGETS.codex;
@@ -20,19 +20,12 @@ const AGENTIC_TABLE_LINES = [
   'args = [ "-y", "agentic-mcp" ]',
   'tool_timeout_sec = 4260',
   'startup_timeout_sec = 60',
-  '',
+  ''
 ];
 
 const AGENTIC_TABLE = AGENTIC_TABLE_LINES.join('\n');
 
-const USER_CONFIG_LINES = [
-  '# my codex settings',
-  'model = "gpt-6"',
-  '',
-  '[mcp_servers.docs]',
-  'command = "docs-mcp"',
-  '',
-];
+const USER_CONFIG_LINES = ['# my codex settings', 'model = "gpt-6"', '', '[mcp_servers.docs]', 'command = "docs-mcp"', ''];
 
 const USER_CONFIG = USER_CONFIG_LINES.join('\n');
 
@@ -42,7 +35,7 @@ const LOW_TIMEOUT_CONFIG_LINES = [
   'command = "npx"',
   'args = ["-y", "agentic-mcp"]',
   'tool_timeout_sec = 300',
-  '',
+  ''
 ];
 
 const LOW_TIMEOUT_CONFIG = LOW_TIMEOUT_CONFIG_LINES.join('\n');
@@ -51,7 +44,7 @@ const mergeToml = (existingConfigText: string | undefined): ClientConfigMergeRes
   const result = buildMergedTomlClientConfig({
     existingConfigText,
     agenticServerEntry: CODEX_ENTRY,
-    target: CODEX_TARGET,
+    target: CODEX_TARGET
   });
 
   return result;
@@ -114,7 +107,7 @@ describe('FEATURE: TOML client config merge', () => {
       expect(written).toStrictEqual({ mcp_servers: expectedServers });
       expect(result.notes).toStrictEqual([
         'agentic-mcp tool_timeout_sec: raised from 300 to 4260.',
-        'agentic-mcp startup_timeout_sec: set to 60 (was not set).',
+        'agentic-mcp startup_timeout_sec: set to 60 (was not set).'
       ]);
     });
   });
@@ -145,8 +138,7 @@ describe('FEATURE: TOML client config merge', () => {
         warnings: [],
         rewritten: false,
         rewriteCause: undefined,
-        reason:
-          'mcp_servers is not a table, and setup will not replace it; make it a table or remove it, then run setup again',
+        reason: 'mcp_servers is not a table, and setup will not replace it; make it a table or remove it, then run setup again'
       });
     });
   });

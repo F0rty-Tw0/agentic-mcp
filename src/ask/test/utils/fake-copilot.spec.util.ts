@@ -20,7 +20,7 @@ export const FAKE_COPILOT_ENV_KEYS = [
   'FAKE_COPILOT_RUN_LOG',
   'FAKE_COPILOT_LOST_SESSION',
   'FAKE_COPILOT_REJECT_SESSION_ID',
-  'FAKE_COPILOT_FAIL_RUN',
+  'FAKE_COPILOT_FAIL_RUN'
 ];
 
 export const createFakeCopilotContext = async (): Promise<ResolvedProviderEntry> => {
@@ -86,10 +86,7 @@ export const readPromptArg = (argv: string[]): string | undefined => {
   return prompt;
 };
 
-export const askFakeCopilotTurn = async (
-  runAsk: () => Promise<CallToolResult>,
-  runLogPath: string
-): Promise<AskedTurn> => {
+export const askFakeCopilotTurn = async (runAsk: () => Promise<CallToolResult>, runLogPath: string): Promise<AskedTurn> => {
   const runsBefore = await readFakeCopilotRuns(runLogPath);
   const result = await runAsk();
   const runsAfter = await readFakeCopilotRuns(runLogPath);

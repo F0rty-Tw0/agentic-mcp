@@ -1,8 +1,5 @@
 import process from 'node:process';
 
-import { writeAskAllReport } from './ask-all-report.writer';
-import { printResult } from './cli-output';
-import { renderCliProgress } from './cli-progress.renderer';
 import type { AskToolArgs, ReviewToolArgs } from '../../ask/common';
 import type { AskAllToolArgs } from '../../ask-all/common';
 import { ValidationError } from '../../shared';
@@ -11,6 +8,9 @@ import { parseAskAllArgs, parseAskArgs } from '../utils/cli-arg-parser.util';
 import { callCliTool } from '../utils/in-process-mcp-client.util';
 import { parseReviewArgs } from '../utils/review-arg-parser.util';
 import { parseSubcommand } from '../utils/subcommand.util';
+import { writeAskAllReport } from './ask-all-report.writer';
+import { printResult } from './cli-output';
+import { renderCliProgress } from './cli-progress.renderer';
 
 type CliToolArgs = AskToolArgs | AskAllToolArgs | ReviewToolArgs;
 
@@ -54,7 +54,7 @@ const extractAskAllCliOptions = (remainingArgs: string[]): AskAllCliOptions => {
 
   const result: AskAllCliOptions = {
     reportPath,
-    sanitizedArgs,
+    sanitizedArgs
   };
 
   return result;
@@ -65,7 +65,7 @@ const buildCliExecutionPlan = (subcommand: CliSubcommand, remainingArgs: string[
     const askAllCliOptions = extractAskAllCliOptions(remainingArgs);
     const result: CliExecutionPlan = {
       args: parseAskAllArgs(askAllCliOptions.sanitizedArgs),
-      reportPath: askAllCliOptions.reportPath,
+      reportPath: askAllCliOptions.reportPath
     };
 
     return result;
@@ -75,7 +75,7 @@ const buildCliExecutionPlan = (subcommand: CliSubcommand, remainingArgs: string[
 
   if (isAskSubcommand) {
     const result: CliExecutionPlan = {
-      args: parseAskArgs(remainingArgs),
+      args: parseAskArgs(remainingArgs)
     };
 
     return result;
@@ -85,14 +85,14 @@ const buildCliExecutionPlan = (subcommand: CliSubcommand, remainingArgs: string[
 
   if (isReviewSubcommand) {
     const result: CliExecutionPlan = {
-      args: parseReviewArgs(remainingArgs),
+      args: parseReviewArgs(remainingArgs)
     };
 
     return result;
   }
 
   const result: CliExecutionPlan = {
-    args: {},
+    args: {}
   };
 
   return result;
@@ -104,7 +104,7 @@ const buildCallCliToolInput = (subcommand: CliSubcommand, args: CliToolArgs, con
       toolName: subcommand,
       args,
       configPath,
-      onProgress: renderCliProgress,
+      onProgress: renderCliProgress
     };
 
     return result;
@@ -113,7 +113,7 @@ const buildCallCliToolInput = (subcommand: CliSubcommand, args: CliToolArgs, con
   const result: CallCliToolInput = {
     toolName: subcommand,
     args,
-    configPath,
+    configPath
   };
 
   return result;

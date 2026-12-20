@@ -58,8 +58,7 @@ const resolveOverrideMetricsFilePath = (): string | undefined => {
 const resolveLinuxMetricsFilePath = (homeDir: string): string => {
   const xdgStateHome = process.env.XDG_STATE_HOME;
 
-  if (xdgStateHome != null && xdgStateHome !== '')
-    return path.join(xdgStateHome, 'agentic-mcp', 'provider-metrics.json');
+  if (xdgStateHome != null && xdgStateHome !== '') return path.join(xdgStateHome, 'agentic-mcp', 'provider-metrics.json');
 
   const metricsFilePath = path.join(homeDir, '.local', 'state', 'agentic-mcp', 'provider-metrics.json');
 
@@ -93,7 +92,7 @@ const createPersistedRecord = function (provider: string, calledAt: string): Pro
     provider,
     executionTimeMs: 10,
     success: true,
-    calledAt,
+    calledAt
   };
 
   return record;
@@ -140,7 +139,7 @@ const writeMetricsFile = async (records: ProviderCallRecord[]): Promise<void> =>
   const content = JSON.stringify(
     {
       collectedSince: '2026-01-01T00:00:00.000Z',
-      records,
+      records
     },
     null,
     2

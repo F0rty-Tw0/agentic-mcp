@@ -18,7 +18,7 @@ export const recordCall = async (provider: string, executionTimeMs: number, succ
     provider,
     executionTimeMs,
     success,
-    calledAt: nowIso(),
+    calledAt: nowIso()
   };
 
   try {

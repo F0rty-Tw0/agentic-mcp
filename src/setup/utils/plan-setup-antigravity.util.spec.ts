@@ -2,13 +2,13 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { buildSetupPlan } from './plan-setup.util';
 import type { McpServerEntry, SetupEnv, SetupPlan, SetupPlanInput } from '../common';
+import { buildSetupPlan } from './plan-setup.util';
 
 const ANTIGRAVITY_ENTRY: McpServerEntry = {
   command: 'npx',
   args: ['-y', 'agentic-mcp'],
-  timeoutSeconds: 4260,
+  timeoutSeconds: 4260
 };
 
 const ANTIGRAVITY_PATH = path.join('/home/dev', '.gemini/config/mcp_config.json');
@@ -19,7 +19,7 @@ const AGENTIC_ONLY_SERVERS = { 'agentic-mcp': ANTIGRAVITY_ENTRY };
 
 const CONFIG_DIR_ENV_ENTRIES: [string, string][] = [
   ['GEMINI_CLI_HOME', '/elsewhere'],
-  ['XDG_CONFIG_HOME', '/xdg'],
+  ['XDG_CONFIG_HOME', '/xdg']
 ];
 
 const CONFIG_DIR_ENV: SetupEnv = Object.fromEntries(CONFIG_DIR_ENV_ENTRIES);
@@ -33,7 +33,7 @@ const ANTIGRAVITY_PLAN_INPUT: SetupPlanInput = {
   existingConfigText: undefined,
   agenticServerEntry: ANTIGRAVITY_ENTRY,
   backup: 'if-exists',
-  env: CONFIG_DIR_ENV,
+  env: CONFIG_DIR_ENV
 };
 
 const planAntigravity = (existingConfigText: string | undefined): SetupPlan => {
@@ -81,7 +81,7 @@ describe('FEATURE: antigravity setup plan', () => {
         command: 'npx',
         enabledTools: ['ask_claude'],
         timeoutSeconds: 4260,
-        args: ['-y', 'agentic-mcp'],
+        args: ['-y', 'agentic-mcp']
       };
       const keptServers = { docs: DOCS_SERVER, 'agentic-mcp': keptEntry };
 
@@ -105,7 +105,7 @@ describe('FEATURE: antigravity setup plan', () => {
 
       expect(result.writeIntent).toBe('manual');
       expect(result.warnings).toStrictEqual([
-        `Existing config at ${ANTIGRAVITY_PATH} was left unchanged: the agentic-mcp entry uses serverUrl (a remote server) and setup writes a local command; it will not mix the two, so remove serverUrl or replace the entry by hand.`,
+        `Existing config at ${ANTIGRAVITY_PATH} was left unchanged: the agentic-mcp entry uses serverUrl (a remote server) and setup writes a local command; it will not mix the two, so remove serverUrl or replace the entry by hand.`
       ]);
     });
   });
@@ -139,9 +139,7 @@ describe('FEATURE: antigravity setup plan', () => {
 
   describe('GIVEN a file with // comments and a trailing comma, which agy accepts', () => {
     it('WHEN building the merge plan THEN it is left for a manual edit, not replaced', () => {
-      const result = planAntigravity(
-        '{\n  // docs server\n  "mcpServers": { "docs": { "command": "docs-mcp" }, },\n}\n'
-      );
+      const result = planAntigravity('{\n  // docs server\n  "mcpServers": { "docs": { "command": "docs-mcp" }, },\n}\n');
 
       expect(result.writeIntent).toBe('manual');
       expect(result.mergeStatusPreview).toBe('invalid-json');

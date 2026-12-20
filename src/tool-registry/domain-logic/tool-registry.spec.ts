@@ -2,7 +2,6 @@ import type { CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MockInstance } from 'vitest';
 
-import { registerAllTools } from './tool-registry';
 import { handleAsk } from '../../ask/domain-logic/ask.handler';
 import { handleAskAll } from '../../ask-all/domain-logic/ask-all.handler';
 import { buildProviderMetricsToolDefinition, handleProviderMetrics } from '../../provider-metrics';
@@ -12,15 +11,16 @@ import { ValidationError } from '../../shared';
 import { handleHelp, handleListProviders, handlePing } from '../../simple-tools';
 import {
   TOOL_REGISTRY_PROVIDER_METRICS_TOOL_DEFINITION_STUB,
-  TOOL_REGISTRY_SUCCESS_CALL_TOOL_RESULT_STUB,
+  TOOL_REGISTRY_SUCCESS_CALL_TOOL_RESULT_STUB
 } from '../test/stubs/tool-registry.stub';
 import {
   makeConfig,
   makeExpectedProgressContext,
   makeProvider,
   makeResolvedProvider,
-  makeToolRequestContext,
+  makeToolRequestContext
 } from '../test/utils/tool-registry.spec.util';
+import { registerAllTools } from './tool-registry';
 
 vi.mock('../../provider-metrics');
 vi.mock('../../ask/domain-logic/ask.handler', () => {
@@ -59,8 +59,7 @@ const SUCCESS_RESULT: CallToolResult = TOOL_REGISTRY_SUCCESS_CALL_TOOL_RESULT_ST
 type MockServer = { readonly registerTool: MockInstance };
 type ToolMetadata = Readonly<Record<string, unknown>>;
 type ToolMetadataWithOutputSchema = { readonly outputSchema?: unknown };
-const getRegisteredNames = (server: MockServer): string[] =>
-  server.registerTool.mock.calls.map(([call]: unknown[]) => call as string);
+const getRegisteredNames = (server: MockServer): string[] => server.registerTool.mock.calls.map(([call]: unknown[]) => call as string);
 const getHandler = (server: MockServer, toolName: string): ((...args: unknown[]) => unknown) => {
   const call = server.registerTool.mock.calls.find((c: unknown[]) => c[0] === toolName);
 
@@ -117,10 +116,7 @@ describe('registerAllTools', () => {
     });
 
     it('GIVEN two providers WHEN called THEN registers 9 tools', () => {
-      register(
-        [makeProvider('claude'), makeProvider('codex')],
-        [makeResolvedProvider('claude'), makeResolvedProvider('codex')]
-      );
+      register([makeProvider('claude'), makeProvider('codex')], [makeResolvedProvider('claude'), makeResolvedProvider('codex')]);
 
       expect(server.registerTool).toHaveBeenCalledTimes(9);
     });

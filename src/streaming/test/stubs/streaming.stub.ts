@@ -6,7 +6,7 @@ export const ASK_STREAM_DIAGNOSTICS_STUB: AskStreamDiagnostics = {
   emittedChunks: 0,
   droppedChunks: 0,
   coalescedChunks: 0,
-  terminalEventGraceTimeoutMs: 5_000,
+  terminalEventGraceTimeoutMs: 5_000
 };
 
 export const NOTIFIER_STATE_STUB: NotifierState = {
@@ -19,5 +19,5 @@ export const NOTIFIER_STATE_STUB: NotifierState = {
   queuedStderr: '',
   lastEmitAtMs: 0,
   stopped: false,
-  flushTimer: undefined,
+  flushTimer: undefined
 };

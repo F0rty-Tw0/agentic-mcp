@@ -95,7 +95,7 @@ describe('extractNativeSessionId', () => {
     const outputLines = [
       '{"type":"thread.started","thread_id":"0199a213-81c0-7800-8aa1-bbab2a035a53"}',
       '{"type":"item.completed","item":{"type":"agent_message","text":"hi"}}',
-      '{"type":"turn.completed","usage":{"input_tokens":1}}',
+      '{"type":"turn.completed","usage":{"input_tokens":1}}'
     ];
     const output = outputLines.join('\n');
     const sessionId = extractNativeSessionId('codex', output, 'json');
@@ -106,7 +106,7 @@ describe('extractNativeSessionId', () => {
   it('GIVEN opencode events with camelCase sessionID WHEN extracting THEN returns the session id', () => {
     const outputLines = [
       '{"type":"step_start","timestamp":1,"sessionID":"ses_abc123"}',
-      '{"type":"text","timestamp":2,"sessionID":"ses_abc123","part":{"text":"hi"}}',
+      '{"type":"text","timestamp":2,"sessionID":"ses_abc123","part":{"text":"hi"}}'
     ];
     const output = outputLines.join('\n');
     const sessionId = extractNativeSessionId('opencode', output, 'json');
@@ -117,7 +117,7 @@ describe('extractNativeSessionId', () => {
   describe('GIVEN antigravity stream-json events with the id inside the result envelope', () => {
     const outputLines = [
       '{"event":"step_update","step_update":{"step_index":1,"state":"DONE","step_type":"agent_response"}}',
-      '{"event":"result","result":{"response":"hi","conversation_id":"11a21e91-0000-4000-8000-000000000002"}}',
+      '{"event":"result","result":{"response":"hi","conversation_id":"11a21e91-0000-4000-8000-000000000002"}}'
     ];
 
     it('WHEN extracting THEN returns the nested conversation_id', () => {

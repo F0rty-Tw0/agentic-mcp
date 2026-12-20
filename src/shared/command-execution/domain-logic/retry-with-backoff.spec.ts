@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { retryWithExponentialBackoff } from './retry-with-backoff';
 import { ValidationError } from '../../validation/common';
+import { retryWithExponentialBackoff } from './retry-with-backoff';
 
 describe('retryWithExponentialBackoff', () => {
   afterEach(() => {
@@ -16,7 +16,7 @@ describe('retryWithExponentialBackoff', () => {
       operation,
       maxRetries: 3,
       initialDelayMs: 10,
-      maxDelayMs: 100,
+      maxDelayMs: 100
     });
 
     expect(result).toBe('ok');
@@ -35,7 +35,7 @@ describe('retryWithExponentialBackoff', () => {
       operation,
       maxRetries: 3,
       initialDelayMs: 10,
-      maxDelayMs: 100,
+      maxDelayMs: 100
     });
 
     await vi.runOnlyPendingTimersAsync();
@@ -57,7 +57,7 @@ describe('retryWithExponentialBackoff', () => {
       operation,
       maxRetries: 2,
       initialDelayMs: 10,
-      maxDelayMs: 15,
+      maxDelayMs: 15
     });
     const caughtErrorPromise = retryPromise.catch((error: unknown) => error);
 
@@ -77,7 +77,7 @@ describe('retryWithExponentialBackoff', () => {
       operation,
       maxRetries: 3,
       initialDelayMs: 50,
-      maxDelayMs: 60,
+      maxDelayMs: 60
     });
     const caughtErrorPromise = retryPromise.catch((error: unknown) => error);
 
@@ -100,7 +100,7 @@ describe('retryWithExponentialBackoff', () => {
       operation,
       maxRetries: -1,
       initialDelayMs: 10,
-      maxDelayMs: 100,
+      maxDelayMs: 100
     }).catch((error: unknown) => error);
 
     expect(caughtError).toBeInstanceOf(ValidationError);

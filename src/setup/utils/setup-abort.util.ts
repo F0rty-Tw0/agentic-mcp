@@ -8,8 +8,7 @@ type SetupAbortInput = {
   readonly cause: SetupAbortCause;
 };
 
-const NEEDS_YES_MESSAGE =
-  'Aborted: non-interactive write requires explicit --yes. Use --yes to run non-interactive writes.\n';
+const NEEDS_YES_MESSAGE = 'Aborted: non-interactive write requires explicit --yes. Use --yes to run non-interactive writes.\n';
 
 const DECLINED_MESSAGE = 'Aborted. No files written.\n';
 
@@ -24,7 +23,7 @@ const formatJsonAbortOutput = (input: SetupAbortInput): string => {
     writeIntent: plan.writeIntent,
     targetPath: plan.targetPath,
     warnings: plan.warnings,
-    result,
+    result
   };
 
   return `${JSON.stringify(payload, null, 2)}\n`;

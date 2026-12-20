@@ -2,8 +2,8 @@ import type { CallToolResult, Progress } from '@modelcontextprotocol/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Mock } from 'vitest';
 
-import { callCliTool } from './in-process-mcp-client.util';
 import type { ConfigPathOptions } from '../../shared';
+import { callCliTool } from './in-process-mcp-client.util';
 
 type MockInputSchema = {
   readonly properties?: Readonly<Record<string, unknown>>;
@@ -68,7 +68,7 @@ const mocks: MockState = vi.hoisted(() => {
       connect: clientConnect,
       callTool: clientCallTool,
       listTools: clientListTools,
-      close: clientClose,
+      close: clientClose
     };
 
     return client;
@@ -88,7 +88,7 @@ const mocks: MockState = vi.hoisted(() => {
     createServer,
     serverClose,
     serverConnect,
-    serverTransport,
+    serverTransport
   };
 
   return mockState;
@@ -119,7 +119,7 @@ const buildTool = (name: string, properties: string[] = []): MockTool => {
   const inputSchema: MockInputSchema = { properties: schemaProperties };
   const result: MockTool = {
     name,
-    inputSchema,
+    inputSchema
   };
 
   return result;
@@ -140,7 +140,7 @@ describe('callCliTool', () => {
     mocks.createServer.mockReset();
     mocks.createServer.mockResolvedValue({
       connect: mocks.serverConnect,
-      close: mocks.serverClose,
+      close: mocks.serverClose
     });
     mocks.clientConnect.mockReset();
     mocks.clientConnect.mockResolvedValue(undefined);
@@ -153,7 +153,7 @@ describe('callCliTool', () => {
         buildTool('ask_copilot', ['prompt']),
         buildTool('ask_all', ['prompt']),
         buildTool('help_copilot'),
-        buildTool('ping_claude'),
+        buildTool('ping_claude')
       ])
     );
     mocks.clientClose.mockReset();
@@ -172,13 +172,13 @@ describe('callCliTool', () => {
       toolName: 'ask_claude',
       args,
       configPath: '/tmp/providers.json',
-      onProgress,
+      onProgress
     });
 
     expect(mocks.createServer).toHaveBeenCalledWith({
       configPath: '/tmp/providers.json',
       providerNames: ['claude'],
-      warnDangerousFlags: true,
+      warnDangerousFlags: true
     });
     expect(mocks.createLinkedPair).toHaveBeenCalledTimes(1);
     expect(mocks.serverConnect).toHaveBeenCalledWith(mocks.serverTransport);
@@ -188,7 +188,7 @@ describe('callCliTool', () => {
     expect(mocks.clientCallTool).toHaveBeenCalledWith(expectedRequest, {
       onprogress: onProgress,
       resetTimeoutOnProgress: true,
-      timeout: 3_600_000,
+      timeout: 3_600_000
     });
     expect(mocks.clientClose).toHaveBeenCalledTimes(1);
     expect(mocks.serverClose).toHaveBeenCalledTimes(1);
@@ -201,7 +201,7 @@ describe('callCliTool', () => {
     const args = { prompt: 'hello', files: ['src/cli/domain-logic/cli.router.ts'] };
     const callCliToolPromise = callCliTool({
       toolName: 'ask_claude',
-      args,
+      args
     });
 
     await expect(callCliToolPromise).rejects.toThrow('Argument "--file" is not supported by ask_claude');
@@ -215,13 +215,13 @@ describe('callCliTool', () => {
 
     await callCliTool({
       toolName: 'ask_copilot',
-      args,
+      args
     });
 
     expect(mocks.createServer).toHaveBeenCalledWith({
       configPath: undefined,
       providerNames: ['copilot'],
-      warnDangerousFlags: true,
+      warnDangerousFlags: true
     });
   });
 
@@ -230,26 +230,26 @@ describe('callCliTool', () => {
 
     await callCliTool({
       toolName: 'ask_all',
-      args,
+      args
     });
 
     expect(mocks.createServer).toHaveBeenCalledWith({
       configPath: undefined,
       providerNames: undefined,
-      warnDangerousFlags: true,
+      warnDangerousFlags: true
     });
   });
 
   it('GIVEN non-ask provider tool WHEN calling CLI tool THEN it does not enable dangerous-flag warnings', async () => {
     await callCliTool({
       toolName: 'help_copilot',
-      args: {},
+      args: {}
     });
 
     expect(mocks.createServer).toHaveBeenCalledWith({
       configPath: undefined,
       providerNames: ['copilot'],
-      warnDangerousFlags: false,
+      warnDangerousFlags: false
     });
   });
 
@@ -259,7 +259,7 @@ describe('callCliTool', () => {
     const args = { prompt: 'hello' };
     const callCliToolPromise = callCliTool({
       toolName: 'ask_nonexistent',
-      args,
+      args
     });
 
     await expect(callCliToolPromise).rejects.toThrow('Provider "nonexistent" not found');
@@ -273,7 +273,7 @@ describe('callCliTool', () => {
 
     const callCliToolPromise = callCliTool({
       toolName: 'ping_claude',
-      args: {},
+      args: {}
     });
 
     await expect(callCliToolPromise).rejects.toThrow('boom');

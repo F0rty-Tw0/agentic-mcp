@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { ProviderConfig, ResolvedProviderEntry } from '../../shared/provider/common';
 import type { ProgressNotification } from '../common';
+import { handleAsk } from './ask.handler';
 
 type StreamEvent = Readonly<Record<string, unknown>>;
 
@@ -12,16 +12,16 @@ const createStreamingProviderContext = (): ResolvedProviderEntry => {
     "process.stdout.write('out-1\\n');",
     "process.stderr.write('err-1\\n');",
     "setTimeout(() => { process.stdout.write('out-2\\n'); process.stderr.write('err-2\\n'); }, 20);",
-    'setTimeout(() => process.exit(0), 40);',
+    'setTimeout(() => process.exit(0), 40);'
   ];
   const inlineScript = scriptLines.join('');
 
   const ask = {
     args: ['-e', inlineScript],
-    flags: {},
+    flags: {}
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config: ProviderConfig = {
@@ -32,28 +32,27 @@ const createStreamingProviderContext = (): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   };
 
   const context: ResolvedProviderEntry = {
     name: 'node-streaming',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;
 };
 
 const createProgressContext = (notifications: ProgressNotification[]): ProgressContext => {
+  const progressMeta = { progressToken: 'progress-1' };
   const context = {
     sendNotification: async (notification: ProgressNotification) => {
       await Promise.resolve();
       notifications.push(notification);
     },
+    ['_meta']: progressMeta
   } as ProgressContext;
-
-  // eslint-disable-next-line no-underscore-dangle
-  context._meta = { progressToken: 'progress-1' };
 
   return context;
 };
@@ -76,22 +75,22 @@ const createClaudeStreamingProviderContext = (): ResolvedProviderEntry => {
     "  emit(JSON.stringify({ type: 'assistant', message: { role: 'assistant', content: [{ type: 'text', text: 'Exploring repo...' }] } }), 20);",
     "  emit(JSON.stringify({ type: 'result', subtype: 'success', is_error: false, result: 'final answer', session_id: 'session-1' }), 30);",
     '  setTimeout(() => process.exit(0), 50);',
-    '}',
+    '}'
   ];
   const inlineScript = scriptLines.join('');
 
   const streaming = {
     trailingArgs: ['--verbose', '--output-format', 'stream-json'],
-    outputFormat: 'stream-json',
+    outputFormat: 'stream-json'
   };
   const ask = {
     args: ['-e', inlineScript],
     trailingArgs: ['--output-format', 'json'],
     flags: {},
-    streaming,
+    streaming
   };
   const commands = {
-    ask,
+    ask
   };
   const input = { method: 'positional' } as const;
   const config = {
@@ -102,13 +101,13 @@ const createClaudeStreamingProviderContext = (): ResolvedProviderEntry => {
     env: {},
     outputFormat: 'json',
     commands,
-    input,
+    input
   } as ProviderConfig;
 
   const context: ResolvedProviderEntry = {
     name: 'claude',
     binaryPath: process.execPath,
-    config,
+    config
   };
 
   return context;
@@ -126,9 +125,7 @@ describe('handleAsk live streaming integration', () => {
     const stderrChunks = stderrEvents.map((event) => String(event.chunk)).join('');
     const chunkEvents = events.filter((event) => event.type === 'chunk');
     const chunkTexts = chunkEvents.map((event) => String(event.chunk));
-    const leakedJsonChunks = chunkTexts.filter(
-      (chunk) => chunk.includes('"type":"assistant"') || chunk.includes('"type":"result"')
-    );
+    const leakedJsonChunks = chunkTexts.filter((chunk) => chunk.includes('"type":"assistant"') || chunk.includes('"type":"result"'));
 
     expect(stderrChunks).toContain('Thinking...');
     expect(stderrChunks).toContain('Using Read: README.md');

@@ -35,7 +35,7 @@ export const buildDefaultClientToolTimeout = (fallbackReason: string): ClientToo
     runMs: DEFAULT_MCP_TOOL_TIMEOUT_MS,
     queueMs: DEFAULT_PROVIDER_QUEUE_TIMEOUT_MS,
     source: 'defaults',
-    fallbackReason,
+    fallbackReason
   };
 
   return defaultTimeout;
@@ -55,7 +55,7 @@ export const resolveClientToolTimeout = (providers: ProviderTimeouts[]): ClientT
     ms: capTimerDelay(totalMs),
     runMs,
     queueMs,
-    source: 'providers-config',
+    source: 'providers-config'
   };
 
   return configTimeout;

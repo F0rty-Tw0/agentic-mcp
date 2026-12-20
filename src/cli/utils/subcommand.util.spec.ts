@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import { isCliSubcommand, parseSubcommand } from './subcommand.util';
-import type { CliSubcommand } from '../common';
 
 describe('parseSubcommand', () => {
   it('GIVEN ask_claude WHEN parsed THEN it returns the exact tool name', () => {
@@ -83,7 +82,7 @@ describe('parseSubcommand', () => {
   });
 
   it('GIVEN an unknown string WHEN parsed THEN it returns undefined', () => {
-    const result = parseSubcommand('unknown' as CliSubcommand);
+    const result = parseSubcommand('unknown');
 
     expect(result).toBeUndefined();
   });
@@ -109,19 +108,19 @@ describe('isCliSubcommand', () => {
   });
 
   it('GIVEN unknown WHEN checked THEN it returns false', () => {
-    const result = isCliSubcommand('unknown' as CliSubcommand);
+    const result = isCliSubcommand('unknown');
 
     expect(result).toBe(false);
   });
 
   it('GIVEN setup WHEN checked THEN it returns false', () => {
-    const result = isCliSubcommand('setup' as CliSubcommand);
+    const result = isCliSubcommand('setup');
 
     expect(result).toBe(false);
   });
 
   it('GIVEN --version WHEN checked THEN it returns false', () => {
-    const result = isCliSubcommand('--version' as CliSubcommand);
+    const result = isCliSubcommand('--version');
 
     expect(result).toBe(false);
   });

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createServerFactory } from './server-factory';
 import type { ConfigPathOptions } from '../../shared';
+import { createServerFactory } from './server-factory';
 
 type MockServer = {
   readonly name: string;

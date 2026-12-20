@@ -1,4 +1,3 @@
-import { buildExecutionEnv } from './ask-command';
 import { buildArgArray } from '../../cli-args';
 import { executeCommand } from '../../shared';
 import type { ExecutionResult } from '../../shared/command-execution/common';
@@ -10,6 +9,7 @@ import { buildCommandOptions, validateAndResolveArgs } from '../utils/ask-comman
 import { createProviderLiveOutputAdapter } from '../utils/provider-live-output.util';
 import { resolveRequestedModel } from '../utils/resolve-requested-model.util';
 import { buildNativeSessionArgs, buildStartSessionArgs } from '../utils/session-flag-args.util';
+import { buildExecutionEnv } from './ask-command';
 
 type RunCommandExecutionInput = {
   readonly context: ResolvedProviderEntry;
@@ -35,9 +35,7 @@ const resolveSessionArgs = (runCommandExecutionInput: RunCommandExecutionInput):
   return [];
 };
 
-export const runCommandExecution = async (
-  runCommandExecutionInput: RunCommandExecutionInput
-): Promise<CommandExecutionOutcome> => {
+export const runCommandExecution = async (runCommandExecutionInput: RunCommandExecutionInput): Promise<CommandExecutionOutcome> => {
   const { context, args, extra, streamNotifier } = runCommandExecutionInput;
   const env = buildExecutionEnv(context);
   const remappedArgs = await resolveRequestedModel({ context, args, env });
@@ -47,7 +45,7 @@ export const runCommandExecution = async (
   const liveOutputAdapter = createProviderLiveOutputAdapter({
     providerName: context.name,
     outputFormat,
-    streamNotifier,
+    streamNotifier
   });
 
   streamNotifier.emitStart();
@@ -61,7 +59,7 @@ export const runCommandExecution = async (
     onStdoutChunk: liveOutputAdapter.onStdoutChunk,
     onStderrChunk: liveOutputAdapter.onStderrChunk,
     signal: extra?.signal,
-    outputFormat,
+    outputFormat
   });
 
   try {

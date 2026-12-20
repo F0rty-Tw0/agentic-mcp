@@ -15,7 +15,7 @@ type CliRequestOptions = {
 
 const CLI_ARG_LABELS: Readonly<Record<string, string>> = {
   files: '--file',
-  working_directory: '--working-dir',
+  working_directory: '--working-dir'
 };
 
 const formatCliArgLabel = (argName: string): string => {
@@ -82,7 +82,7 @@ const buildRequestOptions = (onProgress: CallCliToolInput['onProgress']): CliReq
   const result: CliRequestOptions = {
     onprogress: onProgress,
     resetTimeoutOnProgress: true,
-    timeout: DEFAULT_MCP_TOOL_TIMEOUT_MS,
+    timeout: DEFAULT_MCP_TOOL_TIMEOUT_MS
   };
 
   return result;

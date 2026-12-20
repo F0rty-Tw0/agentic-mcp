@@ -42,7 +42,7 @@ const SAFE_ENV_KEYS = [
   'all_proxy',
   'NODE_EXTRA_CA_CERTS',
   'SSL_CERT_FILE',
-  'SSL_CERT_DIR',
+  'SSL_CERT_DIR'
 ] as const;
 
 const sendSignal = (target: number, signal: NodeJS.Signals): boolean => {

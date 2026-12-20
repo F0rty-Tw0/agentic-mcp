@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { buildCommandOptions, validateAndResolveArgs } from './ask-command.util';
 import type { ExecuteCommandOptions, ProviderConfig, ResolvedProviderEntry } from '../../shared';
 import { ValidationError } from '../../shared';
 import { TEST_MINIMAL_ENV_STUB } from '../../shared/command-execution/test/stubs/env.stub';
 import type { AskToolArgs } from '../common';
+import { buildCommandOptions, validateAndResolveArgs } from './ask-command.util';
 
 const mocks = vi.hoisted(() => {
   const result = {
@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => {
     validateModel: vi.fn(),
     validateSessionId: vi.fn(),
     validateWorkingDirectory: vi.fn(),
-    validateFiles: vi.fn(),
+    validateFiles: vi.fn()
   };
 
   return result;
@@ -24,7 +24,7 @@ vi.mock('../../shared/validation/utils/validation.util', () => {
     validateModel: mocks.validateModel,
     validateSessionId: mocks.validateSessionId,
     validateWorkingDirectory: mocks.validateWorkingDirectory,
-    validateFiles: mocks.validateFiles,
+    validateFiles: mocks.validateFiles
   };
 
   return result;
@@ -43,7 +43,7 @@ const buildProviderConfig = (overrides: Partial<ProviderConfig> = {}): ProviderC
     outputFormat: 'text',
     commands,
     input,
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -54,7 +54,7 @@ const buildContext = (overrides: Partial<ResolvedProviderEntry> = {}): ResolvedP
     name: 'test-provider',
     binaryPath: '/usr/bin/test',
     config: buildProviderConfig(),
-    ...overrides,
+    ...overrides
   };
 
   return result;
@@ -182,7 +182,7 @@ describe('buildCommandOptions', () => {
       context,
       resolved,
       cliArgs: [],
-      env,
+      env
     });
 
     expect(result.timeoutMs).toBe(30_000);
@@ -206,7 +206,7 @@ describe('buildCommandOptions', () => {
       env,
       onStdoutChunk,
       onStderrChunk,
-      signal: controller.signal,
+      signal: controller.signal
     });
 
     expect(result.binaryPath).toBe('/usr/bin/test');
@@ -229,7 +229,7 @@ describe('buildCommandOptions', () => {
       context,
       resolved,
       cliArgs: [],
-      env,
+      env
     });
 
     expect(result.stdin).toBeUndefined();

@@ -16,7 +16,7 @@ const DANGEROUS_FLAGS: string[] = [
   '--yes-always',
   '--yolo',
   '--auto',
-  'yolo',
+  'yolo'
 ];
 
 const userLocalConfigPath = (): string | undefined => {

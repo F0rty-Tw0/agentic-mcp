@@ -3,7 +3,6 @@ import fs from 'node:fs/promises';
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { handleAsk } from './ask.handler';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import type { AskedTurn } from '../test/common/fake-copilot.type';
 import {
@@ -11,8 +10,9 @@ import {
   createFakeCopilotContext,
   createFakeCopilotRunLog,
   readStartedId,
-  uniqueCopilotSessionId,
+  uniqueCopilotSessionId
 } from '../test/utils/fake-copilot.spec.util';
+import { handleAsk } from './ask.handler';
 
 type LostSessionTurns = {
   readonly firstStartedId?: string;
@@ -43,7 +43,7 @@ const askLostSessionTurns = async (): Promise<LostSessionTurns> => {
   const turns: LostSessionTurns = {
     firstStartedId,
     replayStartedId: readStartedId(secondTurn.runs[1]),
-    thirdTurnRuns: thirdTurn.runs,
+    thirdTurnRuns: thirdTurn.runs
   };
 
   return turns;

@@ -2,16 +2,16 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { ProviderQueueOptions } from '../common';
 import { GLOBAL_SLOT_MAX_EXTRA_WAIT_MS } from '../common';
-import { createProviderQueueStore } from './provider-queue';
 import { QueueTimeoutError } from '../common/errors';
 import type { ProviderQueueLease } from '../common/provider-queue.type';
+import { createProviderQueueStore } from './provider-queue';
 
 const createQueueInput = (overrides: Partial<ProviderQueueOptions> = {}): ProviderQueueOptions => {
   const providerQueueOptions: ProviderQueueOptions = {
     providerName: 'codex',
     maxConcurrency: 1,
     queueTimeoutMs: 50,
-    ...overrides,
+    ...overrides
   };
 
   return providerQueueOptions;

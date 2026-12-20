@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { executeSessionFlow } from './ask-session-flow';
 import type { AskExecution, AskToolArgs } from '../../ask/common';
 import { CommandExecutionError } from '../../shared';
 import type { ProgressContext } from '../../shared';
@@ -9,8 +8,9 @@ import {
   createAskToolArgs,
   createCallToolResult,
   createResolvedProviderEntry,
-  createSessionFlowState,
+  createSessionFlowState
 } from '../test/utils/ask-session-flow.spec.util';
+import { executeSessionFlow } from './ask-session-flow';
 
 const mockRunAskInvocation = vi.hoisted(() => vi.fn<() => Promise<AskExecution>>());
 const mockBuildSessionPrompt = vi.hoisted(() => vi.fn<() => string>());
@@ -23,7 +23,7 @@ const mockSessionStore = vi.hoisted(() => {
     createOrGet: mockCreateOrGet,
     getNativeSessionId: mockGetNativeSessionId,
     getPrependContext: mockGetPrependContext,
-    isNativeStartDisabled: mockIsNativeStartDisabled,
+    isNativeStartDisabled: mockIsNativeStartDisabled
   };
 
   return result;
@@ -31,7 +31,7 @@ const mockSessionStore = vi.hoisted(() => {
 
 vi.mock('../../ask/domain-logic/ask-runner', () => {
   const result = {
-    runAskInvocation: mockRunAskInvocation,
+    runAskInvocation: mockRunAskInvocation
   };
 
   return result;
@@ -39,7 +39,7 @@ vi.mock('../../ask/domain-logic/ask-runner', () => {
 
 vi.mock('../utils/session-context.util', () => {
   const result = {
-    buildSessionPrompt: mockBuildSessionPrompt,
+    buildSessionPrompt: mockBuildSessionPrompt
   };
 
   return result;
@@ -101,7 +101,7 @@ describe('executeSessionFlow', () => {
     const fallbackExecution = createAskExecution({
       responseText: 'fallback response',
       nativeSessionId: 'new-native-id',
-      wasCancelled: false,
+      wasCancelled: false
     });
 
     mockRunAskInvocation.mockResolvedValueOnce(errorExecution).mockResolvedValueOnce(fallbackExecution);
@@ -115,11 +115,7 @@ describe('executeSessionFlow', () => {
   });
 });
 
-const createFailedExecution = (
-  error: CommandExecutionError,
-  wasCancelled = false,
-  wasStopped = false
-): AskExecution => {
+const createFailedExecution = (error: CommandExecutionError, wasCancelled = false, wasStopped = false): AskExecution => {
   const response = error.toMcpResponse();
   const result = createAskExecution({ response, wasCancelled, wasStopped });
 
@@ -150,11 +146,9 @@ describe('executeSessionFlow tier2 fallback', () => {
     expect(mockBuildSessionPrompt).toHaveBeenCalledWith({
       sessionTurnsText: 'user: my name is ZED',
       userContext: 'user ctx',
-      prompt: 'what is my name?',
+      prompt: 'what is my name?'
     });
-    expect(mockRunAskInvocation).toHaveBeenLastCalledWith(
-      expect.objectContaining({ args: fallbackArgs, tier2SessionId: undefined })
-    );
+    expect(mockRunAskInvocation).toHaveBeenLastCalledWith(expect.objectContaining({ args: fallbackArgs, tier2SessionId: undefined }));
   });
 
   it('GIVEN tier2 times out WHEN executeSessionFlow called THEN it returns the timeout without a fallback run', async () => {

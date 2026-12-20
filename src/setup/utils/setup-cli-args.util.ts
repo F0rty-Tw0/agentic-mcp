@@ -40,12 +40,7 @@ const parseOutputMode = (value: string): SetupOutputMode | undefined => {
   return undefined;
 };
 
-const parseValueFlag = (
-  flag: ValueFlag,
-  value: string,
-  parsed: MutableParsedSetupArgs,
-  stderrWrite: (text: string) => void
-): void => {
+const parseValueFlag = (flag: ValueFlag, value: string, parsed: MutableParsedSetupArgs, stderrWrite: (text: string) => void): void => {
   switch (flag) {
     case '--client': {
       if (isSupportedClient(value)) {
@@ -134,7 +129,7 @@ export const parseSetupArgs = ({ args, stderrWrite }: ParseSetupArgsInput): Pars
     mode: DEFAULT_MODE,
     pathOverride: undefined,
     backup: DEFAULT_BACKUP,
-    minimal: false,
+    minimal: false
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -155,7 +150,7 @@ export const parseSetupArgs = ({ args, stderrWrite }: ParseSetupArgsInput): Pars
   }
 
   const result: ParsedSetupArgs = {
-    ...parsed,
+    ...parsed
   };
 
   return result;

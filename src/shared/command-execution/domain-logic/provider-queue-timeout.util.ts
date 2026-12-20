@@ -1,8 +1,8 @@
 import type { ProviderQueueOptions } from '../common';
 import { GLOBAL_SLOT_MAX_EXTRA_WAIT_MS } from '../common';
-import { rejectQueuedRequest } from './provider-queue.util';
 import { QueueTimeoutError } from '../common/errors';
 import type { ProviderQueueState, QueuedRequestRef } from '../common/provider-queue.type';
+import { rejectQueuedRequest } from './provider-queue.util';
 
 type QueueWaitLimit = Pick<ProviderQueueOptions, 'providerName' | 'queueTimeoutMs'>;
 
@@ -11,7 +11,7 @@ const buildQueueTimeoutError = (waitLimit: QueueWaitLimit, enqueuedAtMs: number)
   const error = new QueueTimeoutError({
     providerName: waitLimit.providerName,
     waitMs,
-    queueTimeoutMs: waitLimit.queueTimeoutMs,
+    queueTimeoutMs: waitLimit.queueTimeoutMs
   });
 
   return error;
@@ -40,11 +40,7 @@ const resolveWaitLimitMs = (state: ProviderQueueState, options: ProviderQueueOpt
   return waitLimitMs;
 };
 
-const resolveRearmDelayMs = (
-  state: ProviderQueueState,
-  options: ProviderQueueOptions,
-  enqueuedAtMs: number
-): number => {
+const resolveRearmDelayMs = (state: ProviderQueueState, options: ProviderQueueOptions, enqueuedAtMs: number): number => {
   const onlyGloballyBlocked = isOnlyGloballyBlocked(state);
 
   if (!onlyGloballyBlocked) return 0;
@@ -73,7 +69,7 @@ export const createQueueTimeoutHandler = (input: QueueTimeoutHandlerInput): (() 
 
     const waitLimit: QueueWaitLimit = {
       providerName: options.providerName,
-      queueTimeoutMs: resolveWaitLimitMs(state, options),
+      queueTimeoutMs: resolveWaitLimitMs(state, options)
     };
     const error = buildQueueTimeoutError(waitLimit, queuedRequest.enqueuedAtMs);
 

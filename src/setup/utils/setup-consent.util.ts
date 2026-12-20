@@ -10,11 +10,7 @@ export const isConsentRequired = (plan: SetupPlan): boolean => {
   return isSkillOnlyInstall;
 };
 
-export const isNonInteractiveWriteBlocked = (
-  args: ParsedSetupArgs,
-  plan: SetupPlan,
-  isInteractive: boolean
-): boolean => {
+export const isNonInteractiveWriteBlocked = (args: ParsedSetupArgs, plan: SetupPlan, isInteractive: boolean): boolean => {
   const isBlocked = !isInteractive && !args.yes && isConsentRequired(plan);
 
   return isBlocked;

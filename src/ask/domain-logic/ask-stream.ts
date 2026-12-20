@@ -1,9 +1,9 @@
-import { startAskHeartbeat } from './ask-heartbeat';
 import type { ProgressContext } from '../../shared/mcp-protocol/common';
 import type { ResolvedProviderEntry } from '../../shared/provider/common';
 import { createStreamNotifier } from '../../streaming';
 import type { StreamNotifier } from '../../streaming/common';
 import type { AskToolArgs } from '../common';
+import { startAskHeartbeat } from './ask-heartbeat';
 
 type AskStreamInput = {
   readonly context: ResolvedProviderEntry;

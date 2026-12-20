@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { buildMergedClientConfig } from './merge-client-config.util';
 import type { ClientTarget, McpServerEntry, TimeoutKeyRule } from '../common';
+import { buildMergedClientConfig } from './merge-client-config.util';
 
 const AGENTIC_SERVER_ENTRY: McpServerEntry = {
   command: 'npx',
-  args: ['-y', 'agentic-mcp'],
+  args: ['-y', 'agentic-mcp']
 };
 
 const TIMEOUT_RULE: TimeoutKeyRule = { key: 'timeout' };
@@ -16,7 +16,7 @@ const MCP_SERVERS_TARGET: ClientTarget = {
   serversKey: 'mcpServers',
   timeoutKeys: [TIMEOUT_RULE],
   preservedKeys: [],
-  configPathEnvRules: [],
+  configPathEnvRules: []
 };
 
 const TIMED_SERVER_ENTRY: McpServerEntry = { ...AGENTIC_SERVER_ENTRY, timeout: 4_260_000 };
@@ -36,7 +36,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: undefined,
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('created');
@@ -47,7 +47,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: '  \n',
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('created');
@@ -61,7 +61,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(existingConfig, null, 2),
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
     const expectedServers = { existing, 'agentic-mcp': AGENTIC_SERVER_ENTRY };
 
@@ -73,7 +73,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(AGENTIC_ONLY_CONFIG),
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('unchanged');
@@ -84,7 +84,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: '{ bad json',
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('invalid-json');
@@ -99,12 +99,12 @@ describe('buildMergedClientConfig', () => {
     const existingConfig = {
       $schema: 'https://example.com/schema.json',
       metadata,
-      mcpServers: existingServers,
+      mcpServers: existingServers
     };
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
     const expectedServers = { alpha, beta, 'agentic-mcp': AGENTIC_SERVER_ENTRY };
 
@@ -112,7 +112,7 @@ describe('buildMergedClientConfig', () => {
     expect(result.mergedConfig).toStrictEqual({
       $schema: 'https://example.com/schema.json',
       metadata,
-      mcpServers: expectedServers,
+      mcpServers: expectedServers
     });
   });
   it('GIVEN existing mcpServers is not an object WHEN merging THEN it is unmergeable instead of replaced', () => {
@@ -120,7 +120,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('unmergeable');
@@ -133,7 +133,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(['not-an-object']),
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('unmergeable');
@@ -152,7 +152,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: '{ still bad json',
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('invalid-json');
@@ -169,12 +169,12 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: AGENTIC_SERVER_ENTRY,
-      target,
+      target
     });
 
     expect(result.mergedConfig).toStrictEqual({
       $schema: 'https://opencode.ai/config.json',
-      mcp: expectedServers,
+      mcp: expectedServers
     });
   });
 
@@ -186,7 +186,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: TIMED_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('unchanged');
@@ -205,7 +205,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: TIMED_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('merged');
@@ -221,7 +221,7 @@ describe('buildMergedClientConfig', () => {
     const result = buildMergedClientConfig({
       existingConfigText: JSON.stringify(existingConfig),
       agenticServerEntry: TIMED_SERVER_ENTRY,
-      target: MCP_SERVERS_TARGET,
+      target: MCP_SERVERS_TARGET
     });
 
     expect(result.status).toBe('unmergeable');

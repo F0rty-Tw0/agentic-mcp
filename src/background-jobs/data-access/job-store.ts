@@ -53,10 +53,7 @@ const truncateResultText = (text: string): string => {
   return text.slice(0, MAX_RESULT_TEXT_LENGTH);
 };
 
-const updateJob = (
-  id: string,
-  updater: (existing: BackgroundJobRecord) => BackgroundJobRecord
-): BackgroundJobRecord | undefined => {
+const updateJob = (id: string, updater: (existing: BackgroundJobRecord) => BackgroundJobRecord): BackgroundJobRecord | undefined => {
   const existingEntry = backgroundJobStore.get(id);
 
   if (!existingEntry) return;
@@ -80,7 +77,7 @@ export const createBackgroundJob = (provider: string): BackgroundJobRecord => {
     provider,
     state: 'pending',
     createdAt,
-    updatedAt: createdAt,
+    updatedAt: createdAt
   };
 
   pruneExpiredJobs(nowMs);
@@ -99,7 +96,7 @@ export const setBackgroundJobRunning = (id: string): BackgroundJobRecord | undef
     const result: BackgroundJobRecord = {
       ...existing,
       state: 'running',
-      updatedAt: nowIso(),
+      updatedAt: nowIso()
     };
 
     return result;
@@ -119,7 +116,7 @@ export const setBackgroundJobCompleted = (
       resultText: truncateResultText(resultText),
       structuredContent,
       error: undefined,
-      updatedAt: nowIso(),
+      updatedAt: nowIso()
     };
 
     return result;
@@ -134,7 +131,7 @@ export const setBackgroundJobFailed = (id: string, error: string): BackgroundJob
       error,
       resultText: undefined,
       structuredContent: undefined,
-      updatedAt: nowIso(),
+      updatedAt: nowIso()
     };
 
     return result;

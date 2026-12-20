@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { runConfiguredSetup } from './setup-cli-runner.util';
 import { SETUP_FAILED_EXIT_CODE } from '../common';
 import type { SetupApplyResult, SetupCliDependencies, SetupPlan } from '../common';
 import { DEFAULT_CLAUDE_PATH, TEST_PROVIDERS } from '../test/common/setup.const';
@@ -9,15 +8,16 @@ import {
   createSetupApplyResult,
   createSetupCliDependencies,
   createSetupPlan,
-  readStdoutOutput,
+  readStdoutOutput
 } from '../test/utils/setup-cli-runner.spec.util';
+import { runConfiguredSetup } from './setup-cli-runner.util';
 
 type ExitCodeSetter = SetupCliDependencies['setExitCode'];
 
 const VERIFICATION_FAILED_RESULT: SetupApplyResult = {
   status: 'verification-failed',
   path: DEFAULT_CLAUDE_PATH,
-  reason: 'Written config must include object key mcpServers.',
+  reason: 'Written config must include object key mcpServers.'
 };
 
 const applyVerificationFailed = async (): Promise<SetupApplyResult> => Promise.resolve(VERIFICATION_FAILED_RESULT);
@@ -32,7 +32,7 @@ const runManualSetup = async (targetPath: string | undefined): Promise<ExitCodeS
   await runConfiguredSetup({
     parsedArgs: createParsedSetupArgs(),
     dependencies,
-    detectedProviders: TEST_PROVIDERS,
+    detectedProviders: TEST_PROVIDERS
   });
 
   return setExitCode;
@@ -51,7 +51,7 @@ describe('runConfiguredSetup verification', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs(),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(setExitCode).toHaveBeenCalledWith(SETUP_FAILED_EXIT_CODE);
@@ -64,7 +64,7 @@ describe('runConfiguredSetup verification', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs({ output: 'json' }),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       const parsed: unknown = JSON.parse(readStdoutOutput(stdoutWrite));
@@ -81,7 +81,7 @@ describe('runConfiguredSetup verification', () => {
       await runConfiguredSetup({
         parsedArgs: createParsedSetupArgs(),
         dependencies,
-        detectedProviders: TEST_PROVIDERS,
+        detectedProviders: TEST_PROVIDERS
       });
 
       expect(setExitCode).not.toHaveBeenCalled();

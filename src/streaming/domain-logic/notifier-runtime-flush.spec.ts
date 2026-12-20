@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { flushPendingChunks, queueChunk } from './notifier-runtime';
 import type { ProgressContext, ProgressToken } from '../../shared';
 import type { NotifierState } from '../common';
 import { NOTIFIER_STATE_STUB } from '../test/stubs/streaming.stub';
+import { flushPendingChunks, queueChunk } from './notifier-runtime';
 
 type EmitterContext = {
   readonly extra: ProgressContext;

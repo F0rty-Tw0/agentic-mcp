@@ -32,7 +32,7 @@ export const buildAttribution = (buildAttributionInput: BuildAttributionInput): 
     outputFormat,
     sessionMode: attributedSessionMode,
     outputFormatObserved: metadata?.outputFormatObserved,
-    ...warningContent,
+    ...warningContent
   };
 
   return attribution;

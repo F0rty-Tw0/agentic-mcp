@@ -16,13 +16,13 @@ export const TOOL_REGISTRY_PROVIDER_CONFIG_STUB: ProviderConfig = {
   env: {},
   outputFormat: 'text',
   commands,
-  input,
+  input
 };
 
 export const TOOL_REGISTRY_RESOLVED_PROVIDER_ENTRY_STUB: ResolvedProviderEntry = {
   name: 'claude',
   binaryPath: '/usr/bin/claude',
-  config: TOOL_REGISTRY_PROVIDER_CONFIG_STUB,
+  config: TOOL_REGISTRY_PROVIDER_CONFIG_STUB
 };
 
 export const TOOL_REGISTRY_RESOLVED_PROVIDER_STUB: ResolvedProvider = {
@@ -30,13 +30,13 @@ export const TOOL_REGISTRY_RESOLVED_PROVIDER_STUB: ResolvedProvider = {
   description: 'claude provider',
   enabled: true,
   available: true,
-  binaryPath: '/usr/bin/claude',
+  binaryPath: '/usr/bin/claude'
 };
 
 const content: CallToolResult['content'] = [{ type: 'text', text: 'ok' }];
 
 export const TOOL_REGISTRY_SUCCESS_CALL_TOOL_RESULT_STUB: CallToolResult = {
-  content,
+  content
 };
 
 const annotations = { readOnlyHint: true, idempotentHint: true };
@@ -44,5 +44,5 @@ const annotations = { readOnlyHint: true, idempotentHint: true };
 export const TOOL_REGISTRY_PROVIDER_METRICS_TOOL_DEFINITION_STUB: ToolDefinition = {
   name: 'provider_metrics',
   description: 'See how many times each AI provider was called overall, with response times and success rates',
-  annotations,
+  annotations
 };

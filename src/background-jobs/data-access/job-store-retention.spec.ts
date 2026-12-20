@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { BACKGROUND_JOB_TTL_MS, MAX_BACKGROUND_JOB_RECORDS } from '../common';
 import {
   createBackgroundJob,
   getBackgroundJob,
   resetBackgroundJobStoreForTests,
   setBackgroundJobCompleted,
   setBackgroundJobFailed,
-  setBackgroundJobRunning,
+  setBackgroundJobRunning
 } from './job-store';
-import { BACKGROUND_JOB_TTL_MS, MAX_BACKGROUND_JOB_RECORDS } from '../common';
 
 describe('background-job-store retention', () => {
   beforeEach(() => {

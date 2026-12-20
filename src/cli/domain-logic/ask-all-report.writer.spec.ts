@@ -1,8 +1,8 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { writeAskAllReport } from './ask-all-report.writer';
 import { ValidationError } from '../../shared';
+import { writeAskAllReport } from './ask-all-report.writer';
 
 type MkdirOptions = {
   readonly recursive: boolean;
@@ -13,7 +13,7 @@ type ContentPart = CallToolResult['content'][number];
 const fsMocks = vi.hoisted(() => {
   const mocks = {
     mkdir: vi.fn<(targetPath: string, options: MkdirOptions) => Promise<void>>(),
-    writeFile: vi.fn<(targetPath: string, content: string, encoding: 'utf8') => Promise<void>>(),
+    writeFile: vi.fn<(targetPath: string, content: string, encoding: 'utf8') => Promise<void>>()
   };
 
   return mocks;
@@ -22,7 +22,7 @@ const fsMocks = vi.hoisted(() => {
 vi.mock('node:fs/promises', () => {
   const fsModule = {
     mkdir: fsMocks.mkdir,
-    writeFile: fsMocks.writeFile,
+    writeFile: fsMocks.writeFile
   };
 
   return fsModule;
@@ -40,7 +40,7 @@ const buildStructuredContent = (): Record<string, unknown> => {
     succeeded: 1,
     failed: 1,
     totalExecutionTimeMs: 42,
-    results,
+    results
   };
 
   return structuredContent;
@@ -65,7 +65,7 @@ describe('writeAskAllReport', () => {
 
     await writeAskAllReport({
       reportPath: '/tmp/reports/ask-all-report.json',
-      result,
+      result
     });
 
     expect(fsMocks.mkdir).toHaveBeenCalledWith('/tmp/reports', { recursive: true });
@@ -83,7 +83,7 @@ describe('writeAskAllReport', () => {
 
     await writeAskAllReport({
       reportPath: '/tmp/reports/ask-all-report.md',
-      result,
+      result
     });
 
     expect(fsMocks.mkdir).toHaveBeenCalledWith('/tmp/reports', { recursive: true });
@@ -112,7 +112,7 @@ describe('writeAskAllReport', () => {
       '### Error',
       '```text',
       'failed',
-      '```',
+      '```'
     ];
     const expectedReport = expectedLines.join('\n');
 
@@ -124,7 +124,7 @@ describe('writeAskAllReport', () => {
     const result: CallToolResult = { content };
     const resultPromise = writeAskAllReport({
       reportPath: '/tmp/reports/ask-all-report.json',
-      result,
+      result
     });
 
     await expect(resultPromise).rejects.toBeInstanceOf(ValidationError);
@@ -139,7 +139,7 @@ describe('writeAskAllReport', () => {
     const result: CallToolResult = { content, structuredContent };
     const resultPromise = writeAskAllReport({
       reportPath: '/tmp/reports/ask-all-report.json',
-      result,
+      result
     });
 
     await expect(resultPromise).rejects.toThrow('ask_all report export requires structured comparison data');
