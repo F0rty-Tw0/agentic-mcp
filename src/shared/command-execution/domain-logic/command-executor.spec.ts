@@ -211,6 +211,23 @@ describe('executeCommand', () => {
       expect(error.stderr).toBe('ENOENT');
       expect(error.cause).toBeInstanceOf(Error);
     });
+
+    it('GIVEN crossSpawn throws before a child exists WHEN executed THEN rejects with CommandExecutionError naming the binary', async () => {
+      const invalidArgumentError = new TypeError('Arguments cannot contain line breaks when executed through cmd.exe');
+
+      vi.mocked(crossSpawn).mockImplementation(() => {
+        throw invalidArgumentError;
+      });
+
+      const resultPromise = executeCommand({ ...TEST_EXECUTE_COMMAND_OPTIONS_STUB, bypassSemaphore: true });
+
+      await expect(resultPromise).rejects.toBeInstanceOf(CommandExecutionError);
+      await expect(resultPromise).rejects.toMatchObject({
+        message: 'Failed to spawn "/usr/bin/test-cli": Arguments cannot contain line breaks when executed through cmd.exe',
+        stderr: 'Arguments cannot contain line breaks when executed through cmd.exe',
+        cause: invalidArgumentError
+      });
+    });
   });
 
   describe('abort signal', () => {

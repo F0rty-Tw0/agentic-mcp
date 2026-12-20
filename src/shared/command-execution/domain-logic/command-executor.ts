@@ -53,13 +53,28 @@ const noopUntrack: UntrackChildGroup = () => undefined;
 // POSIX: lead a new process group so killProcess(-pid) also reaches descendants; Windows uses taskkill /T.
 const isDetachedPlatform = (): boolean => process.platform !== 'win32';
 
+const buildSpawnError = (binaryPath: string, error: unknown): CommandExecutionError => {
+  const fallbackReason = String(error);
+  const reason = error instanceof Error ? error.message : fallbackReason;
+  const message = `Failed to spawn "${binaryPath}": ${reason}`;
+  const spawnError = new CommandExecutionError(message, { stderr: reason }, { cause: error });
+
+  return spawnError;
+};
+
 const spawnProcess = (options: ExecuteCommandOptions): ChildProcess => {
   const { binaryPath, args, env, stdin, cwd } = options;
   const stdio: StdioOptions = [stdin ? 'pipe' : 'ignore', 'pipe', 'pipe'];
   const detached = isDetachedPlatform();
-  const child = crossSpawn(binaryPath, args, { env, stdio, cwd, detached });
 
-  return child;
+  // Invalid arguments throw here instead of reaching the child's error event, such as a line break for a Windows .cmd file.
+  try {
+    const child = crossSpawn(binaryPath, args, { env, stdio, cwd, detached });
+
+    return child;
+  } catch (error: unknown) {
+    throw buildSpawnError(binaryPath, error);
+  }
 };
 
 const trackChildGroup = (child: ChildProcess): UntrackChildGroup => {
@@ -78,13 +93,6 @@ const writeStdin = (child: ChildProcess, stdin?: string): void => {
   child.stdin.on('error', ignoreStdinError);
   child.stdin.write(stdin);
   child.stdin.end();
-};
-
-const buildSpawnError = (binaryPath: string, error: Error): CommandExecutionError => {
-  const message = `Failed to spawn "${binaryPath}": ${error.message}`;
-  const spawnError = new CommandExecutionError(message, { stderr: error.message }, { cause: error });
-
-  return spawnError;
 };
 
 const spawnChild = async (options: ExecuteCommandOptions, startTime: number): Promise<ExecutionResult> => {
