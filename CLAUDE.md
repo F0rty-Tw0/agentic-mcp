@@ -60,7 +60,7 @@ Global:
 - Dev: `pnpm run dev` (tsx)
 - Unit tests: `pnpm run test` (vitest, `.spec.ts` files co-located)
 - Integration tests: `pnpm run test:integration` (separate vitest config, `.test.ts` files)
-- Type-check: `pnpm run typecheck` (TypeScript 7 `tsc`; `.pnpmfile.cjs` gives typescript-eslint and lint-suite TypeScript 6, since TS 7 has no JS API)
+- Type-check: `pnpm run typecheck` (TypeScript 7 `tsc`; `.pnpmfile.cjs` gives typescript-eslint and lint-suite TypeScript 6, since TS 7 does not have the TS 6 JS API)
 - Lint: `pnpm run lint`
 - Format: `pnpm run format`
 - Validate providers config: `pnpm run validate:providers`
