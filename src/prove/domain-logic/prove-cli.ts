@@ -38,11 +38,7 @@ const resolveRequestedProviderInput = (args: string[]): RequestedProviderInput =
   return result;
 };
 
-const findDetectedProvider = (
-  // eslint-disable-next-line local/readonly-type-properties -- receives setup's readonly detected-provider array
-  detectedProviders: readonly DetectedProvider[],
-  requestedProviderName?: string
-): DetectedProvider | undefined => {
+const findDetectedProvider = (detectedProviders: DetectedProvider[], requestedProviderName?: string): DetectedProvider | undefined => {
   if (requestedProviderName) {
     const requestedProvider = detectedProviders.find((provider) => provider.available && provider.name === requestedProviderName);
 
